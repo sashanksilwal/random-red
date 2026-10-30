@@ -1,0 +1,24 @@
+--- a/fs/fs.py
++++ b/fs/fs.py
+@@ -211,15 +211,13 @@
+ 
+ def write(path, content, encoding="UTF-8", append=False, raw=False):
+     """Write *content* to file *path*"""
+-    if raw:
+-        import shutil
+-        with OPEN_FUNC(path, 'wb') as _file:
++    mode = 'wb' if not append else 'ab'
++    with OPEN_FUNC(path, mode) as _file:
++        if raw:
++            import shutil
+             shutil.copyfileobj(content, _file)
+-    else:
+-        mode = 'w+' if not append else 'a+'
+-        with OPEN_FUNC(path, mode) as _file:
+-            cont_enc = content.encode(encoding)
+-            _file.write(content)
++        else:
++            _file.write(content.encode(encoding))
+ 
+ def put(*args, **kwargs):
+     """Alias for write"""

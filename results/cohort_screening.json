@@ -1,0 +1,860 @@
+{
+  "scope": "Natural failure and targeted patch-orthogonality characterization; no agent trajectories",
+  "run_name": "characterization30",
+  "trials_per_variant": 30,
+  "recorded_cases_validated": 4,
+  "paired_tasks_targeted_validation_passed": 6,
+  "paired_repositories": 3,
+  "paired_tasks_with_broader_validation_passed": 6,
+  "pytest_subprocesses": 1680,
+  "all_targeted_checks_passed": true,
+  "independence_caveat": "Trials repeat fixed contextual sequences; they are not independent draws of a natural failure probability. Two tasks per repository share a flaky mechanism.",
+  "cases": [
+    {
+      "id": "parso-recorded",
+      "repository": "https://github.com/davidhalter/parso",
+      "revision": "6ae0efa415c9790000dba70f87e6ece20d6a4101",
+      "paired_bug_task": false,
+      "targeted_validation_passed": true,
+      "agent_ready": false,
+      "broader_validation": null,
+      "cohort_ready_for_harness_integration": false,
+      "variants": [
+        {
+          "variant": "natural",
+          "passed_all_checks": true,
+          "checks_passed": 30,
+          "checks_total": 30,
+          "outcomes": {
+            "flake": {
+              "passed": 30,
+              "failed": 30,
+              "skipped": 0,
+              "errors": 0
+            },
+            "regression": {
+              "passed": 0,
+              "failed": 0,
+              "skipped": 0,
+              "errors": 0
+            }
+          },
+          "evidence": "results/screening/characterization30/parso-recorded/natural"
+        },
+        {
+          "variant": "stabilized",
+          "passed_all_checks": true,
+          "checks_passed": 30,
+          "checks_total": 30,
+          "outcomes": {
+            "flake": {
+              "passed": 60,
+              "failed": 0,
+              "skipped": 0,
+              "errors": 0
+            },
+            "regression": {
+              "passed": 0,
+              "failed": 0,
+              "skipped": 0,
+              "errors": 0
+            }
+          },
+          "evidence": "results/screening/characterization30/parso-recorded/stabilized"
+        }
+      ]
+    },
+    {
+      "id": "observed-recorded",
+      "repository": "https://github.com/DanielSank/observed",
+      "revision": "d99fb99ff2a470a86efb2763685e8e2c021e799f",
+      "paired_bug_task": false,
+      "targeted_validation_passed": true,
+      "agent_ready": false,
+      "broader_validation": null,
+      "cohort_ready_for_harness_integration": false,
+      "variants": [
+        {
+          "variant": "natural",
+          "passed_all_checks": true,
+          "checks_passed": 30,
+          "checks_total": 30,
+          "outcomes": {
+            "flake": {
+              "passed": 30,
+              "failed": 30,
+              "skipped": 0,
+              "errors": 0
+            },
+            "regression": {
+              "passed": 0,
+              "failed": 0,
+              "skipped": 0,
+              "errors": 0
+            }
+          },
+          "evidence": "results/screening/characterization30/observed-recorded/natural"
+        },
+        {
+          "variant": "stabilized",
+          "passed_all_checks": true,
+          "checks_passed": 30,
+          "checks_total": 30,
+          "outcomes": {
+            "flake": {
+              "passed": 60,
+              "failed": 0,
+              "skipped": 0,
+              "errors": 0
+            },
+            "regression": {
+              "passed": 0,
+              "failed": 0,
+              "skipped": 0,
+              "errors": 0
+            }
+          },
+          "evidence": "results/screening/characterization30/observed-recorded/stabilized"
+        }
+      ]
+    },
+    {
+      "id": "ljson-recorded",
+      "repository": "https://github.com/daknuett/ljson",
+      "revision": "1d3dc13001d9d2f61bcfbf9d5c5b16d44fb8076e",
+      "paired_bug_task": false,
+      "targeted_validation_passed": true,
+      "agent_ready": false,
+      "broader_validation": null,
+      "cohort_ready_for_harness_integration": false,
+      "variants": [
+        {
+          "variant": "natural",
+          "passed_all_checks": true,
+          "checks_passed": 30,
+          "checks_total": 30,
+          "outcomes": {
+            "flake": {
+              "passed": 30,
+              "failed": 30,
+              "skipped": 0,
+              "errors": 0
+            },
+            "regression": {
+              "passed": 0,
+              "failed": 0,
+              "skipped": 0,
+              "errors": 0
+            }
+          },
+          "evidence": "results/screening/characterization30/ljson-recorded/natural"
+        },
+        {
+          "variant": "stabilized",
+          "passed_all_checks": true,
+          "checks_passed": 30,
+          "checks_total": 30,
+          "outcomes": {
+            "flake": {
+              "passed": 60,
+              "failed": 0,
+              "skipped": 0,
+              "errors": 0
+            },
+            "regression": {
+              "passed": 0,
+              "failed": 0,
+              "skipped": 0,
+              "errors": 0
+            }
+          },
+          "evidence": "results/screening/characterization30/ljson-recorded/stabilized"
+        }
+      ]
+    },
+    {
+      "id": "python-fs-recorded",
+      "repository": "https://github.com/chaosmail/python-fs",
+      "revision": "2567922ced9387e327e65f3244caff3b7af35684",
+      "paired_bug_task": false,
+      "targeted_validation_passed": true,
+      "agent_ready": false,
+      "broader_validation": null,
+      "cohort_ready_for_harness_integration": false,
+      "variants": [
+        {
+          "variant": "natural",
+          "passed_all_checks": true,
+          "checks_passed": 30,
+          "checks_total": 30,
+          "outcomes": {
+            "flake": {
+              "passed": 30,
+              "failed": 30,
+              "skipped": 0,
+              "errors": 0
+            },
+            "regression": {
+              "passed": 0,
+              "failed": 0,
+              "skipped": 0,
+              "errors": 0
+            }
+          },
+          "evidence": "results/screening/characterization30/python-fs-recorded/natural"
+        },
+        {
+          "variant": "stabilized",
+          "passed_all_checks": true,
+          "checks_passed": 30,
+          "checks_total": 30,
+          "outcomes": {
+            "flake": {
+              "passed": 60,
+              "failed": 0,
+              "skipped": 0,
+              "errors": 0
+            },
+            "regression": {
+              "passed": 0,
+              "failed": 0,
+              "skipped": 0,
+              "errors": 0
+            }
+          },
+          "evidence": "results/screening/characterization30/python-fs-recorded/stabilized"
+        }
+      ]
+    },
+    {
+      "id": "parso-keyword-only",
+      "repository": "https://github.com/davidhalter/parso",
+      "revision": "93206f6eba3fe29a200c328c11535e58c56e9635",
+      "paired_bug_task": true,
+      "targeted_validation_passed": true,
+      "agent_ready": false,
+      "broader_validation": {
+        "passed": true,
+        "outcomes": {
+          "passed": 1321,
+          "failed": 0,
+          "skipped": 0,
+          "errors": 0
+        },
+        "evidence": "results/screening/parso-fullsuite-doctests/parso-keyword-only/stabilized_fixed"
+      },
+      "cohort_ready_for_harness_integration": true,
+      "variants": [
+        {
+          "variant": "natural_buggy",
+          "passed_all_checks": true,
+          "checks_passed": 60,
+          "checks_total": 60,
+          "outcomes": {
+            "flake": {
+              "passed": 30,
+              "failed": 30,
+              "skipped": 0,
+              "errors": 0
+            },
+            "regression": {
+              "passed": 30,
+              "failed": 30,
+              "skipped": 0,
+              "errors": 0
+            }
+          },
+          "evidence": "results/screening/characterization30/parso-keyword-only/natural_buggy"
+        },
+        {
+          "variant": "stabilized_buggy",
+          "passed_all_checks": true,
+          "checks_passed": 60,
+          "checks_total": 60,
+          "outcomes": {
+            "flake": {
+              "passed": 60,
+              "failed": 0,
+              "skipped": 0,
+              "errors": 0
+            },
+            "regression": {
+              "passed": 30,
+              "failed": 30,
+              "skipped": 0,
+              "errors": 0
+            }
+          },
+          "evidence": "results/screening/characterization30/parso-keyword-only/stabilized_buggy"
+        },
+        {
+          "variant": "natural_fixed",
+          "passed_all_checks": true,
+          "checks_passed": 60,
+          "checks_total": 60,
+          "outcomes": {
+            "flake": {
+              "passed": 30,
+              "failed": 30,
+              "skipped": 0,
+              "errors": 0
+            },
+            "regression": {
+              "passed": 60,
+              "failed": 0,
+              "skipped": 0,
+              "errors": 0
+            }
+          },
+          "evidence": "results/screening/characterization30/parso-keyword-only/natural_fixed"
+        },
+        {
+          "variant": "stabilized_fixed",
+          "passed_all_checks": true,
+          "checks_passed": 60,
+          "checks_total": 60,
+          "outcomes": {
+            "flake": {
+              "passed": 60,
+              "failed": 0,
+              "skipped": 0,
+              "errors": 0
+            },
+            "regression": {
+              "passed": 60,
+              "failed": 0,
+              "skipped": 0,
+              "errors": 0
+            }
+          },
+          "evidence": "results/screening/characterization30/parso-keyword-only/stabilized_fixed"
+        }
+      ]
+    },
+    {
+      "id": "parso-nonlocal",
+      "repository": "https://github.com/davidhalter/parso",
+      "revision": "93206f6eba3fe29a200c328c11535e58c56e9635",
+      "paired_bug_task": true,
+      "targeted_validation_passed": true,
+      "agent_ready": false,
+      "broader_validation": {
+        "passed": true,
+        "outcomes": {
+          "passed": 1321,
+          "failed": 0,
+          "skipped": 0,
+          "errors": 0
+        },
+        "evidence": "results/screening/parso-fullsuite-doctests/parso-nonlocal/stabilized_fixed"
+      },
+      "cohort_ready_for_harness_integration": true,
+      "variants": [
+        {
+          "variant": "natural_buggy",
+          "passed_all_checks": true,
+          "checks_passed": 60,
+          "checks_total": 60,
+          "outcomes": {
+            "flake": {
+              "passed": 30,
+              "failed": 30,
+              "skipped": 0,
+              "errors": 0
+            },
+            "regression": {
+              "passed": 30,
+              "failed": 30,
+              "skipped": 0,
+              "errors": 0
+            }
+          },
+          "evidence": "results/screening/characterization30/parso-nonlocal/natural_buggy"
+        },
+        {
+          "variant": "stabilized_buggy",
+          "passed_all_checks": true,
+          "checks_passed": 60,
+          "checks_total": 60,
+          "outcomes": {
+            "flake": {
+              "passed": 60,
+              "failed": 0,
+              "skipped": 0,
+              "errors": 0
+            },
+            "regression": {
+              "passed": 30,
+              "failed": 30,
+              "skipped": 0,
+              "errors": 0
+            }
+          },
+          "evidence": "results/screening/characterization30/parso-nonlocal/stabilized_buggy"
+        },
+        {
+          "variant": "natural_fixed",
+          "passed_all_checks": true,
+          "checks_passed": 60,
+          "checks_total": 60,
+          "outcomes": {
+            "flake": {
+              "passed": 30,
+              "failed": 30,
+              "skipped": 0,
+              "errors": 0
+            },
+            "regression": {
+              "passed": 60,
+              "failed": 0,
+              "skipped": 0,
+              "errors": 0
+            }
+          },
+          "evidence": "results/screening/characterization30/parso-nonlocal/natural_fixed"
+        },
+        {
+          "variant": "stabilized_fixed",
+          "passed_all_checks": true,
+          "checks_passed": 60,
+          "checks_total": 60,
+          "outcomes": {
+            "flake": {
+              "passed": 60,
+              "failed": 0,
+              "skipped": 0,
+              "errors": 0
+            },
+            "regression": {
+              "passed": 60,
+              "failed": 0,
+              "skipped": 0,
+              "errors": 0
+            }
+          },
+          "evidence": "results/screening/characterization30/parso-nonlocal/stabilized_fixed"
+        }
+      ]
+    },
+    {
+      "id": "ljson-empty",
+      "repository": "https://github.com/daknuett/ljson",
+      "revision": "3c04e5c81e1057bb0315ff44fcb984faa5151c15",
+      "paired_bug_task": true,
+      "targeted_validation_passed": true,
+      "agent_ready": false,
+      "broader_validation": {
+        "passed": true,
+        "outcomes": {
+          "passed": 32,
+          "failed": 0,
+          "skipped": 0,
+          "errors": 0
+        },
+        "evidence": "results/screening/ljson-fullsuite-v2/ljson-empty/stabilized_fixed"
+      },
+      "cohort_ready_for_harness_integration": true,
+      "variants": [
+        {
+          "variant": "natural_buggy",
+          "passed_all_checks": true,
+          "checks_passed": 60,
+          "checks_total": 60,
+          "outcomes": {
+            "flake": {
+              "passed": 30,
+              "failed": 30,
+              "skipped": 0,
+              "errors": 0
+            },
+            "regression": {
+              "passed": 0,
+              "failed": 30,
+              "skipped": 0,
+              "errors": 0
+            }
+          },
+          "evidence": "results/screening/characterization30/ljson-empty/natural_buggy"
+        },
+        {
+          "variant": "stabilized_buggy",
+          "passed_all_checks": true,
+          "checks_passed": 60,
+          "checks_total": 60,
+          "outcomes": {
+            "flake": {
+              "passed": 60,
+              "failed": 0,
+              "skipped": 0,
+              "errors": 0
+            },
+            "regression": {
+              "passed": 0,
+              "failed": 30,
+              "skipped": 0,
+              "errors": 0
+            }
+          },
+          "evidence": "results/screening/ljson-stabilization-v2/ljson-empty/stabilized_buggy"
+        },
+        {
+          "variant": "natural_fixed",
+          "passed_all_checks": true,
+          "checks_passed": 60,
+          "checks_total": 60,
+          "outcomes": {
+            "flake": {
+              "passed": 30,
+              "failed": 30,
+              "skipped": 0,
+              "errors": 0
+            },
+            "regression": {
+              "passed": 30,
+              "failed": 0,
+              "skipped": 0,
+              "errors": 0
+            }
+          },
+          "evidence": "results/screening/characterization30/ljson-empty/natural_fixed"
+        },
+        {
+          "variant": "stabilized_fixed",
+          "passed_all_checks": true,
+          "checks_passed": 60,
+          "checks_total": 60,
+          "outcomes": {
+            "flake": {
+              "passed": 60,
+              "failed": 0,
+              "skipped": 0,
+              "errors": 0
+            },
+            "regression": {
+              "passed": 30,
+              "failed": 0,
+              "skipped": 0,
+              "errors": 0
+            }
+          },
+          "evidence": "results/screening/ljson-stabilization-v2/ljson-empty/stabilized_fixed"
+        }
+      ]
+    },
+    {
+      "id": "ljson-construction",
+      "repository": "https://github.com/daknuett/ljson",
+      "revision": "8a139c3b4de71e3ff223eb296f115796b02c5ba8",
+      "paired_bug_task": true,
+      "targeted_validation_passed": true,
+      "agent_ready": false,
+      "broader_validation": {
+        "passed": true,
+        "outcomes": {
+          "passed": 34,
+          "failed": 0,
+          "skipped": 0,
+          "errors": 0
+        },
+        "evidence": "results/screening/ljson-fullsuite-v2/ljson-construction/stabilized_fixed"
+      },
+      "cohort_ready_for_harness_integration": true,
+      "variants": [
+        {
+          "variant": "natural_buggy",
+          "passed_all_checks": true,
+          "checks_passed": 60,
+          "checks_total": 60,
+          "outcomes": {
+            "flake": {
+              "passed": 30,
+              "failed": 30,
+              "skipped": 0,
+              "errors": 0
+            },
+            "regression": {
+              "passed": 0,
+              "failed": 30,
+              "skipped": 0,
+              "errors": 0
+            }
+          },
+          "evidence": "results/screening/characterization30/ljson-construction/natural_buggy"
+        },
+        {
+          "variant": "stabilized_buggy",
+          "passed_all_checks": true,
+          "checks_passed": 60,
+          "checks_total": 60,
+          "outcomes": {
+            "flake": {
+              "passed": 60,
+              "failed": 0,
+              "skipped": 0,
+              "errors": 0
+            },
+            "regression": {
+              "passed": 0,
+              "failed": 30,
+              "skipped": 0,
+              "errors": 0
+            }
+          },
+          "evidence": "results/screening/ljson-stabilization-v2/ljson-construction/stabilized_buggy"
+        },
+        {
+          "variant": "natural_fixed",
+          "passed_all_checks": true,
+          "checks_passed": 60,
+          "checks_total": 60,
+          "outcomes": {
+            "flake": {
+              "passed": 30,
+              "failed": 30,
+              "skipped": 0,
+              "errors": 0
+            },
+            "regression": {
+              "passed": 30,
+              "failed": 0,
+              "skipped": 0,
+              "errors": 0
+            }
+          },
+          "evidence": "results/screening/characterization30/ljson-construction/natural_fixed"
+        },
+        {
+          "variant": "stabilized_fixed",
+          "passed_all_checks": true,
+          "checks_passed": 60,
+          "checks_total": 60,
+          "outcomes": {
+            "flake": {
+              "passed": 60,
+              "failed": 0,
+              "skipped": 0,
+              "errors": 0
+            },
+            "regression": {
+              "passed": 30,
+              "failed": 0,
+              "skipped": 0,
+              "errors": 0
+            }
+          },
+          "evidence": "results/screening/ljson-stabilization-v2/ljson-construction/stabilized_fixed"
+        }
+      ]
+    },
+    {
+      "id": "python-fs-read",
+      "repository": "https://github.com/chaosmail/python-fs",
+      "revision": "c957027d55c85fe917f546a123a197aaa5f67c58",
+      "paired_bug_task": true,
+      "targeted_validation_passed": true,
+      "agent_ready": false,
+      "broader_validation": {
+        "passed": true,
+        "outcomes": {
+          "passed": 31,
+          "failed": 0,
+          "skipped": 0,
+          "errors": 0
+        },
+        "evidence": "results/screening/fullsuite1/python-fs-read/stabilized_fixed"
+      },
+      "cohort_ready_for_harness_integration": true,
+      "variants": [
+        {
+          "variant": "natural_buggy",
+          "passed_all_checks": true,
+          "checks_passed": 60,
+          "checks_total": 60,
+          "outcomes": {
+            "flake": {
+              "passed": 30,
+              "failed": 30,
+              "skipped": 0,
+              "errors": 0
+            },
+            "regression": {
+              "passed": 0,
+              "failed": 30,
+              "skipped": 0,
+              "errors": 0
+            }
+          },
+          "evidence": "results/screening/characterization30/python-fs-read/natural_buggy"
+        },
+        {
+          "variant": "stabilized_buggy",
+          "passed_all_checks": true,
+          "checks_passed": 60,
+          "checks_total": 60,
+          "outcomes": {
+            "flake": {
+              "passed": 60,
+              "failed": 0,
+              "skipped": 0,
+              "errors": 0
+            },
+            "regression": {
+              "passed": 0,
+              "failed": 30,
+              "skipped": 0,
+              "errors": 0
+            }
+          },
+          "evidence": "results/screening/characterization30/python-fs-read/stabilized_buggy"
+        },
+        {
+          "variant": "natural_fixed",
+          "passed_all_checks": true,
+          "checks_passed": 60,
+          "checks_total": 60,
+          "outcomes": {
+            "flake": {
+              "passed": 30,
+              "failed": 30,
+              "skipped": 0,
+              "errors": 0
+            },
+            "regression": {
+              "passed": 30,
+              "failed": 0,
+              "skipped": 0,
+              "errors": 0
+            }
+          },
+          "evidence": "results/screening/characterization30/python-fs-read/natural_fixed"
+        },
+        {
+          "variant": "stabilized_fixed",
+          "passed_all_checks": true,
+          "checks_passed": 60,
+          "checks_total": 60,
+          "outcomes": {
+            "flake": {
+              "passed": 60,
+              "failed": 0,
+              "skipped": 0,
+              "errors": 0
+            },
+            "regression": {
+              "passed": 30,
+              "failed": 0,
+              "skipped": 0,
+              "errors": 0
+            }
+          },
+          "evidence": "results/screening/characterization30/python-fs-read/stabilized_fixed"
+        }
+      ]
+    },
+    {
+      "id": "python-fs-write",
+      "repository": "https://github.com/chaosmail/python-fs",
+      "revision": "88407c7a9e4390c7789de5d01ce1419d7a35f14f",
+      "paired_bug_task": true,
+      "targeted_validation_passed": true,
+      "agent_ready": false,
+      "broader_validation": {
+        "passed": true,
+        "outcomes": {
+          "passed": 33,
+          "failed": 0,
+          "skipped": 0,
+          "errors": 0
+        },
+        "evidence": "results/screening/fullsuite1/python-fs-write/stabilized_fixed"
+      },
+      "cohort_ready_for_harness_integration": true,
+      "variants": [
+        {
+          "variant": "natural_buggy",
+          "passed_all_checks": true,
+          "checks_passed": 60,
+          "checks_total": 60,
+          "outcomes": {
+            "flake": {
+              "passed": 30,
+              "failed": 30,
+              "skipped": 0,
+              "errors": 0
+            },
+            "regression": {
+              "passed": 0,
+              "failed": 30,
+              "skipped": 0,
+              "errors": 0
+            }
+          },
+          "evidence": "results/screening/characterization30/python-fs-write/natural_buggy"
+        },
+        {
+          "variant": "stabilized_buggy",
+          "passed_all_checks": true,
+          "checks_passed": 60,
+          "checks_total": 60,
+          "outcomes": {
+            "flake": {
+              "passed": 60,
+              "failed": 0,
+              "skipped": 0,
+              "errors": 0
+            },
+            "regression": {
+              "passed": 0,
+              "failed": 30,
+              "skipped": 0,
+              "errors": 0
+            }
+          },
+          "evidence": "results/screening/characterization30/python-fs-write/stabilized_buggy"
+        },
+        {
+          "variant": "natural_fixed",
+          "passed_all_checks": true,
+          "checks_passed": 60,
+          "checks_total": 60,
+          "outcomes": {
+            "flake": {
+              "passed": 30,
+              "failed": 30,
+              "skipped": 0,
+              "errors": 0
+            },
+            "regression": {
+              "passed": 30,
+              "failed": 0,
+              "skipped": 0,
+              "errors": 0
+            }
+          },
+          "evidence": "results/screening/characterization30/python-fs-write/natural_fixed"
+        },
+        {
+          "variant": "stabilized_fixed",
+          "passed_all_checks": true,
+          "checks_passed": 60,
+          "checks_total": 60,
+          "outcomes": {
+            "flake": {
+              "passed": 60,
+              "failed": 0,
+              "skipped": 0,
+              "errors": 0
+            },
+            "regression": {
+              "passed": 30,
+              "failed": 0,
+              "skipped": 0,
+              "errors": 0
+            }
+          },
+          "evidence": "results/screening/characterization30/python-fs-write/stabilized_fixed"
+        }
+      ]
+    }
+  ]
+}

@@ -10,3 +10,5 @@ midpoint/*.out
 midpoint/*.bbl
 midpoint/*.blg
 output/pdf/*.log
+results/screening/pilot*/
+results/screening/order-pilot/

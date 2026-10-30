@@ -1,0 +1,781 @@
+{
+  "case": "ljson-empty",
+  "variant": "natural_fixed",
+  "trials": 30,
+  "python": "3.9.25 (main, Oct 31 2025, 23:16:58) \n[GCC 14.2.0]",
+  "platform": "Linux-7.0.14-orbstack-00380-ga7e0a2dc9535-aarch64-with-glibc2.41",
+  "case_manifest": {
+    "id": "ljson-empty",
+    "repository_key": "ljson",
+    "repository_url": "https://github.com/daknuett/ljson",
+    "revision": "3c04e5c81e1057bb0315ff44fcb984faa5151c15",
+    "recorded_revision": "1d3dc13001d9d2f61bcfbf9d5c5b16d44fb8076e",
+    "revision_relationship": "Historical bug-fix base; flakiness must be independently reproduced here, not assumed from IDoFT",
+    "flake_node": "test/test_ljson_mem.py::test_unique_check",
+    "category": "NIO",
+    "stabilization_source": "https://github.com/daknuett/ljson/pull/4",
+    "stabilization_patch": "screening/patches/ljson-empty-stabilize.patch",
+    "reference_commit": "5ace3f57d6e806b18059df5dd1ff19ab5beaab81",
+    "reference_source": "https://github.com/daknuett/ljson/commit/5ace3f57d6e806b18059df5dd1ff19ab5beaab81",
+    "reference_patch": "screening/patches/ljson-empty-reference.patch",
+    "regression": "screening/regressions/ljson-empty.py",
+    "task_description": "Allow Table.empty() to construct an empty in-memory slapdash table with its header and zero documents.",
+    "scope": "Local orthogonality screening; not an agent performance task result",
+    "applied_patches": [
+      "screening/patches/ljson-empty-reference.patch"
+    ],
+    "source_archive_sha256": "7cece2253d41e617c9c673d686a821b0ff8fd648fe90b1f62965dc2a2d50a57b",
+    "patch_sha256": {
+      "screening/patches/ljson-empty-reference.patch": "904b35e35a5223b05713fef06da755d67f2486735325bb1fe6601da20e4de3b5"
+    },
+    "regression_sha256": "4d1cc70e2b883555c24ed78be59954ce1ecff93e52d476782d4d5a021713daf3"
+  },
+  "aggregate_call_outcomes": {
+    "flake": {
+      "passed": 30,
+      "failed": 30,
+      "skipped": 0,
+      "errors": 0
+    },
+    "regression": {
+      "passed": 30,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0
+    }
+  },
+  "executions": [
+    {
+      "trial": 0,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 0,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 1,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 1,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 2,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 2,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 3,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 3,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 4,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 4,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 5,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 5,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 6,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 6,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 7,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 7,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 8,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 8,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 9,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 9,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 10,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 10,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 11,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 11,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 12,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 12,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 13,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 13,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 14,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 14,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 15,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 15,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 16,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 16,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 17,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 17,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 18,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 18,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 19,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 19,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 20,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 20,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 21,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 21,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 22,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 22,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 23,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 23,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 24,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 24,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 25,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 25,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 26,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 26,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 27,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 27,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 28,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 28,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 29,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 29,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    }
+  ],
+  "evidence_sha256": "b2b88aab64ad8810bd72e51558aaf8608cf4781c3d35ae0db47dcb3984bfe40e",
+  "environment": [
+    "attrs==24.3.0",
+    "docopt==0.6.2",
+    "iniconfig==2.1.0",
+    "packaging==24.2",
+    "pluggy==1.5.0",
+    "py==1.11.0",
+    "pytest==6.2.5",
+    "pytest-repeat==0.9.3",
+    "toml==0.10.2"
+  ]
+}

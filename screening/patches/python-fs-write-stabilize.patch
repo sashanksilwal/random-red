@@ -1,0 +1,10 @@
+--- a/fs/tests/test_touch.py
++++ b/fs/tests/test_touch.py
+@@ -25,6 +25,7 @@
+     fs.touch(new_file)
+ 
+     assert os.path.exists(new_file) is True
++    os.remove(new_file)
+ 
+ @pytest.mark.skipif(os.name == "nt", reason="does not work on windows")
+ def test_touch_on_directory():

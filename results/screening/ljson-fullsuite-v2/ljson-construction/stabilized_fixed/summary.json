@@ -1,0 +1,73 @@
+{
+  "case": "ljson-construction",
+  "variant": "stabilized_fixed",
+  "trials": 1,
+  "mode": "full-suite",
+  "python": "3.9.25 (main, Oct 31 2025, 23:16:58) \n[GCC 14.2.0]",
+  "platform": "Linux-7.0.14-orbstack-00380-ga7e0a2dc9535-aarch64-with-glibc2.41",
+  "case_manifest": {
+    "id": "ljson-construction",
+    "repository_key": "ljson",
+    "repository_url": "https://github.com/daknuett/ljson",
+    "revision": "8a139c3b4de71e3ff223eb296f115796b02c5ba8",
+    "recorded_revision": "1d3dc13001d9d2f61bcfbf9d5c5b16d44fb8076e",
+    "revision_relationship": "Historical bug-fix base; flakiness must be independently reproduced here, not assumed from IDoFT",
+    "flake_node": "test/test_ljson_mem.py::test_unique_check",
+    "category": "NIO",
+    "stabilization_source": "https://github.com/daknuett/ljson/pull/4",
+    "stabilization_patch": "screening/patches/ljson-construction-stabilize-v2.patch",
+    "reference_commit": "deee2814d1ef28c5e07da095afa9742c8df0c60a",
+    "reference_source": "https://github.com/daknuett/ljson/commit/deee2814d1ef28c5e07da095afa9742c8df0c60a",
+    "reference_patch": "screening/patches/ljson-construction-reference.patch",
+    "regression": "screening/regressions/ljson-construction.py",
+    "task_description": "Restore construction of concrete slapdash tables; correct class-method and abstract-method declarations.",
+    "scope": "Local orthogonality screening; not an agent performance task result",
+    "stabilization_adaptation": "Local extension of PR #4: deep-copy test data in test_edit and test_unique_check, including nested header modifiers. Assertions remain unchanged. The upstream test_contains assertion-relaxation hunk is deliberately not used.",
+    "applied_patches": [
+      "screening/patches/ljson-construction-stabilize-v2.patch",
+      "screening/patches/ljson-construction-reference.patch"
+    ],
+    "source_archive_sha256": "fc8b6e2d4f38b7557668a129a7a4c8a4e6a2b90bfb01af76000ecd307cab050a",
+    "patch_sha256": {
+      "screening/patches/ljson-construction-stabilize-v2.patch": "f40db9930e98aeb403e90e39d1dd1d1f8f6b22604fd3801aa4f83e80f16000a0",
+      "screening/patches/ljson-construction-reference.patch": "485e03966123f732c2898743e18b6b6aee982e1afde3e8ba60823210c130318a"
+    },
+    "regression_sha256": "0a7d82a8eb475941ad2b367f6220a1787a3fb125be57a218db75c16dd3085b8c"
+  },
+  "aggregate_call_outcomes": {
+    "full-suite": {
+      "passed": 34,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0
+    }
+  },
+  "executions": [
+    {
+      "trial": 0,
+      "phase": "full-suite",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 34,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    }
+  ],
+  "evidence_sha256": "d8769a5cb09bbd6d5dd6da08e68c1929bd826f431855fa7fa7e9c460c91cddf9",
+  "environment": [
+    "attrs==24.3.0",
+    "docopt==0.6.2",
+    "iniconfig==2.1.0",
+    "packaging==24.2",
+    "pluggy==1.5.0",
+    "py==1.11.0",
+    "py-cpuinfo==9.0.0",
+    "pytest==6.2.5",
+    "pytest-benchmark==3.4.1",
+    "pytest-repeat==0.9.3",
+    "toml==0.10.2"
+  ]
+}

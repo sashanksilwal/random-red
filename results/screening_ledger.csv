@@ -1,0 +1,13 @@
+project,recorded_revision,execution_status,recorded_case,paired_tasks,note
+https://github.com/airbrake/pybrake,9bf82941d8bf521055b258cea91596a11e4eb81f,NOT_EXECUTED,,,Deferred; not counted as reproduction or exclusion evidence
+https://github.com/apache/beam,faae168fa34e97475df70b707f4df91c4946c6ca,NOT_EXECUTED,,,Deferred; not counted as reproduction or exclusion evidence
+https://github.com/bpepple/metron-tagger,2be176293218fa101dd84c95c72b8ae646b2731a,NOT_EXECUTED,,,Deferred; not counted as reproduction or exclusion evidence
+https://github.com/Burnysc2/python-sc2,78d2ebe5c87aa9abc1e8a505f095ccd5e9dec358,NOT_EXECUTED,,,Deferred; not counted as reproduction or exclusion evidence
+https://github.com/chaosmail/python-fs,2567922ced9387e327e65f3244caff3b7af35684,REPRODUCED_30_TRIALS,python-fs-recorded,python-fs-read;python-fs-write,See retained evidence; historical task revisions separately validated
+https://github.com/chinapandaman/PyPDFForm,fcc1b297005a39900c1f928f602cbc5f38a1d60e,NOT_EXECUTED,,,Deferred; not counted as reproduction or exclusion evidence
+https://github.com/CitrineInformatics/citrine-python,cf2ec34cad3f1ff44478cad44e4918d7925cba25,NOT_EXECUTED,,,Deferred; not counted as reproduction or exclusion evidence
+https://github.com/CyberZHG/keras-layer-normalization,077dc72b6bae1a0551c3b879557478b587be340d,NOT_EXECUTED,,,Deferred; not counted as reproduction or exclusion evidence
+https://github.com/CyberZHG/keras-transformer,52a3fa27d5598eca23be9031fc67a011d42cbefb,NOT_EXECUTED,,,Deferred; not counted as reproduction or exclusion evidence
+https://github.com/daknuett/ljson,1d3dc13001d9d2f61bcfbf9d5c5b16d44fb8076e,REPRODUCED_30_TRIALS,ljson-recorded,ljson-empty;ljson-construction,See retained evidence; historical task revisions separately validated
+https://github.com/DanielSank/observed,d99fb99ff2a470a86efb2763685e8e2c021e799f,REPRODUCED_30_TRIALS,observed-recorded,,See retained evidence; historical task revisions separately validated
+https://github.com/davidhalter/parso,6ae0efa415c9790000dba70f87e6ece20d6a4101,REPRODUCED_30_TRIALS,parso-recorded,parso-keyword-only;parso-nonlocal,See retained evidence; historical task revisions separately validated

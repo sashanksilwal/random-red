@@ -13,9 +13,9 @@ The instructor asked for details of FlakiMe's injection, justification of its qu
 | Concern | Concrete response | Evidence/status |
 | --- | --- | --- |
 | What does FlakiMe inject? | Explain the JUnit runner example's exception after a passing execution and distinguish the Python adaptation. | Verified against the original paper; report Section 2.1. |
-| Is injection representative? | Treat independent outcome noise as a limited instrument. Compare actual natural traces, conditional patterns, order effects, exposure, and behavior before generalizing. | Protocol designed; validation not run. |
+| Is injection representative? | Treat independent outcome noise as a limited instrument. Compare actual natural traces, conditional patterns, order effects, exposure, and behavior before generalizing. | Real NIO sequences reproduced; comparisons of agent behavior under natural and injected feedback remain planned. |
 | Why SWE-bench Verified? | Remove it as the primary sampling frame; explain the primary-source audit and its nonrandom audited subset. | Report Section 1. |
-| Why not known flaky tests? | Audit pinned IDoFT Python metadata; screen naturally flaky tests and independent bug tasks. Consider ReproFlake if an executable cohort cannot be built. | Audit complete; local natural reproduction pending. |
+| Why not known flaky tests? | Audit pinned IDoFT Python metadata; screen naturally flaky tests and independent bug tasks. Consider ReproFlake if an executable cohort cannot be built. | Four recorded failures reproduced; six historical pairings validated across three repositories. |
 
 Primary references: [FlakiMe](https://arxiv.org/abs/1912.03197), [OpenAI audit](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/), [IDoFT](https://github.com/TestingResearchIllinois/idoft), [FlaPy](https://arxiv.org/abs/2305.04793), [ReproFlake](https://arxiv.org/abs/2605.21677).
 
@@ -27,14 +27,20 @@ Primary references: [FlakiMe](https://arxiv.org/abs/1912.03197), [OpenAI audit](
 - Audited 1,618 rows and generated a deterministic twelve-project screening queue.
 - Implemented explicit, selected-test pass-to-fail noise with persistent seeded event logging.
 - Verified the prototype with 14 local integration checks.
-- Completed the revised midpoint report, expected findings, threats, and remaining-work plan; compiled and visually reviewed its four ACM-format pages.
+- Completed the revised midpoint report, expected findings, threats, and remaining-work plan. The current five-page ACM report includes the new screening results and uses the original proposal's plain language.
+- Enabled the installed container runtime and built a digest-pinned Python 3.9 screening image.
+- Reproduced the four documented NIO failures for 30 trials each and checked their stabilization patches.
+- Validated six historical bug/flake pairings across three repositories with 30 trials in each of four patch combinations. The selected evidence contains 1,680 targeted pytest subprocesses.
+- Ran broader suites, retained the initial ljson failures, strengthened its data isolation without changing assertions, and reran the affected checks. Final broader reference-fixed suites pass.
+- Added full output, hash verification, a screening ledger, and evidence-validation checks. See `docs/screening.md` and `results/cohort_screening.json`.
+- Installed the requested Humanizer skill, preserved a pinned team copy and license, and added a project paper-writing skill to keep future revisions in the proposal's voice.
 
-There were no prior team implementation results supplied. No agent resolution figures are available. The Docker daemon was unavailable; a containerized experiment has not been run.
+There were no prior team implementation results supplied. No coding-agent trajectories or agent resolution figures are available. Current empirical evidence establishes reproduction and patch separation, not model robustness. Two tasks per project share a flaky mechanism. We also completed ordinary test-order checks in Observed and both historical ljson task revisions, with 30 trials per order and variant. These add inter-test order coverage without increasing the six-bug task count. See `results/test_order_screening.json` and the paper's measured figure.
 
 ## Execution gates
 
 1. **November 1: midpoint delivery.** Build and visually inspect the PDF; check sources, authors, requirements, and the eight-page limit. Team members review the report and agree on responsibilities. Course submission remains a human action unless separately requested.
-2. **November 2–8: establish feasibility.** Screen the twelve candidates. Pin environments and revisions. Reproduce pass and fail on unchanged code, including complete test orders. Pair a separate deterministic issue with hidden regression checks and an independent stabilization patch. Test reference/stabilization patch combinations. Aim for six tasks across three repositories; record every exclusion and failure. If too few qualify, explicitly narrow the study.
+2. **November 2–8: integrate the validated cohort and expand coverage.** Six historical pairings have passed local feasibility checks. Turn these into evaluator-isolated agent tasks, remove reference patches and evaluator checks from agent-visible material, and freeze commands and state lifetime. Continue screening the remaining candidates and seek order-dependent, timing, and concurrency cases. Do not count unexecuted candidates as evidence.
 3. **November 9–15: implement the experiment pipeline.** Build isolated checkouts, protected evaluator/state, command mediation, trace capture, and bounded reruns. Fix a model version, prompt, scaffold, and budget after a cost pilot. Pilot budgets: 40 tool calls and 20 minutes, not yet frozen. Do not start paid experiments without an agreed model and spending scope.
 4. **November 16–29: collect main evidence.** Six tasks × four natural conditions × three trajectories = 72. Run natural conditions first. Then three synthetic probabilities × six tasks × three repetitions = 54 more, reusing the 18 clean trajectories. Main total: 126. Extend only if screening and cost allow.
 5. **November 30–December 6: analyze.** Grade trusted tests with injection disabled. Estimate paired resolution differences with task-level uncertainty. Double-label a trace sample and report agreement. Inspect false success claims and test edits in context.

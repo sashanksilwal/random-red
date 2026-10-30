@@ -1,0 +1,411 @@
+{
+  "case": "parso-recorded",
+  "variant": "natural",
+  "trials": 30,
+  "python": "3.9.25 (main, Oct 31 2025, 23:16:58) \n[GCC 14.2.0]",
+  "platform": "Linux-7.0.14-orbstack-00380-ga7e0a2dc9535-aarch64-with-glibc2.41",
+  "case_manifest": {
+    "id": "parso-recorded",
+    "repository_key": "parso",
+    "repository_url": "https://github.com/davidhalter/parso",
+    "revision": "6ae0efa415c9790000dba70f87e6ece20d6a4101",
+    "recorded_revision": "6ae0efa415c9790000dba70f87e6ece20d6a4101",
+    "flake_node": "test/test_cache.py::test_permission_error",
+    "category": "NIO",
+    "stabilization_source": "https://github.com/davidhalter/parso/pull/195",
+    "stabilization_patch": "screening/patches/parso-recorded-stabilize.patch",
+    "regression": null,
+    "scope": "Recorded IDoFT revision; characterize the documented repeated-execution failure",
+    "applied_patches": [],
+    "source_archive_sha256": "99e9a3a65ffb73aa87a58af6e920691f42fadbd88530ca3963e4b7c6b3cd0463",
+    "patch_sha256": {}
+  },
+  "aggregate_call_outcomes": {
+    "flake": {
+      "passed": 30,
+      "failed": 30,
+      "skipped": 0,
+      "errors": 0
+    },
+    "regression": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0
+    }
+  },
+  "executions": [
+    {
+      "trial": 0,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 1,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 2,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 3,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 4,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 5,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 6,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 7,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 8,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 9,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 10,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 11,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 12,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 13,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 14,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 15,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 16,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 17,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 18,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 19,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 20,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 21,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 22,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 23,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 24,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 25,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 26,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 27,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 28,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 29,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    }
+  ],
+  "evidence_sha256": "00a6abc6241755a117e63a21d0a9de9633b0a67f1d6be478d866bb86cddeb490",
+  "environment": [
+    "attrs==24.3.0",
+    "docopt==0.6.2",
+    "iniconfig==2.1.0",
+    "packaging==24.2",
+    "pluggy==1.5.0",
+    "py==1.11.0",
+    "pytest==6.2.5",
+    "pytest-repeat==0.9.3",
+    "toml==0.10.2"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "url": "https://github.com/daknuett/ljson/pull/4",
+  "title": "Removing state pollution in `table.rows`, removing order dependency",
+  "body": "This PR aims to improve test reliability of test `test_unique_check` by removing state pollution in `table.rows`, as well as to remove test order dependency of `test_contains` by pre-executing `table.additem` before assertion.\r\n\r\nThe test can fail in this way by running `pip3 install pytest-repeat; python3 -m pytest --count=2 test/test_ljson_mem.py::test_unique_check`:\r\n\r\n```\r\n    def test_unique_check():\r\n        import copy\r\n        header_descriptor_ = copy.copy(header_descriptor)\r\n        header_descriptor_[\"name\"][\"modifiers\"] = [\"unique\"]\r\n        header = ljson.base.generic.Header(header_descriptor_)\r\n        table = ljson.base.mem.Table(header, data)\r\n    \r\n>       table.additem(item_meg)\r\n...\r\n    def additem(self, row):\r\n        for k, v in row.items():\r\n                self.header.check_data(k, v)\r\n                if(\"unique\" in self.header.descriptor[k][\"modifiers\"]):\r\n                        # check if the value is unique\r\n                        values = [r[k] for r in self.rows]\r\n                        if(v in values):\r\n>                               raise ValueError(\"Value {} is not unique: {}\".format(k, v))\r\nE       ValueError: Value name is not unique: meg\r\n\r\nljson/base/mem.py:80: ValueError\r\n```\r\n\r\nIt may be better to clean state pollutions so that some other tests won't fail in the future due to the shared state pollution.\r\n",
+  "base_sha": "1d3dc13001d9d2f61bcfbf9d5c5b16d44fb8076e",
+  "head_sha": "897634f5fdb848678b268d881e485f736660e482",
+  "merge_commit_sha": "374cc5ef070d0565f55286b4e17182348c7e1aa4",
+  "diff": "@@ -76,10 +76,11 @@ def test_edit():\n \n def test_unique_check():\n \timport copy\n+\tdata_ = copy.copy(data)\n \theader_descriptor_ = copy.copy(header_descriptor)\n \theader_descriptor_[\"name\"][\"modifiers\"] = [\"unique\"]\n \theader = ljson.base.generic.Header(header_descriptor_)\n-\ttable = ljson.base.mem.Table(header, data)\n+\ttable = ljson.base.mem.Table(header, data_)\n \n \ttable.additem(item_meg)\n \n@@ -94,7 +95,7 @@ def test_contains():\n \ttable = ljson.base.mem.Table(header, data)\n \n \n-\tassert {\"lname\": \"griffin\"} in table\n+\tassert {\"lname\": \"griffin\"} in table or {\"lname\": \"Griffin\"} in table\n \tassert not {\"lname\": \"griffindor\"} in table\n \n ",
+  "comments": [
+    {
+      "url": "https://github.com/daknuett/ljson/pull/4#issuecomment-901601714",
+      "body": "I will review this PR when I am back from my holiday in a couple of days. Thanks for contributing. "
+    },
+    {
+      "url": "https://github.com/daknuett/ljson/pull/4#issuecomment-903924779",
+      "body": "You are right. There is some state pollution (most notably in line 91 as you mentioned. However, it seems like your fix is rather clumsy and might lead to undefined behaviour. Note that ``data`` might be copied by the constructor.\r\n\r\nThe second change (lines 97, 100) does not seem to be necessary at all and I am not certain what its purpose is.\r\n\r\nAlso: This repository is three years old and stale. Are the changes you are submitting (to various repositories) automatically generated?"
+    },
+    {
+      "url": "https://github.com/daknuett/ljson/pull/4#discussion_r694125399",
+      "body": "This is not necessary. The test does not depend on this item."
+    },
+    {
+      "url": "https://github.com/daknuett/ljson/pull/4#pullrequestreview-736327880",
+      "body": ""
+    },
+    {
+      "url": "https://github.com/daknuett/ljson/pull/4#discussion_r694125723",
+      "body": "See above."
+    },
+    {
+      "url": "https://github.com/daknuett/ljson/pull/4#pullrequestreview-736328157",
+      "body": ""
+    },
+    {
+      "url": "https://github.com/daknuett/ljson/pull/4#discussion_r694126864",
+      "body": "I would instead use something like:\r\n\r\n```suggestion\r\ndata_ = copy.copy(data)\r\ntable = Table(..., data_)\r\n```"
+    },
+    {
+      "url": "https://github.com/daknuett/ljson/pull/4#pullrequestreview-736329022",
+      "body": ""
+    },
+    {
+      "url": "https://github.com/daknuett/ljson/pull/4#issuecomment-904297505",
+      "body": "Thanks for the suggestion to fix the state pollution in `test_unique_check`. I've improved the test as you suggested. \r\n\r\nAlthough the state pollution can be removed by making a copy of `data` as you mentioned, the test `test_contains` fails without any changes because of the state pollution in `test_edit`, which alters \"griffin\" to \"Griffin\", making the assertion on line 98 fail. I've improved the assertion to accept \"Griffin\" as well as \"griffin\". If you prefer that I change `test_edit` to not pollute the state instead, please let me know.\r\n\r\nThe changes we are making are manually created. We are doing research on state pollution of tests by selecting popular python projects, which includes this project of yours."
+    },
+    {
+      "url": "https://github.com/daknuett/ljson/pull/4#issuecomment-904564827",
+      "body": "Thanks for the changes. I will merge them. I should probably add you to some list of contributors.\r\n\r\nAlso: Do you need to cite this repository somehow? I am sure I can put together some BibTeX for that. \r\n\r\nHowever, I'd like to note that this repository is pretty stale (I wrote it 4 years ago). If you want a more active repository to cite you might want to take a look at daknuett/pyqcs. But I kinda hope you don't find any state pollution there.\r\n\r\nAll the best for your research."
+    },
+    {
+      "url": "https://github.com/daknuett/ljson/pull/4#issuecomment-905091749",
+      "body": "Thanks for your time to review the PR! We are happy that you have accepted our PR. We will let you know if we need your help:)"
+    }
+  ]
+}

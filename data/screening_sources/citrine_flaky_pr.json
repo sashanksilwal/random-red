@@ -1,0 +1,31 @@
+{
+  "url": "https://github.com/CitrineInformatics/citrine-python/pull/690",
+  "title": "Fix the flakiness of test_functions.py::test_shadow_classes_in_module",
+  "body": "# Citrine Python PR\r\n\r\n## Description \r\nThis PR aims to fix flaky `tests/_util/test_functions.py::test_shadow_classes_in_module`. In previous versions, the test will run into failure when running for multiple times. And the reason is that the status of `target_mod` module is not cleared. The test failure can be reproduced by\r\n`pip install pytest-flakefinder`\r\n`pytest --flake-finder --flake-runs=2 tests/_util/test_functions.py::test_shadow_classes_in_module`\r\nNotice that the PR is modifying the test to make it more robust without changing the source code.\r\n\r\n### PR Type:\r\n- [ ] Breaking change (fix or feature that would cause existing functionality to change)\r\n- [x] Bug fix (non-breaking change which fixes an issue)\r\n- [ ] New feature (non-breaking change which adds functionality)\r\n\r\n### Adherence to team decisions\r\n- [ ] I have added tests for 100% coverage (no change in source code).\r\n- [ ] I have written Numpy-style docstrings for every method and class (no new methods nor classes). \r\n- [x] I have communicated the downstream consequences of the PR to others.\r\n- [ ] I have bumped the version in setup.py (no library updated).\r\n",
+  "base_sha": "43bde84024b32a5efd4ba3fe58532fb2188438f4",
+  "head_sha": "591ce72c86a10344e86af409e858761cd4ffb2e5",
+  "merge_commit_sha": "9b4f54c53fe36f8dc968ba935be8daef92d15267",
+  "diff": "@@ -1 +1 @@\n-__version__ = '1.10.0'\n+__version__ = '1.10.1'\n@@ -101,6 +101,10 @@ def test_shadow_classes_in_module():\n     assert issubclass(copied_class, source_mod.ExampleClass)\n     assert issubclass(source_mod.ExampleClass, copied_class)\n \n+    # Reset target_mod status\n+    for attr in dir(target_mod):\n+        delattr(target_mod, attr)\n+\n \n def test_migrate_deprecated_argument():\n     with pytest.raises(ValueError):",
+  "comments": [
+    {
+      "url": "https://github.com/CitrineInformatics/citrine-python/pull/690#issuecomment-939154921",
+      "body": "Thanks for the contribution @shenganzhang. It just needs a version bump to pass the PR check."
+    },
+    {
+      "url": "https://github.com/CitrineInformatics/citrine-python/pull/690#issuecomment-939225634",
+      "body": "> Thanks for the contribution @shenganzhang. It just needs a version bump to pass the PR check.\r\n\r\nThank you! How could I make that version bump?"
+    },
+    {
+      "url": "https://github.com/CitrineInformatics/citrine-python/pull/690#issuecomment-940124706",
+      "body": "> Thank you! How could I make that version bump?\r\n\r\nYou update the version file, [here](https://github.com/CitrineInformatics/citrine-python/blob/main/src/citrine/__version__.py). This type of change corresponds to a [patch version bump](https://semver.org/)."
+    },
+    {
+      "url": "https://github.com/CitrineInformatics/citrine-python/pull/690#issuecomment-940361977",
+      "body": "> You update the version file, [here](https://github.com/CitrineInformatics/citrine-python/blob/main/src/citrine/__version__.py). This type of change corresponds to a [patch version bump](https://semver.org/).\r\n\r\nI've updated the version to 1.10.1"
+    },
+    {
+      "url": "https://github.com/CitrineInformatics/citrine-python/pull/690#pullrequestreview-776604659",
+      "body": ""
+    }
+  ]
+}

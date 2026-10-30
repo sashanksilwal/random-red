@@ -1,0 +1,34 @@
+--- a/test/test_ljson_mem.py
++++ b/test/test_ljson_mem.py
+@@ -41,7 +41,7 @@
+ 
+ def test_edit():
+ 	import copy
+-	data_ = copy.copy(data)
++	data_ = copy.deepcopy(data)
+ 	header = ljson.base.generic.Header(header_descriptor)
+ 	table = ljson.base.mem.Table(header, data_)
+ 
+@@ -62,10 +62,11 @@
+ 
+ def test_unique_check():
+ 	import copy
+-	header_descriptor_ = copy.copy(header_descriptor)
++	data_ = copy.deepcopy(data)
++	header_descriptor_ = copy.deepcopy(header_descriptor)
+ 	header_descriptor_["name"]["modifiers"] = ["unique"]
+ 	header = ljson.base.generic.Header(header_descriptor_)
+-	table = ljson.base.mem.Table(header, data)
++	table = ljson.base.mem.Table(header, data_)
+ 
+ 	table.additem(item_meg)
+ 
+@@ -89,7 +90,7 @@
+ 	header = ljson.base.generic.Header(header_descriptor)
+ 	table = ljson.base.mem.Table(header, copy.copy(data))
+ 
+-	data_ = copy.copy(data)
++	data_ = copy.deepcopy(data)
+ 
+ 	del(data_[0])
+ 

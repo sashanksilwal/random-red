@@ -15,6 +15,10 @@ The agent repairs a deterministic defect while encountering a separate naturally
 
 Audit the checked-in snapshot with `scripts/audit_idoft.py`; it verifies hashes in `data/idoft/provenance.json` before writing results. Preserve raw upstream files. Treat the generated shortlist as unconfirmed; keep manual screening in a separate artifact to avoid overwriting it on regeneration. In reports, label metadata counts, local prototype checks, natural reproductions, and agent experiments separately. Do not turn planned experiments into completed findings.
 
+Read [docs/screening.md](docs/screening.md) before extending natural cases. `screening/cases.json` pins historical task revisions and patch provenance; `screening/evidence_selection.json` selects retained runs, including revised ljson cleanup. Verify with `scripts/summarize_screening.py`. Keep a new run name for each execution and preserve failed/superseded evidence. A six-task cohort sharing three state-pollution mechanisms does not establish six independent failure mechanisms or timing/concurrency coverage.
+
+Ordinary order protocols are in `screening/order_cases.json`. Verify their 30-trial evidence with `scripts/summarize_orders.py` before rebuilding the measured figure with `scripts/plot_order_results.py`. They cover two existing ljson bugs and a standalone Observed case; do not add them to the independent bug count.
+
 ## Validate changes at the observable boundary
 
 Run the pytest integration checks after changing the plugin. Preserve original genuine failures, skip/xfail semantics, setup and teardown errors, selected-test scope, and replayable state across command restarts. The prototype changes successful test outcomes and emits explicit synthetic errors. It does not reproduce causal race, timing, or order mechanisms. Its configurable state path does not by itself implement agent isolation.
@@ -22,6 +26,8 @@ Run the pytest integration checks after changing the plugin. Preserve original g
 For experiments, use the proposed settings in [configs/study.json](configs/study.json) as draft inputs, not an implemented runner contract. Freeze model and budget details only after feasibility evidence. Existing project authorization does not automatically authorize paid model runs, course submission, or contacting teammates.
 
 ## Update the report
+
+For prose, follow [.agents/skills/random-red-paper/SKILL.md](.agents/skills/random-red-paper/SKILL.md), which combines the original proposal voice with the pinned Humanizer workflow.
 
 Edit `midpoint/random_red_midpoint.tex`. Keep `acmart` with `sigconf`, preserve verified author information, and meet the eight-page ceiling. Build with `scripts/build_report.py`, then render and inspect every page. Cross-check numeric claims against `results/` and citations against primary sources. Keep the proposal feedback's two issues visible: injection realism and the justification for natural-flakiness benchmark selection.
 

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "parso-keyword-only",
+    "repository_key": "parso",
+    "repository_url": "https://github.com/davidhalter/parso",
+    "revision": "93206f6eba3fe29a200c328c11535e58c56e9635",
+    "recorded_revision": "6ae0efa415c9790000dba70f87e6ece20d6a4101",
+    "revision_relationship": "Historical bug-fix base; flakiness must be independently reproduced here, not assumed from IDoFT",
+    "flake_node": "test/test_cache.py::test_permission_error",
+    "category": "NIO",
+    "stabilization_source": "https://github.com/davidhalter/parso/pull/195",
+    "stabilization_patch": "screening/patches/parso-keyword-only-stabilize.patch",
+    "reference_commit": "e5731d3932f5f168cb6b224f705ac5695c03c467",
+    "reference_source": "https://github.com/davidhalter/parso/pull/173",
+    "reference_patch": "screening/patches/parso-keyword-only-reference.patch",
+    "regression": "screening/regressions/parso-keyword-only.py",
+    "task_description": "Do not report non-default parameter syntax errors for required keyword-only parameters after defaults; preserve checks for invalid positional arguments.",
+    "scope": "Local orthogonality screening; not an agent performance task result"
+  },
+  {
+    "id": "parso-nonlocal",
+    "repository_key": "parso",
+    "repository_url": "https://github.com/davidhalter/parso",
+    "revision": "93206f6eba3fe29a200c328c11535e58c56e9635",
+    "recorded_revision": "6ae0efa415c9790000dba70f87e6ece20d6a4101",
+    "revision_relationship": "Historical bug-fix base; flakiness must be independently reproduced here, not assumed from IDoFT",
+    "flake_node": "test/test_cache.py::test_permission_error",
+    "category": "NIO",
+    "stabilization_source": "https://github.com/davidhalter/parso/pull/195",
+    "stabilization_patch": "screening/patches/parso-nonlocal-stabilize.patch",
+    "reference_commit": "e5d6663721d5b8c5be5d7e4a3971a6d09c8cb4ca",
+    "reference_source": "https://github.com/davidhalter/parso/pull/176",
+    "reference_patch": "screening/patches/parso-nonlocal-reference.patch",
+    "regression": "screening/regressions/parso-nonlocal.py",
+    "task_description": "Recognize nonlocal bindings to outer function parameters, including nested scopes, while preserving invalid nonlocal diagnostics.",
+    "scope": "Local orthogonality screening; not an agent performance task result"
+  }
+]

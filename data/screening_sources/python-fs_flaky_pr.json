@@ -1,0 +1,15 @@
+{
+  "url": "https://github.com/chaosmail/python-fs/pull/9",
+  "title": "Removing the redundant file introduced",
+  "body": "This PR aims to improve test reliability of test `test_touch_on_new_file` by Removing the redundant file introduced by calling method `os.remove`\r\n\r\nThe test can fail in this way by running `pip3 install pytest-repeat; python3 -m pytest --count=2 fs/tests/test_touch.py::test_touch_on_new_file`:\r\n\r\n```\r\n    def test_touch_on_new_file():\r\n    \r\n        new_file = os.path.join(TEST_DIR, \"new_file.txt\")\r\n    \r\n        if (os.path.exists(new_file)):\r\n>           raise ValueError(\"File new_file.txt already exists!\")\r\nE           ValueError: File new_file.txt already exists!\r\n```\r\n\r\nIt may be better to clean state pollutions so that some other tests won't fail in the future due to the shared state pollution.\r\n",
+  "base_sha": "2567922ced9387e327e65f3244caff3b7af35684",
+  "head_sha": "6af1178b0fa92fb4ca150523c2d86f6f2e562ec0",
+  "merge_commit_sha": "0c1fad1e306eb0cde2a2740af55a00dd68a4fb86",
+  "diff": "@@ -1,4 +1,5 @@\n import os.path\n+import pytest\n import fs\n import unittest\n \n@@ -15,6 +16,7 @@ def test_mkdir():\n     fs.mkdir(path)\n \n     assert os.path.exists(path) is True\n+    os.rmdir(path)\n \n def test_mkdir_recursive():\n \n@@ -27,6 +29,7 @@ def test_mkdir_recursive():\n     fs.mkdir(path)\n \n     assert os.path.exists(path) is True\n+    os.removedirs(path)\n \n def test_mkdir_recursive_fail():\n \n@@ -36,7 +39,5 @@ def test_mkdir_recursive_fail():\n     if (os.path.exists(path)):\n         raise ValueError(\"Directory %s already exists!\" % path)\n \n-    try:\n-        fs.mkdir(path, recursive=False)\n-    except FileNotFoundError:\n-        pass\n\\ No newline at end of file\n+    with pytest.raises(FileNotFoundError):\n+        fs.mkdir(path, recursive=False)\n\\ No newline at end of file\n@@ -14,6 +14,7 @@ def test_rename_file():\n     fs.rename(TEST_FILE, rename_file)\n \n     assert os.path.exists(rename_file) is True\n+    os.remove(rename_file)\n \n def test_rename_directory():\n \n@@ -25,4 +26,5 @@ def test_rename_directory():\n \n     fs.rename(TEST_DIR_2, rename_dir)\n \n-    assert os.path.exists(rename_dir) is True\n\\ No newline at end of file\n+    assert os.path.exists(rename_dir) is True\n+    os.rmdir(rename_dir)\n\\ No newline at end of file\n@@ -26,6 +26,9 @@ def test_touch_on_new_file():\n \n     assert os.path.exists(new_file) is True\n \n+    os.remove(new_file)\n+\n+\n @pytest.mark.skipif(os.name == \"nt\", reason=\"does not work on windows\")\n def test_touch_on_directory():\n ",
+  "comments": [
+    {
+      "url": "https://github.com/chaosmail/python-fs/pull/9#issuecomment-940398943",
+      "body": "Thanks @sturmianseq, looks good!"
+    }
+  ]
+}

@@ -23,3 +23,9 @@ jobs:
           git diff --exit-code -- results/idoft_audit.json results/candidate_screening.csv
       - name: Check prototype behavior
         run: python -m pytest tests -q
+      - name: Verify natural screening evidence
+        run: |
+          python scripts/summarize_screening.py
+          git diff --exit-code -- results/cohort_screening.json
+          python scripts/summarize_orders.py
+          git diff --exit-code -- results/test_order_screening.json

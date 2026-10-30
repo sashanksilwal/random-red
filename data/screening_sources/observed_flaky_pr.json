@@ -1,0 +1,39 @@
+{
+  "url": "https://github.com/DanielSank/observed/pull/24",
+  "title": "Improve reliability of test_discard by resetting the pre-state",
+  "body": "This PR aims to improve the reliability of the test `TestBasics.test_discard` by resetting the pre-state.\r\n\r\nThe test can fail if `self.buf` is in a polluted state before running the test:\r\n```        a.bar()\r\n>       assert a.buf == ['abar']\r\nE       AssertionError: assert ['abar', 'abar'] == ['abar']\r\nE         Left contains one more item: 'abar'\r\nE         Use -v to get the full diff\r\n\r\nobserved_test.py:291: AssertionError\r\n```",
+  "base_sha": "d99fb99ff2a470a86efb2763685e8e2c021e799f",
+  "head_sha": "90cc297b909e83bf1758ae93eec26190d9f54aa6",
+  "merge_commit_sha": "d1ac9a023e45bae624ed94d98c640e828c1c020c",
+  "diff": "@@ -225,7 +225,7 @@ class TestBasics:\n     \"\"\"Test that observers are called when the observed object is called.\"\"\"\n \n     @classmethod\n-    def setup_class(self):\n+    def setup_method(self):\n         self.buf = []\n \n     @classmethod",
+  "comments": [
+    {
+      "url": "https://github.com/DanielSank/observed/pull/24#issuecomment-893855585",
+      "body": "How did you get into a situation where `self.buf` wasn't empty? The `setup_class` method should be setting it to `[]` before every test."
+    },
+    {
+      "url": "https://github.com/DanielSank/observed/pull/24#issuecomment-893962393",
+      "body": "Actually `setup_class` runs only once before the test class (rather than before every test function).\r\nThis test has two potential issues:\r\n(1) The test `test_discard` can fail on the second run when run twice, e.g., with `pip install pytest-repeat; pytest --count=2 observed_test.py::TestBasics::test_discard`. So the test pollutes itself, and adding `self.buf = []` can fix this issue.\r\n(2) The test `test_callbacks` can fail when run after `test_discard`, e.g., with `pip install pytest-random-order; pytest --random-order observed_test.py::TestBasics -k \"discard or callbacks\"`.\r\n\r\nThese issues can also be fixed by changing the `setup_class` into `setup_method` so that `setup_method` is run before every test function. Let me know if you want me to update PR for this fix. Thanks!"
+    },
+    {
+      "url": "https://github.com/DanielSank/observed/pull/24#issuecomment-894408671",
+      "body": "Ah yes, please either use `setup_method` or just get ride of this whole idea of using `self.buf` and make it a local variable in each test instead. The only reason I used `self.` was to save some typing, which is kinda silly."
+    },
+    {
+      "url": "https://github.com/DanielSank/observed/pull/24#issuecomment-894634224",
+      "body": "Thanks for your comments! I have updated the PR. Two issues mentioned above are now fixed with `setup_method`. "
+    },
+    {
+      "url": "https://github.com/DanielSank/observed/pull/24#issuecomment-894931803",
+      "body": "Thanks. This looks fine but I'm still puzzled but what brought us here. I just cloned the repo and ran\r\n`pytest observed_test.py`\r\nand found all tests passing. Can you provided an example of the tests failing?"
+    },
+    {
+      "url": "https://github.com/DanielSank/observed/pull/24#issuecomment-894943744",
+      "body": "To be honest, I am conducting a rigorous and interesting research project on software testing. More specifically, we ran the tests twice to see whether the test would fail on the second run. A non-idempotent test (namely PASS,FAIL when running twice) can indicate that there is state pollution in your test suite, which may further lead to test order dependence. Order-dependent tests are a main category of flaky tests, an emergent topic in research.\r\n\r\n`pip install pytest-repeat; pytest --count=2 observed_test.py::TestBasics::test_discard` is the command to reproduce the failure that we have found.\r\n\r\n`pip install pytest-random-order; pytest --random-order observed_test.py::TestBasics -k \"discard or callbacks\"` can fail when running multiple times, which indicates that `test_callbacks` and `test_discard` are order-dependent tests."
+    },
+    {
+      "url": "https://github.com/DanielSank/observed/pull/24#issuecomment-898694336",
+      "body": "Very nice. Thanks for the explanation."
+    }
+  ]
+}

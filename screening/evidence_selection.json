@@ -1,0 +1,21 @@
+{
+  "default_run": "characterization30",
+  "variant_runs": {
+    "ljson-empty": {
+      "stabilized_buggy": "ljson-stabilization-v2",
+      "stabilized_fixed": "ljson-stabilization-v2"
+    },
+    "ljson-construction": {
+      "stabilized_buggy": "ljson-stabilization-v2",
+      "stabilized_fixed": "ljson-stabilization-v2"
+    }
+  },
+  "broad_runs": {
+    "parso-keyword-only": "parso-fullsuite-doctests",
+    "parso-nonlocal": "parso-fullsuite-doctests",
+    "python-fs-read": "fullsuite1",
+    "python-fs-write": "fullsuite1",
+    "ljson-empty": "ljson-fullsuite-v2",
+    "ljson-construction": "ljson-fullsuite-v2"
+  }
+}
