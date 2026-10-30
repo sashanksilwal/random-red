@@ -27,7 +27,7 @@ Primary references: [FlakiMe](https://arxiv.org/abs/1912.03197), [OpenAI audit](
 - Audited 1,618 rows and generated a deterministic twelve-project screening queue.
 - Implemented explicit, selected-test pass-to-fail noise with persistent seeded event logging.
 - Verified the prototype with 14 local integration checks.
-- Completed the revised midpoint report, expected findings, threats, and remaining-work plan. The current five-page ACM report includes the new screening results and uses the original proposal's plain language.
+- Completed the revised midpoint report, expected findings, threats, and remaining-work plan. The current ACM report includes the new screening results and uses the original proposal's plain language.
 - Enabled the installed container runtime and built a digest-pinned Python 3.9 screening image.
 - Reproduced the four documented NIO failures for 30 trials each and checked their stabilization patches.
 - Validated six historical bug/flake pairings across three repositories with 30 trials in each of four patch combinations. The selected evidence contains 1,680 targeted pytest subprocesses.
@@ -35,7 +35,7 @@ Primary references: [FlakiMe](https://arxiv.org/abs/1912.03197), [OpenAI audit](
 - Added full output, hash verification, a screening ledger, and evidence-validation checks. See `docs/screening.md` and `results/cohort_screening.json`.
 - Installed the requested Humanizer skill, preserved a pinned team copy and license, and added a project paper-writing skill to keep future revisions in the proposal's voice.
 
-There were no prior team implementation results supplied. No coding-agent trajectories or agent resolution figures are available. Current empirical evidence establishes reproduction and patch separation, not model robustness. Two tasks per project share a flaky mechanism. We also completed ordinary test-order checks in Observed and both historical ljson task revisions, with 30 trials per order and variant. These add inter-test order coverage without increasing the six-bug task count. See `results/test_order_screening.json` and the paper's measured figure.
+There were no prior team implementation results supplied. Two local-model engineering trajectories are retained, along with a separate paid pilot. These small pilots do not establish model robustness; see `docs/local_pilot.md` and `docs/perplexity_pilot.md`. Two tasks per project share a flaky mechanism. We also completed ordinary test-order checks in Observed and both historical ljson task revisions, with 30 trials per order and variant. These add inter-test order coverage without increasing the six-bug task count. See `results/test_order_screening.json` and the paper's measured figure.
 
 ## Execution gates
 
@@ -43,7 +43,7 @@ There were no prior team implementation results supplied. No coding-agent trajec
 2. **November 2–8: integrate the validated cohort and expand coverage.** Six historical pairings have passed local feasibility checks. Turn these into evaluator-isolated agent tasks, remove reference patches and evaluator checks from agent-visible material, and freeze commands and state lifetime. Continue screening the remaining candidates and seek order-dependent, timing, and concurrency cases. Do not count unexecuted candidates as evidence.
 3. **November 9–15: implement the experiment pipeline.** Build isolated checkouts, protected evaluator/state, command mediation, trace capture, and bounded reruns. Fix a model version, prompt, scaffold, and budget after a cost pilot. Pilot budgets: 40 tool calls and 20 minutes, not yet frozen. Do not start paid experiments without an agreed model and spending scope.
 4. **November 16–29: collect main evidence.** Six tasks × four natural conditions × three trajectories = 72. Run natural conditions first. Then three synthetic probabilities × six tasks × three repetitions = 54 more, reusing the 18 clean trajectories. Main total: 126. Extend only if screening and cost allow.
-5. **November 30–December 6: analyze.** Grade trusted tests with injection disabled. Estimate paired resolution differences with task-level uncertainty. Double-label a trace sample and report agreement. Inspect false success claims and test edits in context.
+5. **November 30–December 6: analyze.** Grade trusted tests with injection disabled. Report paired task outcomes grouped by project; retain shared mechanisms and repeated trajectories together in any exploratory resampling. Double-label a trace sample and report agreement. Inspect false success claims and test edits in context.
 6. **Remaining project period:** finish report, presentation, reproduction instructions, and evidence review. Additional model families and twelve-task expansion are optional extensions.
 
 ## Cohort admission checklist
@@ -59,4 +59,4 @@ There were no prior team implementation results supplied. No coding-agent trajec
 
 ## Outcome and interpretation rules
 
-RQ1 measures independently test-validated resolution and cost. RQ2 uses `docs/codebook.md`. RQ3 compares warnings and a maximum of three additional full-command reruns while showing all outcomes. Use task-level resampling for repeated trajectories, disclose the small sample, and separate infrastructure failures. Natural and synthetic arms remain separately reported. Do not infer semantic correctness solely from passing tests or infer real-world prevalence from this screened sample.
+RQ1 measures independently test-validated resolution and cost. RQ2 uses `docs/codebook.md`. RQ3 compares warnings and a maximum of three additional full-command reruns while showing all outcomes. Use project-level grouping for tasks that share mechanisms, disclose the three-project sample, and separate infrastructure failures. Natural and synthetic arms remain separately reported. Do not infer semantic correctness solely from passing tests or infer real-world prevalence from this screened sample.

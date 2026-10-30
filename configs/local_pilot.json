@@ -1,0 +1,19 @@
+{
+  "scope": "Two-trajectory engineering pilot; not an estimate of the effect of flakiness",
+  "case_id": "ljson-empty-order",
+  "model": "qwen2.5-coder:7b-instruct-q4_K_M",
+  "endpoint": "http://127.0.0.1:11434",
+  "conditions": ["stabilized_buggy", "natural_buggy"],
+  "seed": 17,
+  "temperature": 0.2,
+  "context_tokens": 8192,
+  "max_output_tokens": 512,
+  "max_actions": 12,
+  "max_wall_seconds_per_trajectory": 300,
+  "model_request_timeout_seconds": 90,
+  "tool_timeout_seconds": 30,
+  "history": "System prompt, issue and initial test feedback, then the last four action/result exchanges",
+  "mandatory_initial_test_order": "Polluter then victim; one test command counts toward the action budget",
+  "image": "random-red-screening:py39-benchmark",
+  "grading": "Fresh stabilized checkout; candidate production files only; trusted tests and hidden issue check restored"
+}

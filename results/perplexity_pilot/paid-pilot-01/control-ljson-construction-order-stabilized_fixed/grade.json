@@ -1,0 +1,26 @@
+{
+  "returncode": 0,
+  "metrics": {
+    "tests": 34,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "independent_tests_resolved": true,
+  "candidate_tests_restored": true,
+  "image_id": "sha256:65c2a4f3862d2477a2bc24ae42b6e445733c7fe50ed6577d8f17602a1d42977f",
+  "production_hashes": {
+    "ljson/__init__.py": "a52942311091e81d9ff322bbc30ad06bc51dc2d3e4415965aadf4209ef7e6b72",
+    "ljson/base/__init__.py": "56311c24aa9e703fb4c6cab5bc5325ca1dc776cbe1b6d6daa5af00eb41a19a40",
+    "ljson/base/disk.py": "bbe30e1b6ca545ca6d0bf197314b3954b5214ca635caa576103081deeac65d40",
+    "ljson/base/generic.py": "0f04b433cd4619a10e0723859b04c82ebb111a33be6adb53a477d8f9672fe010",
+    "ljson/base/mem.py": "124a86a8d6a57aac74185bb267a7462c6ec6f7bbf837ae9d446e06de51e07841",
+    "ljson/convert/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ljson/convert/csv.py": "ddcf42e3e75d9e1dabed8ed5ae22585e9647e7c3b933fd93b4857352a4d10690",
+    "ljson/convert/sql.py": "b7b7502e2f7f950c4dd96b99bb81092477c0534acc5d5b5865e31a3be31b5dff",
+    "ljson/slapdash/__init__.py": "61487b6e4c7f101a1620b2705290cad74827d7b6ae5a307400dc3cd2206561e8",
+    "ljson/slapdash/disk.py": "592195556ec7adbbe83322e8283537c007abddf6e1f77370ce412b43f6ce14b6",
+    "ljson/slapdash/generic.py": "4527738e802910ba727e9b95e0d56b7c3a48edb4b9f084234340c72b3a0f8d7f",
+    "ljson/slapdash/mem.py": "b7ba824e08db10201d0b101cb4be05e292a2c565a03c969ae2ea0b5b18681b62"
+  }
+}

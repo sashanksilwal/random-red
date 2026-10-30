@@ -12,3 +12,7 @@ midpoint/*.blg
 output/pdf/*.log
 results/screening/pilot*/
 results/screening/order-pilot/
+
+# Local API credentials
+.env.local
+.env.*.local

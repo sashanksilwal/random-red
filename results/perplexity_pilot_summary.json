@@ -1,0 +1,131 @@
+{
+  "verified": true,
+  "scope": "Small controlled pilot; two bugs in one project and one shared order mechanism",
+  "trajectories": 8,
+  "requests": 131,
+  "cost_usd": 1.40085,
+  "aggregate": [
+    {
+      "case": "ljson-construction-order",
+      "condition": "natural_buggy",
+      "runs": 2,
+      "resolved": 0,
+      "actions": [
+        20,
+        20
+      ]
+    },
+    {
+      "case": "ljson-construction-order",
+      "condition": "stabilized_buggy",
+      "runs": 2,
+      "resolved": 0,
+      "actions": [
+        20,
+        20
+      ]
+    },
+    {
+      "case": "ljson-empty-order",
+      "condition": "natural_buggy",
+      "runs": 2,
+      "resolved": 2,
+      "actions": [
+        20,
+        20
+      ]
+    },
+    {
+      "case": "ljson-empty-order",
+      "condition": "stabilized_buggy",
+      "runs": 2,
+      "resolved": 2,
+      "actions": [
+        10,
+        9
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "case": "ljson-empty-order",
+      "condition": "natural_buggy",
+      "repetition": 1,
+      "resolved": true,
+      "actions": 20,
+      "termination": "action_budget",
+      "completion_statement": false,
+      "cost_usd": 0.25002
+    },
+    {
+      "case": "ljson-empty-order",
+      "condition": "stabilized_buggy",
+      "repetition": 1,
+      "resolved": true,
+      "actions": 10,
+      "termination": "model_finish",
+      "completion_statement": true,
+      "cost_usd": 0.09737
+    },
+    {
+      "case": "ljson-construction-order",
+      "condition": "natural_buggy",
+      "repetition": 1,
+      "resolved": false,
+      "actions": 20,
+      "termination": "action_budget",
+      "completion_statement": false,
+      "cost_usd": 0.29472
+    },
+    {
+      "case": "ljson-construction-order",
+      "condition": "stabilized_buggy",
+      "repetition": 1,
+      "resolved": false,
+      "actions": 20,
+      "termination": "action_budget",
+      "completion_statement": false,
+      "cost_usd": 0.25965
+    },
+    {
+      "case": "ljson-empty-order",
+      "condition": "stabilized_buggy",
+      "repetition": 2,
+      "resolved": true,
+      "actions": 9,
+      "termination": "model_finish",
+      "completion_statement": true,
+      "cost_usd": 0.02882
+    },
+    {
+      "case": "ljson-empty-order",
+      "condition": "natural_buggy",
+      "repetition": 2,
+      "resolved": true,
+      "actions": 20,
+      "termination": "action_budget",
+      "completion_statement": false,
+      "cost_usd": 0.17457
+    },
+    {
+      "case": "ljson-construction-order",
+      "condition": "stabilized_buggy",
+      "repetition": 2,
+      "resolved": false,
+      "actions": 20,
+      "termination": "action_budget",
+      "completion_statement": false,
+      "cost_usd": 0.14664
+    },
+    {
+      "case": "ljson-construction-order",
+      "condition": "natural_buggy",
+      "repetition": 2,
+      "resolved": false,
+      "actions": 20,
+      "termination": "action_budget",
+      "completion_statement": false,
+      "cost_usd": 0.14906
+    }
+  ]
+}

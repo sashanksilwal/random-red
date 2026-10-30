@@ -32,3 +32,7 @@ For prose, follow [.agents/skills/random-red-paper/SKILL.md](.agents/skills/rand
 Edit `midpoint/random_red_midpoint.tex`. Keep `acmart` with `sigconf`, preserve verified author information, and meet the eight-page ceiling. Build with `scripts/build_report.py`, then render and inspect every page. Cross-check numeric claims against `results/` and citations against primary sources. Keep the proposal feedback's two issues visible: injection realism and the justification for natural-flakiness benchmark selection.
 
 For behavior analysis, use [docs/codebook.md](docs/codebook.md). Review test edits in the context of the issue and trajectory rather than labeling every change as tampering. Keep agent-edited tests separate from trusted grading.
+
+## Pilot evidence and spending
+
+The local and Perplexity pilots have distinct configurations and evidence. Read `docs/local_pilot.md` and `docs/perplexity_pilot.md`, then run their summary verifiers. Do not mix their different models or budgets into one effect estimate. Preserve failed runs, controls, and request-cost records. The one-time paid authorization is $5 with a $4.50 operational ceiling; do not reset the shared ledger or treat this as authorization for future paid studies.

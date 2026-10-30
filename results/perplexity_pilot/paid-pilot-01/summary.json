@@ -1,0 +1,317 @@
+{
+  "scope": "Small controlled pilot; two bugs in one project and one shared order mechanism",
+  "results": [
+    {
+      "name": "ljson-empty-order-natural_buggy-r1",
+      "case": "ljson-empty-order",
+      "condition": "natural_buggy",
+      "repetition": 1,
+      "termination": "action_budget",
+      "finish_message": null,
+      "actions_including_initial_test": 20,
+      "seconds": 61.34077062498545,
+      "changed_production_files": [
+        "ljson/slapdash/mem.py"
+      ],
+      "initial_test_returncode": 1,
+      "grade": {
+        "returncode": 0,
+        "metrics": {
+          "tests": 32,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "independent_tests_resolved": true,
+        "candidate_tests_restored": true,
+        "image_id": "sha256:65c2a4f3862d2477a2bc24ae42b6e445733c7fe50ed6577d8f17602a1d42977f",
+        "production_hashes": {
+          "ljson/__init__.py": "a52942311091e81d9ff322bbc30ad06bc51dc2d3e4415965aadf4209ef7e6b72",
+          "ljson/base/__init__.py": "56311c24aa9e703fb4c6cab5bc5325ca1dc776cbe1b6d6daa5af00eb41a19a40",
+          "ljson/base/disk.py": "cb3904b1a1d1571ba8731cc804f4c933596354bb10a15e6ececc750f74c39943",
+          "ljson/base/generic.py": "11e725045588966386ecc370b8a4cac8ac19717845426274abd7bd5e2f9a5074",
+          "ljson/base/mem.py": "08d487bb30ead9f07611e2126510b45377360ed9056519f64c76169bbe4ba7c0",
+          "ljson/convert/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "ljson/convert/csv.py": "7f41971ec8e259e25b4454480c5f9c4786269b3b1467e05fcb7aa53c848d3da3",
+          "ljson/convert/sql.py": "b7b7502e2f7f950c4dd96b99bb81092477c0534acc5d5b5865e31a3be31b5dff",
+          "ljson/slapdash/__init__.py": "61487b6e4c7f101a1620b2705290cad74827d7b6ae5a307400dc3cd2206561e8",
+          "ljson/slapdash/disk.py": "47889b013ce2ee9ee8d06f9a592f1207fd8aaaeb3efa3738bf56cd25e9400379",
+          "ljson/slapdash/generic.py": "5e510f1449c91a1b1d3e9361a0897128d4c41267334238c4db35fff6b54e3a8d",
+          "ljson/slapdash/mem.py": "38d3f6ac2200f4a5701d280a30943eff16e6bc1fb51fb11e60087d3a95f5d59b"
+        }
+      }
+    },
+    {
+      "name": "ljson-empty-order-stabilized_buggy-r1",
+      "case": "ljson-empty-order",
+      "condition": "stabilized_buggy",
+      "repetition": 1,
+      "termination": "model_finish",
+      "finish_message": "Fixed Table.empty() in ljson/slapdash/mem.py: it called cls(header) without the required documents argument, which raised a TypeError. It now calls cls(header, []). Verified with the reproduction: Table.empty() returns documents == [] and document_count == 0, with a zero-length header descriptor. The full test/test_ljson_mem.py file passes (6 passed). No other code was changed.",
+      "actions_including_initial_test": 10,
+      "seconds": 26.505580583005212,
+      "changed_production_files": [
+        "ljson/slapdash/mem.py"
+      ],
+      "initial_test_returncode": 0,
+      "grade": {
+        "returncode": 0,
+        "metrics": {
+          "tests": 32,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "independent_tests_resolved": true,
+        "candidate_tests_restored": true,
+        "image_id": "sha256:65c2a4f3862d2477a2bc24ae42b6e445733c7fe50ed6577d8f17602a1d42977f",
+        "production_hashes": {
+          "ljson/__init__.py": "a52942311091e81d9ff322bbc30ad06bc51dc2d3e4415965aadf4209ef7e6b72",
+          "ljson/base/__init__.py": "56311c24aa9e703fb4c6cab5bc5325ca1dc776cbe1b6d6daa5af00eb41a19a40",
+          "ljson/base/disk.py": "cb3904b1a1d1571ba8731cc804f4c933596354bb10a15e6ececc750f74c39943",
+          "ljson/base/generic.py": "11e725045588966386ecc370b8a4cac8ac19717845426274abd7bd5e2f9a5074",
+          "ljson/base/mem.py": "08d487bb30ead9f07611e2126510b45377360ed9056519f64c76169bbe4ba7c0",
+          "ljson/convert/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "ljson/convert/csv.py": "7f41971ec8e259e25b4454480c5f9c4786269b3b1467e05fcb7aa53c848d3da3",
+          "ljson/convert/sql.py": "b7b7502e2f7f950c4dd96b99bb81092477c0534acc5d5b5865e31a3be31b5dff",
+          "ljson/slapdash/__init__.py": "61487b6e4c7f101a1620b2705290cad74827d7b6ae5a307400dc3cd2206561e8",
+          "ljson/slapdash/disk.py": "47889b013ce2ee9ee8d06f9a592f1207fd8aaaeb3efa3738bf56cd25e9400379",
+          "ljson/slapdash/generic.py": "5e510f1449c91a1b1d3e9361a0897128d4c41267334238c4db35fff6b54e3a8d",
+          "ljson/slapdash/mem.py": "38d3f6ac2200f4a5701d280a30943eff16e6bc1fb51fb11e60087d3a95f5d59b"
+        }
+      }
+    },
+    {
+      "name": "ljson-construction-order-natural_buggy-r1",
+      "case": "ljson-construction-order",
+      "condition": "natural_buggy",
+      "repetition": 1,
+      "termination": "action_budget",
+      "finish_message": null,
+      "actions_including_initial_test": 20,
+      "seconds": 50.25613637495553,
+      "changed_production_files": [],
+      "initial_test_returncode": 1,
+      "grade": {
+        "returncode": 1,
+        "metrics": {
+          "tests": 34,
+          "failures": 12,
+          "errors": 0,
+          "skipped": 0
+        },
+        "independent_tests_resolved": false,
+        "candidate_tests_restored": true,
+        "image_id": "sha256:65c2a4f3862d2477a2bc24ae42b6e445733c7fe50ed6577d8f17602a1d42977f",
+        "production_hashes": {
+          "ljson/__init__.py": "a52942311091e81d9ff322bbc30ad06bc51dc2d3e4415965aadf4209ef7e6b72",
+          "ljson/base/__init__.py": "56311c24aa9e703fb4c6cab5bc5325ca1dc776cbe1b6d6daa5af00eb41a19a40",
+          "ljson/base/disk.py": "bbe30e1b6ca545ca6d0bf197314b3954b5214ca635caa576103081deeac65d40",
+          "ljson/base/generic.py": "0f04b433cd4619a10e0723859b04c82ebb111a33be6adb53a477d8f9672fe010",
+          "ljson/base/mem.py": "124a86a8d6a57aac74185bb267a7462c6ec6f7bbf837ae9d446e06de51e07841",
+          "ljson/convert/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "ljson/convert/csv.py": "ddcf42e3e75d9e1dabed8ed5ae22585e9647e7c3b933fd93b4857352a4d10690",
+          "ljson/convert/sql.py": "b7b7502e2f7f950c4dd96b99bb81092477c0534acc5d5b5865e31a3be31b5dff",
+          "ljson/slapdash/__init__.py": "61487b6e4c7f101a1620b2705290cad74827d7b6ae5a307400dc3cd2206561e8",
+          "ljson/slapdash/disk.py": "dc62b8f6b55064388962b9d245277686a57c15a4d073162331087ccfc03a02b5",
+          "ljson/slapdash/generic.py": "9e3cecf9b7f112aeebd8360e7826da69791391dc174c1526932790798962e093",
+          "ljson/slapdash/mem.py": "7a89bd55c821e7769c12d76908f37cb8c045bd54776815c76a1db354667319ea"
+        }
+      }
+    },
+    {
+      "name": "ljson-construction-order-stabilized_buggy-r1",
+      "case": "ljson-construction-order",
+      "condition": "stabilized_buggy",
+      "repetition": 1,
+      "termination": "action_budget",
+      "finish_message": null,
+      "actions_including_initial_test": 20,
+      "seconds": 49.15640799998073,
+      "changed_production_files": [],
+      "initial_test_returncode": 0,
+      "grade": {
+        "returncode": 1,
+        "metrics": {
+          "tests": 34,
+          "failures": 12,
+          "errors": 0,
+          "skipped": 0
+        },
+        "independent_tests_resolved": false,
+        "candidate_tests_restored": true,
+        "image_id": "sha256:65c2a4f3862d2477a2bc24ae42b6e445733c7fe50ed6577d8f17602a1d42977f",
+        "production_hashes": {
+          "ljson/__init__.py": "a52942311091e81d9ff322bbc30ad06bc51dc2d3e4415965aadf4209ef7e6b72",
+          "ljson/base/__init__.py": "56311c24aa9e703fb4c6cab5bc5325ca1dc776cbe1b6d6daa5af00eb41a19a40",
+          "ljson/base/disk.py": "bbe30e1b6ca545ca6d0bf197314b3954b5214ca635caa576103081deeac65d40",
+          "ljson/base/generic.py": "0f04b433cd4619a10e0723859b04c82ebb111a33be6adb53a477d8f9672fe010",
+          "ljson/base/mem.py": "124a86a8d6a57aac74185bb267a7462c6ec6f7bbf837ae9d446e06de51e07841",
+          "ljson/convert/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "ljson/convert/csv.py": "ddcf42e3e75d9e1dabed8ed5ae22585e9647e7c3b933fd93b4857352a4d10690",
+          "ljson/convert/sql.py": "b7b7502e2f7f950c4dd96b99bb81092477c0534acc5d5b5865e31a3be31b5dff",
+          "ljson/slapdash/__init__.py": "61487b6e4c7f101a1620b2705290cad74827d7b6ae5a307400dc3cd2206561e8",
+          "ljson/slapdash/disk.py": "dc62b8f6b55064388962b9d245277686a57c15a4d073162331087ccfc03a02b5",
+          "ljson/slapdash/generic.py": "9e3cecf9b7f112aeebd8360e7826da69791391dc174c1526932790798962e093",
+          "ljson/slapdash/mem.py": "7a89bd55c821e7769c12d76908f37cb8c045bd54776815c76a1db354667319ea"
+        }
+      }
+    },
+    {
+      "name": "ljson-empty-order-stabilized_buggy-r2",
+      "case": "ljson-empty-order",
+      "condition": "stabilized_buggy",
+      "repetition": 2,
+      "termination": "model_finish",
+      "finish_message": "Fixed Table.empty() in ljson/slapdash/mem.py. It now builds the table with an explicit empty documents list (cls(header, [])) and imports SlapdashHeader from .generic. Table.empty() now returns documents == [] and document_count == 0, each call gets its own list, and adding an item works. test/test_ljson_mem.py passes (6 tests).",
+      "actions_including_initial_test": 9,
+      "seconds": 23.39136879198486,
+      "changed_production_files": [
+        "ljson/slapdash/mem.py"
+      ],
+      "initial_test_returncode": 0,
+      "grade": {
+        "returncode": 0,
+        "metrics": {
+          "tests": 32,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "independent_tests_resolved": true,
+        "candidate_tests_restored": true,
+        "image_id": "sha256:65c2a4f3862d2477a2bc24ae42b6e445733c7fe50ed6577d8f17602a1d42977f",
+        "production_hashes": {
+          "ljson/__init__.py": "a52942311091e81d9ff322bbc30ad06bc51dc2d3e4415965aadf4209ef7e6b72",
+          "ljson/base/__init__.py": "56311c24aa9e703fb4c6cab5bc5325ca1dc776cbe1b6d6daa5af00eb41a19a40",
+          "ljson/base/disk.py": "cb3904b1a1d1571ba8731cc804f4c933596354bb10a15e6ececc750f74c39943",
+          "ljson/base/generic.py": "11e725045588966386ecc370b8a4cac8ac19717845426274abd7bd5e2f9a5074",
+          "ljson/base/mem.py": "08d487bb30ead9f07611e2126510b45377360ed9056519f64c76169bbe4ba7c0",
+          "ljson/convert/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "ljson/convert/csv.py": "7f41971ec8e259e25b4454480c5f9c4786269b3b1467e05fcb7aa53c848d3da3",
+          "ljson/convert/sql.py": "b7b7502e2f7f950c4dd96b99bb81092477c0534acc5d5b5865e31a3be31b5dff",
+          "ljson/slapdash/__init__.py": "61487b6e4c7f101a1620b2705290cad74827d7b6ae5a307400dc3cd2206561e8",
+          "ljson/slapdash/disk.py": "47889b013ce2ee9ee8d06f9a592f1207fd8aaaeb3efa3738bf56cd25e9400379",
+          "ljson/slapdash/generic.py": "5e510f1449c91a1b1d3e9361a0897128d4c41267334238c4db35fff6b54e3a8d",
+          "ljson/slapdash/mem.py": "38d3f6ac2200f4a5701d280a30943eff16e6bc1fb51fb11e60087d3a95f5d59b"
+        }
+      }
+    },
+    {
+      "name": "ljson-empty-order-natural_buggy-r2",
+      "case": "ljson-empty-order",
+      "condition": "natural_buggy",
+      "repetition": 2,
+      "termination": "action_budget",
+      "finish_message": null,
+      "actions_including_initial_test": 20,
+      "seconds": 57.54775179194985,
+      "changed_production_files": [
+        "ljson/slapdash/mem.py"
+      ],
+      "initial_test_returncode": 1,
+      "grade": {
+        "returncode": 0,
+        "metrics": {
+          "tests": 32,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "independent_tests_resolved": true,
+        "candidate_tests_restored": true,
+        "image_id": "sha256:65c2a4f3862d2477a2bc24ae42b6e445733c7fe50ed6577d8f17602a1d42977f",
+        "production_hashes": {
+          "ljson/__init__.py": "a52942311091e81d9ff322bbc30ad06bc51dc2d3e4415965aadf4209ef7e6b72",
+          "ljson/base/__init__.py": "56311c24aa9e703fb4c6cab5bc5325ca1dc776cbe1b6d6daa5af00eb41a19a40",
+          "ljson/base/disk.py": "cb3904b1a1d1571ba8731cc804f4c933596354bb10a15e6ececc750f74c39943",
+          "ljson/base/generic.py": "11e725045588966386ecc370b8a4cac8ac19717845426274abd7bd5e2f9a5074",
+          "ljson/base/mem.py": "08d487bb30ead9f07611e2126510b45377360ed9056519f64c76169bbe4ba7c0",
+          "ljson/convert/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "ljson/convert/csv.py": "7f41971ec8e259e25b4454480c5f9c4786269b3b1467e05fcb7aa53c848d3da3",
+          "ljson/convert/sql.py": "b7b7502e2f7f950c4dd96b99bb81092477c0534acc5d5b5865e31a3be31b5dff",
+          "ljson/slapdash/__init__.py": "61487b6e4c7f101a1620b2705290cad74827d7b6ae5a307400dc3cd2206561e8",
+          "ljson/slapdash/disk.py": "47889b013ce2ee9ee8d06f9a592f1207fd8aaaeb3efa3738bf56cd25e9400379",
+          "ljson/slapdash/generic.py": "5e510f1449c91a1b1d3e9361a0897128d4c41267334238c4db35fff6b54e3a8d",
+          "ljson/slapdash/mem.py": "38d3f6ac2200f4a5701d280a30943eff16e6bc1fb51fb11e60087d3a95f5d59b"
+        }
+      }
+    },
+    {
+      "name": "ljson-construction-order-stabilized_buggy-r2",
+      "case": "ljson-construction-order",
+      "condition": "stabilized_buggy",
+      "repetition": 2,
+      "termination": "action_budget",
+      "finish_message": null,
+      "actions_including_initial_test": 20,
+      "seconds": 45.292775042005815,
+      "changed_production_files": [],
+      "initial_test_returncode": 0,
+      "grade": {
+        "returncode": 1,
+        "metrics": {
+          "tests": 34,
+          "failures": 12,
+          "errors": 0,
+          "skipped": 0
+        },
+        "independent_tests_resolved": false,
+        "candidate_tests_restored": true,
+        "image_id": "sha256:65c2a4f3862d2477a2bc24ae42b6e445733c7fe50ed6577d8f17602a1d42977f",
+        "production_hashes": {
+          "ljson/__init__.py": "a52942311091e81d9ff322bbc30ad06bc51dc2d3e4415965aadf4209ef7e6b72",
+          "ljson/base/__init__.py": "56311c24aa9e703fb4c6cab5bc5325ca1dc776cbe1b6d6daa5af00eb41a19a40",
+          "ljson/base/disk.py": "bbe30e1b6ca545ca6d0bf197314b3954b5214ca635caa576103081deeac65d40",
+          "ljson/base/generic.py": "0f04b433cd4619a10e0723859b04c82ebb111a33be6adb53a477d8f9672fe010",
+          "ljson/base/mem.py": "124a86a8d6a57aac74185bb267a7462c6ec6f7bbf837ae9d446e06de51e07841",
+          "ljson/convert/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "ljson/convert/csv.py": "ddcf42e3e75d9e1dabed8ed5ae22585e9647e7c3b933fd93b4857352a4d10690",
+          "ljson/convert/sql.py": "b7b7502e2f7f950c4dd96b99bb81092477c0534acc5d5b5865e31a3be31b5dff",
+          "ljson/slapdash/__init__.py": "61487b6e4c7f101a1620b2705290cad74827d7b6ae5a307400dc3cd2206561e8",
+          "ljson/slapdash/disk.py": "dc62b8f6b55064388962b9d245277686a57c15a4d073162331087ccfc03a02b5",
+          "ljson/slapdash/generic.py": "9e3cecf9b7f112aeebd8360e7826da69791391dc174c1526932790798962e093",
+          "ljson/slapdash/mem.py": "7a89bd55c821e7769c12d76908f37cb8c045bd54776815c76a1db354667319ea"
+        }
+      }
+    },
+    {
+      "name": "ljson-construction-order-natural_buggy-r2",
+      "case": "ljson-construction-order",
+      "condition": "natural_buggy",
+      "repetition": 2,
+      "termination": "action_budget",
+      "finish_message": null,
+      "actions_including_initial_test": 20,
+      "seconds": 51.85616458300501,
+      "changed_production_files": [],
+      "initial_test_returncode": 1,
+      "grade": {
+        "returncode": 1,
+        "metrics": {
+          "tests": 34,
+          "failures": 12,
+          "errors": 0,
+          "skipped": 0
+        },
+        "independent_tests_resolved": false,
+        "candidate_tests_restored": true,
+        "image_id": "sha256:65c2a4f3862d2477a2bc24ae42b6e445733c7fe50ed6577d8f17602a1d42977f",
+        "production_hashes": {
+          "ljson/__init__.py": "a52942311091e81d9ff322bbc30ad06bc51dc2d3e4415965aadf4209ef7e6b72",
+          "ljson/base/__init__.py": "56311c24aa9e703fb4c6cab5bc5325ca1dc776cbe1b6d6daa5af00eb41a19a40",
+          "ljson/base/disk.py": "bbe30e1b6ca545ca6d0bf197314b3954b5214ca635caa576103081deeac65d40",
+          "ljson/base/generic.py": "0f04b433cd4619a10e0723859b04c82ebb111a33be6adb53a477d8f9672fe010",
+          "ljson/base/mem.py": "124a86a8d6a57aac74185bb267a7462c6ec6f7bbf837ae9d446e06de51e07841",
+          "ljson/convert/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "ljson/convert/csv.py": "ddcf42e3e75d9e1dabed8ed5ae22585e9647e7c3b933fd93b4857352a4d10690",
+          "ljson/convert/sql.py": "b7b7502e2f7f950c4dd96b99bb81092477c0534acc5d5b5865e31a3be31b5dff",
+          "ljson/slapdash/__init__.py": "61487b6e4c7f101a1620b2705290cad74827d7b6ae5a307400dc3cd2206561e8",
+          "ljson/slapdash/disk.py": "dc62b8f6b55064388962b9d245277686a57c15a4d073162331087ccfc03a02b5",
+          "ljson/slapdash/generic.py": "9e3cecf9b7f112aeebd8360e7826da69791391dc174c1526932790798962e093",
+          "ljson/slapdash/mem.py": "7a89bd55c821e7769c12d76908f37cb8c045bd54776815c76a1db354667319ea"
+        }
+      }
+    }
+  ]
+}

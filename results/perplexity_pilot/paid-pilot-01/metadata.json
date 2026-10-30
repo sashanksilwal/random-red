@@ -1,0 +1,87 @@
+{
+  "config": {
+    "scope": "Small controlled pilot; two bugs in one project and one shared order mechanism",
+    "provider": "Perplexity Agent API",
+    "endpoint": "https://api.perplexity.ai/v1/agent",
+    "model": "anthropic/claude-sonnet-5-5",
+    "cases": [
+      "ljson-empty-order",
+      "ljson-construction-order"
+    ],
+    "conditions": [
+      "stabilized_buggy",
+      "natural_buggy"
+    ],
+    "repetitions": 2,
+    "ordering_seed": 17,
+    "decoding_seed": null,
+    "temperature": 0.2,
+    "max_actions": 20,
+    "max_output_tokens": 1024,
+    "max_history_utf8_bytes": 60000,
+    "history": "System and issue retained; last four action/result exchanges",
+    "max_wall_seconds": 600,
+    "request_timeout_seconds": 90,
+    "authorized_budget_usd": 5.0,
+    "operational_budget_usd": 4.5,
+    "input_reservation_rate_per_million": 2.5,
+    "output_rate_per_million": 10.0,
+    "pricing_checked": "2026-10-30",
+    "pricing_source": "https://docs.perplexity.ai/docs/agent-api/models",
+    "image": "random-red-screening:py39-benchmark",
+    "web_search": false,
+    "mandatory_initial_test": "Polluter then victim, counted as one action",
+    "grading": "Fresh stabilized tree; production files only; evaluator tests restored"
+  },
+  "schedule": [
+    {
+      "case": "ljson-empty-order",
+      "condition": "natural_buggy",
+      "repetition": 1
+    },
+    {
+      "case": "ljson-empty-order",
+      "condition": "stabilized_buggy",
+      "repetition": 1
+    },
+    {
+      "case": "ljson-construction-order",
+      "condition": "natural_buggy",
+      "repetition": 1
+    },
+    {
+      "case": "ljson-construction-order",
+      "condition": "stabilized_buggy",
+      "repetition": 1
+    },
+    {
+      "case": "ljson-empty-order",
+      "condition": "stabilized_buggy",
+      "repetition": 2
+    },
+    {
+      "case": "ljson-empty-order",
+      "condition": "natural_buggy",
+      "repetition": 2
+    },
+    {
+      "case": "ljson-construction-order",
+      "condition": "stabilized_buggy",
+      "repetition": 2
+    },
+    {
+      "case": "ljson-construction-order",
+      "condition": "natural_buggy",
+      "repetition": 2
+    }
+  ],
+  "image_id": "sha256:65c2a4f3862d2477a2bc24ae42b6e445733c7fe50ed6577d8f17602a1d42977f",
+  "driver_sha256": "6177f4f81476bb119f5492dff0d7728533d68e2fb99790c62110a28350e7ec73",
+  "shared_driver_sha256": "3db35a839d8a5bb26be8518aec8090c9b3426fd2e2f2357d6bba850fc1e285ef",
+  "system_prompt_sha256": "e5237da1b277b284688d1a4273e808d58f3f165be11c801a77959aaff5626092",
+  "issues": {
+    "ljson-empty-order": "Fix ljson.slapdash.mem.Table.empty(). It should return a Table with an empty documents list and document_count equal to zero, but currently raises. Preserve existing behavior elsewhere. Reproduction: from ljson.slapdash.mem import Table; table = Table.empty().",
+    "ljson-construction-order": "Concrete slapdash tables cannot be constructed. Restore construction of ljson.slapdash.mem.Table from a SlapdashHeader and a list of documents, preserving those documents and the correct document_count. Check class-method behavior and preserve existing public functionality. Reproduction: from ljson.slapdash.mem import Table; from ljson.slapdash.generic import SlapdashHeader; table = Table(SlapdashHeader({}), [{'name': 'example'}])."
+  },
+  "initial_ledger_entries": 0
+}

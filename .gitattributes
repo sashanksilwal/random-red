@@ -5,3 +5,8 @@ screening/patches/** -text -whitespace
 .agents/skills/humanizer/** -text -whitespace
 *.pdf binary
 *.png binary
+# Retain raw model candidates, diffs and pytest output exactly as recorded.
+results/local_pilot/** -text -whitespace
+results/perplexity_pilot/** -text -whitespace
+# Matplotlib's generated SVG paths contain insignificant trailing spaces.
+midpoint/figures/*.svg -whitespace

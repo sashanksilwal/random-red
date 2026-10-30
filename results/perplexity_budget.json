@@ -1,0 +1,3670 @@
+[
+  {
+    "label": "ljson-empty-order-natural_buggy-r1-step0",
+    "reserved_usd": 0.037365,
+    "charged_or_reserved_usd": 0.00536,
+    "state": "reported",
+    "request_sha256": "32f97dac7b4891190a3135850d407cbae1d634a2c2b2f7ff4c3d02e13917e13d",
+    "response_id": "resp_37f91da8-196a-4d13-92e4-a0383fd284b0",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.00481,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00054,
+        "total_cost": 0.00536
+      },
+      "input_tokens": 1928,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 1924,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 54,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1982
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r1-step1",
+    "reserved_usd": 0.039555,
+    "charged_or_reserved_usd": 0.00532,
+    "state": "reported",
+    "request_sha256": "a135fd72d1ad60ddebb98fd987cb020591ccbe51a9b3a0826b411151b57252c4",
+    "response_id": "resp_3ed11a2e-4a78-4645-aa18-0a731882e9f8",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.00466,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00065,
+        "total_cost": 0.00532
+      },
+      "input_tokens": 1867,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 1863,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 65,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1932
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r1-step2",
+    "reserved_usd": 0.060355,
+    "charged_or_reserved_usd": 0.01118,
+    "state": "reported",
+    "request_sha256": "f9585c320fb5e15a76b8b71a11c7b82e58bd47ae9878c7a386fd9dd8a6e18e75",
+    "response_id": "resp_439c2824-4be5-49b6-a865-70ef9d3bdbd2",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.00974,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00143,
+        "total_cost": 0.01118
+      },
+      "input_tokens": 3900,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 3896,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 143,
+      "output_tokens_details": {
+        "reasoning_tokens": 80
+      },
+      "total_tokens": 4043
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r1-step3",
+    "reserved_usd": 0.07879,
+    "charged_or_reserved_usd": 0.01669,
+    "state": "reported",
+    "request_sha256": "1f8f39772046936de4d217d85296887bfd2dd151f419c32519f5be3ac750940f",
+    "response_id": "resp_e3fc6b19-d6d4-40da-a088-911471636626",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01425,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00243,
+        "total_cost": 0.01669
+      },
+      "input_tokens": 5703,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 5699,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 243,
+      "output_tokens_details": {
+        "reasoning_tokens": 138
+      },
+      "total_tokens": 5946
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r1-step4",
+    "reserved_usd": 0.08088,
+    "charged_or_reserved_usd": 0.01538,
+    "state": "reported",
+    "request_sha256": "dde5ad1c213f93497e34b08ce41be080587192aee183cfd8189b97f45837b69e",
+    "response_id": "resp_ad54f4f5-9632-4097-a6a5-53e48c17fe14",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01396,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00141,
+        "total_cost": 0.01538
+      },
+      "input_tokens": 5589,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 5585,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 141,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 5730
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r1-step5",
+    "reserved_usd": 0.08102,
+    "charged_or_reserved_usd": 0.01522,
+    "state": "reported",
+    "request_sha256": "7652a9bc90d28bf600b2eac0a6f943daf5f37766cd99751724fa2650e4b8373e",
+    "response_id": "resp_4aa7924c-ed45-452f-8b1a-4beff5f3baf9",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01399,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00122,
+        "total_cost": 0.01522
+      },
+      "input_tokens": 5601,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 5597,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 122,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 5723
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r1-step6",
+    "reserved_usd": 0.0646,
+    "charged_or_reserved_usd": 0.01146,
+    "state": "reported",
+    "request_sha256": "ff3e39995099bbdbd0de9c11f0c0072e33b59bca837d49ecd622155b3c568507",
+    "response_id": "resp_cae8f870-9fc0-43ff-9059-14387bb3aa32",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01017,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00128,
+        "total_cost": 0.01146
+      },
+      "input_tokens": 4071,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 4067,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 128,
+      "output_tokens_details": {
+        "reasoning_tokens": 66
+      },
+      "total_tokens": 4199
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r1-step7",
+    "reserved_usd": 0.067065,
+    "charged_or_reserved_usd": 0.01184,
+    "state": "reported",
+    "request_sha256": "fc71f173d6baa7aba36845889c30a6f8ed44fec3b2b013c99e12156201c51212",
+    "response_id": "resp_32791450-bbf3-4fb8-9856-67eb0b1fa8ba",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01094,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00089,
+        "total_cost": 0.01184
+      },
+      "input_tokens": 4381,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 4377,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 89,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 4470
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r1-step8",
+    "reserved_usd": 0.07294,
+    "charged_or_reserved_usd": 0.01485,
+    "state": "reported",
+    "request_sha256": "81021213b977255060abcc6873586087a50217c8ed6af715287d83e6dbd4041c",
+    "response_id": "resp_56c6f836-5102-44be-8a5f-b4e24f53d489",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01241,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00243,
+        "total_cost": 0.01485
+      },
+      "input_tokens": 4966,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 4962,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 243,
+      "output_tokens_details": {
+        "reasoning_tokens": 189
+      },
+      "total_tokens": 5209
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r1-step9",
+    "reserved_usd": 0.07193,
+    "charged_or_reserved_usd": 0.01316,
+    "state": "reported",
+    "request_sha256": "69d28203056514e88c379f669308219e1fbbd91290938bc86405db72d5b27a24",
+    "response_id": "resp_3eaaff36-71c5-45e0-b9d7-10969989c4d3",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01154,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00161,
+        "total_cost": 0.01316
+      },
+      "input_tokens": 4619,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 4615,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 161,
+      "output_tokens_details": {
+        "reasoning_tokens": 107
+      },
+      "total_tokens": 4780
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r1-step10",
+    "reserved_usd": 0.06974,
+    "charged_or_reserved_usd": 0.01215,
+    "state": "reported",
+    "request_sha256": "e868eca8dbd1931e95cac47fccc962aaf36583714a347f7ff36fa6406f98cba8",
+    "response_id": "resp_211f07b9-5879-491b-b088-38ad7f682d00",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01119,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00095,
+        "total_cost": 0.01215
+      },
+      "input_tokens": 4480,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 4476,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 95,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 4575
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r1-step11",
+    "reserved_usd": 0.05172,
+    "charged_or_reserved_usd": 0.00863,
+    "state": "reported",
+    "request_sha256": "687d1220c26a3d6e966a12e9792618aed429e80f3098aad931dad02002768532",
+    "response_id": "resp_9e365649-91a1-43e3-83f1-293ee5726c6b",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.00693,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00169,
+        "total_cost": 0.00863
+      },
+      "input_tokens": 2777,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 2773,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 169,
+      "output_tokens_details": {
+        "reasoning_tokens": 104
+      },
+      "total_tokens": 2946
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r1-step12",
+    "reserved_usd": 0.064655,
+    "charged_or_reserved_usd": 0.01228,
+    "state": "reported",
+    "request_sha256": "9b9b5fbfdd953180e7bc24a4aadb321610040e781168cbb2fe2118df26723c86",
+    "response_id": "resp_60f19f66-3e64-4d3a-a235-57357d44f9b0",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01044,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00183,
+        "total_cost": 0.01228
+      },
+      "input_tokens": 4179,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 4175,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 183,
+      "output_tokens_details": {
+        "reasoning_tokens": 121
+      },
+      "total_tokens": 4362
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r1-step13",
+    "reserved_usd": 0.07407,
+    "charged_or_reserved_usd": 0.01431,
+    "state": "reported",
+    "request_sha256": "796cc236874377edb543cdeb5323a0ac1d8b70500dba700f34d7f31b5d125bb3",
+    "response_id": "resp_faedbcc5-49a0-499a-bc56-876e9e014653",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.0125,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.0018,
+        "total_cost": 0.01431
+      },
+      "input_tokens": 5005,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 5001,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 180,
+      "output_tokens_details": {
+        "reasoning_tokens": 126
+      },
+      "total_tokens": 5185
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r1-step14",
+    "reserved_usd": 0.074055,
+    "charged_or_reserved_usd": 0.01418,
+    "state": "reported",
+    "request_sha256": "9a539173b43e1c6ab2c096c4530edbc49dc837856f8111a3b57006ea5bace261",
+    "response_id": "resp_2ce59fd8-1bfd-4a87-9142-8d5cd7f3222b",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01223,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00194,
+        "total_cost": 0.01418
+      },
+      "input_tokens": 4894,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 4890,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 194,
+      "output_tokens_details": {
+        "reasoning_tokens": 131
+      },
+      "total_tokens": 5088
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r1-step15",
+    "reserved_usd": 0.08961,
+    "charged_or_reserved_usd": 0.0179,
+    "state": "reported",
+    "request_sha256": "9b2e42ea5748e2e53c2d26c7dd68526bccb06f9743dbcd536ac6a6eef787ffcf",
+    "response_id": "resp_3e586d5b-0547-4e73-b553-2345e9f35469",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01651,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00138,
+        "total_cost": 0.0179
+      },
+      "input_tokens": 6608,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 6604,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 138,
+      "output_tokens_details": {
+        "reasoning_tokens": 45
+      },
+      "total_tokens": 6746
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r1-step16",
+    "reserved_usd": 0.07159,
+    "charged_or_reserved_usd": 0.01313,
+    "state": "reported",
+    "request_sha256": "7a76ad64de1c7520f6e3950c1b831010d4ff513972f84fdf8ef2cb970adb5e16",
+    "response_id": "resp_c772e398-9d76-4f84-aff9-644ff1791667",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01166,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00146,
+        "total_cost": 0.01313
+      },
+      "input_tokens": 4668,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 4664,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 146,
+      "output_tokens_details": {
+        "reasoning_tokens": 84
+      },
+      "total_tokens": 4814
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r1-step17",
+    "reserved_usd": 0.081755,
+    "charged_or_reserved_usd": 0.01668,
+    "state": "reported",
+    "request_sha256": "581b1989a69ed4266592a1d5045347edcc5e3beb90e65b726f300670ae211ffa",
+    "response_id": "resp_225570ff-9502-48d1-9c91-d5376359e0c6",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01445,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00222,
+        "total_cost": 0.01668
+      },
+      "input_tokens": 5783,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 5779,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 222,
+      "output_tokens_details": {
+        "reasoning_tokens": 166
+      },
+      "total_tokens": 6005
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r1-step18",
+    "reserved_usd": 0.095375,
+    "charged_or_reserved_usd": 0.0203,
+    "state": "reported",
+    "request_sha256": "ae0b6a21a605d1d3f06bef0e9197d6202bccf2049aa471068cdcc371689402e1",
+    "response_id": "resp_5337136d-9e8f-48be-a5ac-f9658961408b",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01801,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00228,
+        "total_cost": 0.0203
+      },
+      "input_tokens": 7207,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 7203,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 228,
+      "output_tokens_details": {
+        "reasoning_tokens": 166
+      },
+      "total_tokens": 7435
+    }
+  },
+  {
+    "label": "ljson-empty-order-stabilized_buggy-r1-step0",
+    "reserved_usd": 0.03286,
+    "charged_or_reserved_usd": 0.00408,
+    "state": "reported",
+    "request_sha256": "17d57aba76c785ace677e0715d2fc791c53eeda57435381918acc5b48577ebb9",
+    "response_id": "resp_6c1bbf94-12a7-4415-94bc-3994378121db",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.00353,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00054,
+        "total_cost": 0.00408
+      },
+      "input_tokens": 1417,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 1413,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 54,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1471
+    }
+  },
+  {
+    "label": "ljson-empty-order-stabilized_buggy-r1-step1",
+    "reserved_usd": 0.03505,
+    "charged_or_reserved_usd": 0.00441,
+    "state": "reported",
+    "request_sha256": "d4329f240cdc84de7d008789f43998b31a76e3d46372dd4f5d3824962c20dcd0",
+    "response_id": "resp_09244b6e-d80d-4970-bf01-3cfb9c0c7fc2",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.00375,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00065,
+        "total_cost": 0.00441
+      },
+      "input_tokens": 1503,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 1499,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 65,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1568
+    }
+  },
+  {
+    "label": "ljson-empty-order-stabilized_buggy-r1-step2",
+    "reserved_usd": 0.05585,
+    "charged_or_reserved_usd": 0.01007,
+    "state": "reported",
+    "request_sha256": "a6057fdcf676602409e74573ab10da454fa89d250bf5db892c2660e97e68a376",
+    "response_id": "resp_40bf76e1-d47a-4c3a-8716-b2185bddf2fe",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.00883,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00123,
+        "total_cost": 0.01007
+      },
+      "input_tokens": 3536,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 3532,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 123,
+      "output_tokens_details": {
+        "reasoning_tokens": 61
+      },
+      "total_tokens": 3659
+    }
+  },
+  {
+    "label": "ljson-empty-order-stabilized_buggy-r1-step3",
+    "reserved_usd": 0.074285,
+    "charged_or_reserved_usd": 0.01628,
+    "state": "reported",
+    "request_sha256": "105508514ed860c1ff54943e76e7fa2d08eac0249d451c30f8cd109c3f3eae46",
+    "response_id": "resp_e9d32868-ca09-4223-a07c-935cd9aa3107",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01334,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00293,
+        "total_cost": 0.01628
+      },
+      "input_tokens": 5339,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 5335,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 293,
+      "output_tokens_details": {
+        "reasoning_tokens": 189
+      },
+      "total_tokens": 5632
+    }
+  },
+  {
+    "label": "ljson-empty-order-stabilized_buggy-r1-step4",
+    "reserved_usd": 0.076375,
+    "charged_or_reserved_usd": 0.01447,
+    "state": "reported",
+    "request_sha256": "008ebd91fcc4fdcc7399523f8b44bf0c73f82eac799ff970bb53bddc243b25da",
+    "response_id": "resp_b9bf380b-5ea3-4658-bcb6-0d05fb3da136",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01305,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00141,
+        "total_cost": 0.01447
+      },
+      "input_tokens": 5225,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 5221,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 141,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 5366
+    }
+  },
+  {
+    "label": "ljson-empty-order-stabilized_buggy-r1-step5",
+    "reserved_usd": 0.076515,
+    "charged_or_reserved_usd": 0.01411,
+    "state": "reported",
+    "request_sha256": "693ffab56e6e5cb8a8f81c9046aaea968a42e8322cf26cb74e7bb3e430945ab3",
+    "response_id": "resp_fe1f5c8e-8ac1-4a43-82ca-f53689038f6f",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01308,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00102,
+        "total_cost": 0.01411
+      },
+      "input_tokens": 5237,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 5233,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 102,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 5339
+    }
+  },
+  {
+    "label": "ljson-empty-order-stabilized_buggy-r1-step6",
+    "reserved_usd": 0.05931,
+    "charged_or_reserved_usd": 0.01069,
+    "state": "reported",
+    "request_sha256": "3a93246cd5a76a7dc0b651017e8681872306cd843bb66426280e3b6b103de2ac",
+    "response_id": "resp_aff7ac5f-74ab-44cf-b5cd-ccd77e9960a4",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.00911,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00157,
+        "total_cost": 0.01069
+      },
+      "input_tokens": 3647,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 3643,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 157,
+      "output_tokens_details": {
+        "reasoning_tokens": 95
+      },
+      "total_tokens": 3804
+    }
+  },
+  {
+    "label": "ljson-empty-order-stabilized_buggy-r1-step7",
+    "reserved_usd": 0.061775,
+    "charged_or_reserved_usd": 0.01149,
+    "state": "reported",
+    "request_sha256": "b28f7a3a7827303f08e86a0ddea7951e98f51388533001cd840382c6180e0ce2",
+    "response_id": "resp_3de679f6-5934-42ca-bda0-9b5787d7db21",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.00988,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.0016,
+        "total_cost": 0.01149
+      },
+      "input_tokens": 3957,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 3953,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 160,
+      "output_tokens_details": {
+        "reasoning_tokens": 94
+      },
+      "total_tokens": 4117
+    }
+  },
+  {
+    "label": "ljson-empty-order-stabilized_buggy-r1-step8",
+    "reserved_usd": 0.062605,
+    "charged_or_reserved_usd": 0.01177,
+    "state": "reported",
+    "request_sha256": "7dc45c21bd0ee9cb7fa1db03e29c784d49a92ac6b298c8b7aed3799a290806b7",
+    "response_id": "resp_bf712311-3608-4ced-9286-5e8d73dbe3e4",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.00993,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00183,
+        "total_cost": 0.01177
+      },
+      "input_tokens": 3976,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 3972,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 183,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 4159
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r1-step0",
+    "reserved_usd": 0.03824,
+    "charged_or_reserved_usd": 0.0055,
+    "state": "reported",
+    "request_sha256": "c1d160524e6eb23eb82e5ead0e34195da68144b1894ab09f159af58d164aaf78",
+    "response_id": "resp_8bf84327-7b76-4d6d-ae3d-78edbf84a486",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.005,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00049,
+        "total_cost": 0.0055
+      },
+      "input_tokens": 2004,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 2000,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 49,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 2053
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r1-step1",
+    "reserved_usd": 0.040635,
+    "charged_or_reserved_usd": 0.00557,
+    "state": "reported",
+    "request_sha256": "94e42feca8fa581c216be54de7c1e122dfad5d67f25e613f5fecf22e3cc831f0",
+    "response_id": "resp_eb467d20-2799-400b-8d84-19bfe8b77dea",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.00504,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00052,
+        "total_cost": 0.00557
+      },
+      "input_tokens": 2021,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 2017,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 52,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 2073
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r1-step2",
+    "reserved_usd": 0.04221,
+    "charged_or_reserved_usd": 0.0057,
+    "state": "reported",
+    "request_sha256": "e4f7d2fdbcff09cbd2c09e430b123b1ed4fc689b747227a4fada0a6dd4da14e9",
+    "response_id": "resp_ef62cd9d-f1e9-490b-a749-0a749fb41967",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.0051,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00059,
+        "total_cost": 0.0057
+      },
+      "input_tokens": 2043,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 2039,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 59,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 2102
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r1-step3",
+    "reserved_usd": 0.043835,
+    "charged_or_reserved_usd": 0.00601,
+    "state": "reported",
+    "request_sha256": "8ee2c1d48ade8b0148bfa416ca13d764b3dbc19f7a1009cf09247ba2b732dc2c",
+    "response_id": "resp_543531d0-d797-4ebe-87c8-c64ab0016cb7",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.00535,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00065,
+        "total_cost": 0.00601
+      },
+      "input_tokens": 2143,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 2139,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 65,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 2208
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r1-step4",
+    "reserved_usd": 0.0649,
+    "charged_or_reserved_usd": 0.01233,
+    "state": "reported",
+    "request_sha256": "15b9f4b269184c3fb21006b7c3c8499f16387e879256288fbdbf514d0fd7e79f",
+    "response_id": "resp_3d8be67d-3591-416f-b14d-475aa53fed18",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01048,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00184,
+        "total_cost": 0.01233
+      },
+      "input_tokens": 4197,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 4193,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 184,
+      "output_tokens_details": {
+        "reasoning_tokens": 47
+      },
+      "total_tokens": 4381
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r1-step5",
+    "reserved_usd": 0.06707,
+    "charged_or_reserved_usd": 0.01146,
+    "state": "reported",
+    "request_sha256": "ec0b79e70038edaf87ff899ace6960ceba2270b6de3bbf942673b412b8df0995",
+    "response_id": "resp_50c78fe6-ffc6-48e8-8590-36be2062c333",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.0108,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00065,
+        "total_cost": 0.01146
+      },
+      "input_tokens": 4324,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 4320,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 65,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 4389
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r1-step6",
+    "reserved_usd": 0.082985,
+    "charged_or_reserved_usd": 0.01618,
+    "state": "reported",
+    "request_sha256": "d499ecab92a4596b6f2b38b4e9b9e44e4f3466aaab07abd2ccb158f359440b7b",
+    "response_id": "resp_20672bbe-640e-43ca-87ef-01c920e43643",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01502,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00115,
+        "total_cost": 0.01618
+      },
+      "input_tokens": 6013,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 6009,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 115,
+      "output_tokens_details": {
+        "reasoning_tokens": 53
+      },
+      "total_tokens": 6128
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r1-step7",
+    "reserved_usd": 0.098345,
+    "charged_or_reserved_usd": 0.01906,
+    "state": "reported",
+    "request_sha256": "56ece941a62d2c541870f621953324c06e0c26d015d87dc12a24b2359757eacb",
+    "response_id": "resp_c2849f7e-efaf-45a8-a14a-83c5fecf894b",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.0184,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00065,
+        "total_cost": 0.01906
+      },
+      "input_tokens": 7365,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 7361,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 65,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 7430
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r1-step8",
+    "reserved_usd": 0.093875,
+    "charged_or_reserved_usd": 0.0175,
+    "state": "reported",
+    "request_sha256": "04474edc4cc1d2e9571fee15b45801f6be8b4d94213bc9231671086802f97822",
+    "response_id": "resp_97550f67-2f90-4f1b-993c-9074ef306436",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01687,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00062,
+        "total_cost": 0.0175
+      },
+      "input_tokens": 6750,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 6746,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 62,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 6812
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r1-step9",
+    "reserved_usd": 0.110375,
+    "charged_or_reserved_usd": 0.02277,
+    "state": "reported",
+    "request_sha256": "aabbbca906a6692cf1d8263853fdf8dc132e11866b491edf08d399fcb44370bf",
+    "response_id": "resp_b25467b4-2475-4301-8ffb-0f3137d5e132",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.0211,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00166,
+        "total_cost": 0.02277
+      },
+      "input_tokens": 8443,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 8439,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 166,
+      "output_tokens_details": {
+        "reasoning_tokens": 32
+      },
+      "total_tokens": 8609
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r1-step10",
+    "reserved_usd": 0.09735,
+    "charged_or_reserved_usd": 0.0194,
+    "state": "reported",
+    "request_sha256": "a78585e8064d94d2ca08a4daf0155c8e8d7eb7261334584233f525bfdabde767",
+    "response_id": "resp_e60044da-aeb0-48f3-9c68-67d21a2db409",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01773,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00166,
+        "total_cost": 0.0194
+      },
+      "input_tokens": 7096,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 7092,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 166,
+      "output_tokens_details": {
+        "reasoning_tokens": 104
+      },
+      "total_tokens": 7262
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r1-step11",
+    "reserved_usd": 0.097855,
+    "charged_or_reserved_usd": 0.01954,
+    "state": "reported",
+    "request_sha256": "7e2a92856d4f054f4c4a6ecf48ac28e31cf37038d72af72dabd9772e72062e1d",
+    "response_id": "resp_14ad5e03-7c02-4ccb-9650-c96b8faebdc1",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.0184,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00113,
+        "total_cost": 0.01954
+      },
+      "input_tokens": 7363,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 7359,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 113,
+      "output_tokens_details": {
+        "reasoning_tokens": 51
+      },
+      "total_tokens": 7476
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r1-step12",
+    "reserved_usd": 0.098245,
+    "charged_or_reserved_usd": 0.01937,
+    "state": "reported",
+    "request_sha256": "d61762f3a29cb9bb550aeafb7ad81a4faf9d6d93b162dbcee639db3b7768aba5",
+    "response_id": "resp_977b2861-0e47-41c3-9cbe-4afbefac4c8d",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01839,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00097,
+        "total_cost": 0.01937
+      },
+      "input_tokens": 7359,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 7355,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 97,
+      "output_tokens_details": {
+        "reasoning_tokens": 35
+      },
+      "total_tokens": 7456
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r1-step13",
+    "reserved_usd": 0.091955,
+    "charged_or_reserved_usd": 0.01704,
+    "state": "reported",
+    "request_sha256": "4e669f06efe96999e4056da2e7c03daf2d4ab53d4bb3c3a9b8080792070ca059",
+    "response_id": "resp_11d68967-bc90-4098-81a3-faa38a263ecd",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01641,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00062,
+        "total_cost": 0.01704
+      },
+      "input_tokens": 6566,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 6562,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 62,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 6628
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r1-step14",
+    "reserved_usd": 0.108555,
+    "charged_or_reserved_usd": 0.02361,
+    "state": "reported",
+    "request_sha256": "ad0ebdb9ca76f0f5c99e6266dd1e65f3c57f0456785ef7a25302e6224c7fd792",
+    "response_id": "resp_f3b906bb-9cf4-4063-ad81-a2b2a52ec676",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.02067,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00293,
+        "total_cost": 0.02361
+      },
+      "input_tokens": 8272,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 8268,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 293,
+      "output_tokens_details": {
+        "reasoning_tokens": 138
+      },
+      "total_tokens": 8565
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r1-step15",
+    "reserved_usd": 0.096135,
+    "charged_or_reserved_usd": 0.0181,
+    "state": "reported",
+    "request_sha256": "eb8d0ea72cafad7af5be39180c011b11eaee2f68a04d2aa8cc8a6c0f5ec04705",
+    "response_id": "resp_01b9bb86-43e5-4e8c-a404-170d99574054",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01747,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00062,
+        "total_cost": 0.0181
+      },
+      "input_tokens": 6992,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 6988,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 62,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 7054
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r1-step16",
+    "reserved_usd": 0.09664,
+    "charged_or_reserved_usd": 0.01877,
+    "state": "reported",
+    "request_sha256": "3fc0c0040e2408a8daa75db8240a1ecd30b639b746cab68d46eca8cd35b39e9a",
+    "response_id": "resp_54e5833e-7546-48b9-b98b-e61bcbd913ce",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01811,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00065,
+        "total_cost": 0.01877
+      },
+      "input_tokens": 7247,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 7243,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 65,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 7312
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r1-step17",
+    "reserved_usd": 0.09885,
+    "charged_or_reserved_usd": 0.01919,
+    "state": "reported",
+    "request_sha256": "5e3ddd1643dd5d613fe97ec33c8e3f1c861f399e13cc2f2832358fedf3098542",
+    "response_id": "resp_4b911ef4-3065-4396-8f41-6741fcc4b1cd",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01853,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00065,
+        "total_cost": 0.01919
+      },
+      "input_tokens": 7414,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 7410,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 65,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 7479
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r1-step18",
+    "reserved_usd": 0.09438,
+    "charged_or_reserved_usd": 0.01762,
+    "state": "reported",
+    "request_sha256": "fa404879562f465718021a17b49791c72e0b42b95aa421b3e4e29cd820e1b0e5",
+    "response_id": "resp_03c18cb1-00b7-4040-addf-2b55072d4b24",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01699,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00062,
+        "total_cost": 0.01762
+      },
+      "input_tokens": 6799,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 6795,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 62,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 6861
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r1-step0",
+    "reserved_usd": 0.033735,
+    "charged_or_reserved_usd": 0.00422,
+    "state": "reported",
+    "request_sha256": "09c21e036c7fe338fcd0cb0d4f3f5951a21f2aaf559246f4d24234077907d9f1",
+    "response_id": "resp_fe9e2fbe-ec4f-4829-b021-ba51281c3078",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.00372,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00049,
+        "total_cost": 0.00422
+      },
+      "input_tokens": 1493,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 1489,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 49,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1542
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r1-step1",
+    "reserved_usd": 0.03613,
+    "charged_or_reserved_usd": 0.00468,
+    "state": "reported",
+    "request_sha256": "e64ec04f9a23557078228ad2857bd3ff2c1576c0362bf25c0064e60d50849c6b",
+    "response_id": "resp_5ff9aff9-fecf-4ba8-8199-f1b42f944f60",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.00413,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00054,
+        "total_cost": 0.00468
+      },
+      "input_tokens": 1657,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 1653,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 54,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1711
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r1-step2",
+    "reserved_usd": 0.037705,
+    "charged_or_reserved_usd": 0.00479,
+    "state": "reported",
+    "request_sha256": "d8a70bfa89c8ab11324908cab7d9aa9f77e948102e0f5fed6cb5d7ca5d62f205",
+    "response_id": "resp_40f4585c-f87a-4cb2-9a94-a397e3148c67",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.00419,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00059,
+        "total_cost": 0.00479
+      },
+      "input_tokens": 1679,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 1675,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 59,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1738
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r1-step3",
+    "reserved_usd": 0.03933,
+    "charged_or_reserved_usd": 0.0051,
+    "state": "reported",
+    "request_sha256": "96c8ace9e990fcb75c33a76bc743cea829d3cfb9e3ed7ecaef56af6540efba99",
+    "response_id": "resp_5d7ea83f-0e24-4408-8e91-b6673369edd5",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.00444,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00065,
+        "total_cost": 0.0051
+      },
+      "input_tokens": 1779,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 1775,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 65,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1844
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r1-step4",
+    "reserved_usd": 0.060395,
+    "charged_or_reserved_usd": 0.01144,
+    "state": "reported",
+    "request_sha256": "7d0a100d3c5145bc1f28fb13634eeeb56c77d82c0bdc5365bbf7e09dbc4981ee",
+    "response_id": "resp_b63e41fe-a623-4466-b4c6-c3ba50a17ef2",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.00957,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00186,
+        "total_cost": 0.01144
+      },
+      "input_tokens": 3833,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 3829,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 186,
+      "output_tokens_details": {
+        "reasoning_tokens": 46
+      },
+      "total_tokens": 4019
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r1-step5",
+    "reserved_usd": 0.062565,
+    "charged_or_reserved_usd": 0.01055,
+    "state": "reported",
+    "request_sha256": "a04d43c0217e52ccaef5a1227531b2f0ab02b4342d1bef53cbb1280e3b4cbef4",
+    "response_id": "resp_acb998d7-4246-488f-86b0-dc87fb5e1ca8",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.00989,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00065,
+        "total_cost": 0.01055
+      },
+      "input_tokens": 3960,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 3956,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 65,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 4025
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r1-step6",
+    "reserved_usd": 0.07848,
+    "charged_or_reserved_usd": 0.01505,
+    "state": "reported",
+    "request_sha256": "e387ed24d19e0efe9439127de4092d64004a21ca4ddbf7f4c61fcaa3ba750a4c",
+    "response_id": "resp_d1e7f741-4a63-4446-a6fb-ae235c5ec8be",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01411,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00093,
+        "total_cost": 0.01505
+      },
+      "input_tokens": 5649,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 5645,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 93,
+      "output_tokens_details": {
+        "reasoning_tokens": 31
+      },
+      "total_tokens": 5742
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r1-step7",
+    "reserved_usd": 0.09384,
+    "charged_or_reserved_usd": 0.01849,
+    "state": "reported",
+    "request_sha256": "42d5025ba7249e2480a9374ec7456af1905d0a9ab8acf876041cb6747358ccd3",
+    "response_id": "resp_f97a2f0e-bd8b-452d-9bad-2fa3cb0d6cb0",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01749,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00099,
+        "total_cost": 0.01849
+      },
+      "input_tokens": 7001,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 6997,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 99,
+      "output_tokens_details": {
+        "reasoning_tokens": 37
+      },
+      "total_tokens": 7100
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r1-step8",
+    "reserved_usd": 0.08937,
+    "charged_or_reserved_usd": 0.01662,
+    "state": "reported",
+    "request_sha256": "c0e69a9710082173c0d96d2a343bb5bfe6235315f4dfcd524fc2bc2ee1e7d6d1",
+    "response_id": "resp_88e977de-fb72-4bf6-bffc-08eb56f1dc5b",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01596,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00065,
+        "total_cost": 0.01662
+      },
+      "input_tokens": 6386,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 6382,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 65,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 6451
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r1-step9",
+    "reserved_usd": 0.10587,
+    "charged_or_reserved_usd": 0.0222,
+    "state": "reported",
+    "request_sha256": "cabfe4ec30fcd837bf684bd56ee7390efd39cd5fe08bfc5f3596300bbaffb500",
+    "response_id": "resp_4de45b16-2e74-4ff3-ad0c-7199d7b733e9",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.02019,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.002,
+        "total_cost": 0.0222
+      },
+      "input_tokens": 8079,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 8075,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 200,
+      "output_tokens_details": {
+        "reasoning_tokens": 66
+      },
+      "total_tokens": 8279
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r1-step10",
+    "reserved_usd": 0.092935,
+    "charged_or_reserved_usd": 0.01745,
+    "state": "reported",
+    "request_sha256": "788d7b220e7a9945302d730615fa3a5cc9dd659c638938107edb9450723e3282",
+    "response_id": "resp_f015f94c-d1cc-4771-ac1e-6af3a554ba89",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01682,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00062,
+        "total_cost": 0.01745
+      },
+      "input_tokens": 6732,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 6728,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 62,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 6794
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r1-step11",
+    "reserved_usd": 0.09344,
+    "charged_or_reserved_usd": 0.01812,
+    "state": "reported",
+    "request_sha256": "9f861b8098252015e90b221ac9800933bce4641de688c3835f7aa74a15dfa036",
+    "response_id": "resp_cf1420ff-a29e-4cb1-bb86-b0941d9b2b33",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01749,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00062,
+        "total_cost": 0.01812
+      },
+      "input_tokens": 6999,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 6995,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 62,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 7061
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r1-step12",
+    "reserved_usd": 0.09383,
+    "charged_or_reserved_usd": 0.01814,
+    "state": "reported",
+    "request_sha256": "b8178fb02a16d42b014439381ec8896d46ed5bb2864dcefecde45ee48b802688",
+    "response_id": "resp_fb6e7b21-11c0-475b-96e9-e6e36b563755",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01748,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00065,
+        "total_cost": 0.01814
+      },
+      "input_tokens": 6995,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 6991,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 65,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 7060
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r1-step13",
+    "reserved_usd": 0.08936,
+    "charged_or_reserved_usd": 0.0166,
+    "state": "reported",
+    "request_sha256": "7e4ae9507ffadfca95f689ec3cfee9cade424bd40bb834989f5297af4510802a",
+    "response_id": "resp_33757180-66a1-4ce8-95e0-fb23b4a7eda0",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01594,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00065,
+        "total_cost": 0.0166
+      },
+      "input_tokens": 6380,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 6376,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 65,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 6445
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r1-step14",
+    "reserved_usd": 0.10587,
+    "charged_or_reserved_usd": 0.00401,
+    "state": "reported",
+    "request_sha256": "cabfe4ec30fcd837bf684bd56ee7390efd39cd5fe08bfc5f3596300bbaffb500",
+    "response_id": "resp_f16b1cbd-de80-4291-88af-c46e883493a0",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.00081,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00319,
+        "total_cost": 0.00401
+      },
+      "input_tokens": 8079,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8075,
+        "cached_tokens": 8075
+      },
+      "output_tokens": 319,
+      "output_tokens_details": {
+        "reasoning_tokens": 137
+      },
+      "total_tokens": 8398
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r1-step15",
+    "reserved_usd": 0.093595,
+    "charged_or_reserved_usd": 0.01873,
+    "state": "reported",
+    "request_sha256": "14ba02ecc9e370d0d40b2e7e483d18aa7c4ff4706177920feed7dfe4565ab3a4",
+    "response_id": "resp_484365d0-d4ee-4938-a47f-33ebec6803ea",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01704,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00168,
+        "total_cost": 0.01873
+      },
+      "input_tokens": 6819,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 6815,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 168,
+      "output_tokens_details": {
+        "reasoning_tokens": 106
+      },
+      "total_tokens": 6987
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r1-step16",
+    "reserved_usd": 0.0941,
+    "charged_or_reserved_usd": 0.01833,
+    "state": "reported",
+    "request_sha256": "9eda90b1d8d7e9813a9786e8b4293781dbafcd1565a11d32ff5f8c25e1b75d77",
+    "response_id": "resp_ae5ce653-c99a-47ed-9155-79f633ccec67",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.0177,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00062,
+        "total_cost": 0.01833
+      },
+      "input_tokens": 7082,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 7078,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 62,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 7144
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r1-step17",
+    "reserved_usd": 0.09449,
+    "charged_or_reserved_usd": 0.01832,
+    "state": "reported",
+    "request_sha256": "866d1b706c4102bb3959575e7d92c5f88aa4681a4f4456ea095b7cfc38c8e1e2",
+    "response_id": "resp_3d8af912-2e3e-4e85-aa48-527be1947d61",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01769,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00062,
+        "total_cost": 0.01832
+      },
+      "input_tokens": 7078,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 7074,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 62,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 7140
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r1-step18",
+    "reserved_usd": 0.09002,
+    "charged_or_reserved_usd": 0.01681,
+    "state": "reported",
+    "request_sha256": "201f11492db3a837a95433978fc4a1468f5b5f4a34e8f024c4e4b560a556a6bf",
+    "response_id": "resp_cbc5cc91-6357-4b69-856e-8e409389245d",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01615,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00065,
+        "total_cost": 0.01681
+      },
+      "input_tokens": 6463,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 6459,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 65,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 6528
+    }
+  },
+  {
+    "label": "ljson-empty-order-stabilized_buggy-r2-step0",
+    "reserved_usd": 0.03286,
+    "charged_or_reserved_usd": 0.00069,
+    "state": "reported",
+    "request_sha256": "17d57aba76c785ace677e0715d2fc791c53eeda57435381918acc5b48577ebb9",
+    "response_id": "resp_f1402bc4-8f54-4425-ae07-415e528ec0cc",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.00014,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00054,
+        "total_cost": 0.00069
+      },
+      "input_tokens": 1417,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 1413,
+        "cached_tokens": 1413
+      },
+      "output_tokens": 54,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1471
+    }
+  },
+  {
+    "label": "ljson-empty-order-stabilized_buggy-r2-step1",
+    "reserved_usd": 0.03505,
+    "charged_or_reserved_usd": 0.00078,
+    "state": "reported",
+    "request_sha256": "d4329f240cdc84de7d008789f43998b31a76e3d46372dd4f5d3824962c20dcd0",
+    "response_id": "resp_1a30f0ac-c01b-4fef-974f-951350b23cdf",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.00015,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00062,
+        "total_cost": 0.00078
+      },
+      "input_tokens": 1503,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 1499,
+        "cached_tokens": 1499
+      },
+      "output_tokens": 62,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1565
+    }
+  },
+  {
+    "label": "ljson-empty-order-stabilized_buggy-r2-step2",
+    "reserved_usd": 0.05585,
+    "charged_or_reserved_usd": 0.00158,
+    "state": "reported",
+    "request_sha256": "a6057fdcf676602409e74573ab10da454fa89d250bf5db892c2660e97e68a376",
+    "response_id": "resp_024a2296-c3e9-4903-b272-d3afd2403929",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.00035,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00122,
+        "total_cost": 0.00158
+      },
+      "input_tokens": 3536,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3532,
+        "cached_tokens": 3532
+      },
+      "output_tokens": 122,
+      "output_tokens_details": {
+        "reasoning_tokens": 60
+      },
+      "total_tokens": 3658
+    }
+  },
+  {
+    "label": "ljson-empty-order-stabilized_buggy-r2-step3",
+    "reserved_usd": 0.074285,
+    "charged_or_reserved_usd": 0.00295,
+    "state": "reported",
+    "request_sha256": "105508514ed860c1ff54943e76e7fa2d08eac0249d451c30f8cd109c3f3eae46",
+    "response_id": "resp_21bdab35-db6e-43d0-9731-cff153e8a401",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.00053,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00241,
+        "total_cost": 0.00295
+      },
+      "input_tokens": 5339,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 5335,
+        "cached_tokens": 5335
+      },
+      "output_tokens": 241,
+      "output_tokens_details": {
+        "reasoning_tokens": 136
+      },
+      "total_tokens": 5580
+    }
+  },
+  {
+    "label": "ljson-empty-order-stabilized_buggy-r2-step4",
+    "reserved_usd": 0.076375,
+    "charged_or_reserved_usd": 0.00194,
+    "state": "reported",
+    "request_sha256": "008ebd91fcc4fdcc7399523f8b44bf0c73f82eac799ff970bb53bddc243b25da",
+    "response_id": "resp_c9cb86ba-b6d5-4f02-9016-440a03b28d1a",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.00052,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00141,
+        "total_cost": 0.00194
+      },
+      "input_tokens": 5225,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 5221,
+        "cached_tokens": 5221
+      },
+      "output_tokens": 141,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 5366
+    }
+  },
+  {
+    "label": "ljson-empty-order-stabilized_buggy-r2-step5",
+    "reserved_usd": 0.076515,
+    "charged_or_reserved_usd": 0.00224,
+    "state": "reported",
+    "request_sha256": "693ffab56e6e5cb8a8f81c9046aaea968a42e8322cf26cb74e7bb3e430945ab3",
+    "response_id": "resp_6d1363ea-d83f-4105-8873-9914072a9ace",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.00052,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00171,
+        "total_cost": 0.00224
+      },
+      "input_tokens": 5237,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 5233,
+        "cached_tokens": 5233
+      },
+      "output_tokens": 171,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 5408
+    }
+  },
+  {
+    "label": "ljson-empty-order-stabilized_buggy-r2-step6",
+    "reserved_usd": 0.060875,
+    "charged_or_reserved_usd": 0.01108,
+    "state": "reported",
+    "request_sha256": "809099ef809e829b80c37ba39b9196733a8813e87dbfb5377fcca96fa04a6e1a",
+    "response_id": "resp_91cfdeb7-3ea3-4ff7-bd38-de91b6a81a78",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.00952,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00155,
+        "total_cost": 0.01108
+      },
+      "input_tokens": 3813,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 3809,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 155,
+      "output_tokens_details": {
+        "reasoning_tokens": 89
+      },
+      "total_tokens": 3968
+    }
+  },
+  {
+    "label": "ljson-empty-order-stabilized_buggy-r2-step7",
+    "reserved_usd": 0.04536,
+    "charged_or_reserved_usd": 0.00756,
+    "state": "reported",
+    "request_sha256": "8ffd8bac885cea7b9e42824c7fbda2aadbf4e8ba69d3aa884fe5fb9ee9530f77",
+    "response_id": "resp_e95f195d-8b1b-49b6-9079-f19481485b07",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.00582,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00173,
+        "total_cost": 0.00756
+      },
+      "input_tokens": 2330,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 2326,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 173,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 2503
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r2-step0",
+    "reserved_usd": 0.037365,
+    "charged_or_reserved_usd": 0.00074,
+    "state": "reported",
+    "request_sha256": "32f97dac7b4891190a3135850d407cbae1d634a2c2b2f7ff4c3d02e13917e13d",
+    "response_id": "resp_de7e776e-b691-4c4a-9360-22f99fddfc36",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.00019,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00054,
+        "total_cost": 0.00074
+      },
+      "input_tokens": 1928,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 1924,
+        "cached_tokens": 1924
+      },
+      "output_tokens": 54,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1982
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r2-step1",
+    "reserved_usd": 0.039555,
+    "charged_or_reserved_usd": 0.00085,
+    "state": "reported",
+    "request_sha256": "a135fd72d1ad60ddebb98fd987cb020591ccbe51a9b3a0826b411151b57252c4",
+    "response_id": "resp_230d8e79-99c7-457b-bc8e-659b9532d894",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.00019,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00065,
+        "total_cost": 0.00085
+      },
+      "input_tokens": 1867,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 1863,
+        "cached_tokens": 1863
+      },
+      "output_tokens": 65,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1932
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r2-step2",
+    "reserved_usd": 0.060355,
+    "charged_or_reserved_usd": 0.00197,
+    "state": "reported",
+    "request_sha256": "f9585c320fb5e15a76b8b71a11c7b82e58bd47ae9878c7a386fd9dd8a6e18e75",
+    "response_id": "resp_5a40c149-a9b5-458f-9a7f-f63e299033f0",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.00039,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00157,
+        "total_cost": 0.00197
+      },
+      "input_tokens": 3900,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3896,
+        "cached_tokens": 3896
+      },
+      "output_tokens": 157,
+      "output_tokens_details": {
+        "reasoning_tokens": 94
+      },
+      "total_tokens": 4057
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r2-step3",
+    "reserved_usd": 0.07879,
+    "charged_or_reserved_usd": 0.00317,
+    "state": "reported",
+    "request_sha256": "1f8f39772046936de4d217d85296887bfd2dd151f419c32519f5be3ac750940f",
+    "response_id": "resp_9d8bad44-dbbf-484b-b53e-e8b88bb8b72f",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.00057,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00259,
+        "total_cost": 0.00317
+      },
+      "input_tokens": 5703,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 5699,
+        "cached_tokens": 5699
+      },
+      "output_tokens": 259,
+      "output_tokens_details": {
+        "reasoning_tokens": 155
+      },
+      "total_tokens": 5962
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r2-step4",
+    "reserved_usd": 0.08088,
+    "charged_or_reserved_usd": 0.00198,
+    "state": "reported",
+    "request_sha256": "dde5ad1c213f93497e34b08ce41be080587192aee183cfd8189b97f45837b69e",
+    "response_id": "resp_5b5d0baf-b258-44ae-93ef-b887843d76ae",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.00056,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00141,
+        "total_cost": 0.00198
+      },
+      "input_tokens": 5589,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 5585,
+        "cached_tokens": 5585
+      },
+      "output_tokens": 141,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 5730
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r2-step5",
+    "reserved_usd": 0.08102,
+    "charged_or_reserved_usd": 0.00179,
+    "state": "reported",
+    "request_sha256": "7652a9bc90d28bf600b2eac0a6f943daf5f37766cd99751724fa2650e4b8373e",
+    "response_id": "resp_9d69680c-565c-4e97-af6d-da374224fb3b",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.00056,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00122,
+        "total_cost": 0.00179
+      },
+      "input_tokens": 5601,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 5597,
+        "cached_tokens": 5597
+      },
+      "output_tokens": 122,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 5723
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r2-step6",
+    "reserved_usd": 0.0646,
+    "charged_or_reserved_usd": 0.00193,
+    "state": "reported",
+    "request_sha256": "ff3e39995099bbdbd0de9c11f0c0072e33b59bca837d49ecd622155b3c568507",
+    "response_id": "resp_fd6e1301-43b6-4988-824e-f5c52cea6435",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.00041,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00151,
+        "total_cost": 0.00193
+      },
+      "input_tokens": 4071,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4067,
+        "cached_tokens": 4067
+      },
+      "output_tokens": 151,
+      "output_tokens_details": {
+        "reasoning_tokens": 89
+      },
+      "total_tokens": 4222
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r2-step7",
+    "reserved_usd": 0.067065,
+    "charged_or_reserved_usd": 0.00134,
+    "state": "reported",
+    "request_sha256": "fc71f173d6baa7aba36845889c30a6f8ed44fec3b2b013c99e12156201c51212",
+    "response_id": "resp_71614a73-d3d0-410d-a68d-94cf9a4278c9",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.00044,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00089,
+        "total_cost": 0.00134
+      },
+      "input_tokens": 4381,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4377,
+        "cached_tokens": 4377
+      },
+      "output_tokens": 89,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 4470
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r2-step8",
+    "reserved_usd": 0.07294,
+    "charged_or_reserved_usd": 0.00332,
+    "state": "reported",
+    "request_sha256": "81021213b977255060abcc6873586087a50217c8ed6af715287d83e6dbd4041c",
+    "response_id": "resp_58932ed7-dc3d-43a4-98c6-09f1e11007c9",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.0005,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00281,
+        "total_cost": 0.00332
+      },
+      "input_tokens": 4966,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4962,
+        "cached_tokens": 4962
+      },
+      "output_tokens": 281,
+      "output_tokens_details": {
+        "reasoning_tokens": 231
+      },
+      "total_tokens": 5247
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r2-step9",
+    "reserved_usd": 0.0727,
+    "charged_or_reserved_usd": 0.01356,
+    "state": "reported",
+    "request_sha256": "b59f5f68e793e6f25732f21341e6653acbb4dcbbc84497c2f86c8a0dd1c7f500",
+    "response_id": "resp_7dd149e7-d997-48ad-9a16-829b5b8d22b8",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01185,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.0017,
+        "total_cost": 0.01356
+      },
+      "input_tokens": 4742,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 4738,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 170,
+      "output_tokens_details": {
+        "reasoning_tokens": 108
+      },
+      "total_tokens": 4912
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r2-step10",
+    "reserved_usd": 0.080805,
+    "charged_or_reserved_usd": 0.01548,
+    "state": "reported",
+    "request_sha256": "ef6d00a4375b5d47174a2bd1b69f134393c69b6bb09f82a3d015b6e91cece5ac",
+    "response_id": "resp_2fe7b045-16cc-4940-9d39-68613423b399",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.0142,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00127,
+        "total_cost": 0.01548
+      },
+      "input_tokens": 5684,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 5680,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 127,
+      "output_tokens_details": {
+        "reasoning_tokens": 34
+      },
+      "total_tokens": 5811
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r2-step11",
+    "reserved_usd": 0.062785,
+    "charged_or_reserved_usd": 0.01094,
+    "state": "reported",
+    "request_sha256": "19202ae232e5c324693a29e9195f1df36aa5aa43bf5d35f94f3b1fe1662e3a5c",
+    "response_id": "resp_9fb80e04-178b-4f9a-a7e3-11fbbe5ea06a",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.00963,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.0013,
+        "total_cost": 0.01094
+      },
+      "input_tokens": 3855,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 3851,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 130,
+      "output_tokens_details": {
+        "reasoning_tokens": 65
+      },
+      "total_tokens": 3985
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r2-step12",
+    "reserved_usd": 0.07572,
+    "charged_or_reserved_usd": 0.01562,
+    "state": "reported",
+    "request_sha256": "ac633c423f8adcec28e7c2b9a334149a63882da2ed97e7f5c82469edf71e776f",
+    "response_id": "resp_145443cc-2c38-4ffa-adfb-c6dd04509716",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01313,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00248,
+        "total_cost": 0.01562
+      },
+      "input_tokens": 5257,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 5253,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 248,
+      "output_tokens_details": {
+        "reasoning_tokens": 186
+      },
+      "total_tokens": 5505
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r2-step13",
+    "reserved_usd": 0.09022,
+    "charged_or_reserved_usd": 0.01778,
+    "state": "reported",
+    "request_sha256": "1e5d4bf9917fe895f6b4470efb0bd18613353b3a69804b4badf42097c15ee943",
+    "response_id": "resp_1c09c992-13ca-4bb6-b7c7-d7a05c906955",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.0162,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00157,
+        "total_cost": 0.01778
+      },
+      "input_tokens": 6485,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 6481,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 157,
+      "output_tokens_details": {
+        "reasoning_tokens": 95
+      },
+      "total_tokens": 6642
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r2-step14",
+    "reserved_usd": 0.09617,
+    "charged_or_reserved_usd": 0.01966,
+    "state": "reported",
+    "request_sha256": "8a58eb84e7836071315525d610bbf00976051da4c4b3d5a4df4e93f6ebeb0eb8",
+    "response_id": "resp_5f96c95f-1832-4d5d-a7d1-d1240835a547",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.018,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00165,
+        "total_cost": 0.01966
+      },
+      "input_tokens": 7205,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 7201,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 165,
+      "output_tokens_details": {
+        "reasoning_tokens": 112
+      },
+      "total_tokens": 7370
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r2-step15",
+    "reserved_usd": 0.095465,
+    "charged_or_reserved_usd": 0.01878,
+    "state": "reported",
+    "request_sha256": "60dd4bb4d356208b21c3dca14063553be2deb489eda719c8fec3776c6db8d981",
+    "response_id": "resp_c152bf67-6eee-43f0-ac08-4c4a3d5142f6",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01732,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00145,
+        "total_cost": 0.01878
+      },
+      "input_tokens": 6931,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 6927,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 145,
+      "output_tokens_details": {
+        "reasoning_tokens": 19
+      },
+      "total_tokens": 7076
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r2-step16",
+    "reserved_usd": 0.078145,
+    "charged_or_reserved_usd": 0.01461,
+    "state": "reported",
+    "request_sha256": "276d0d13e27a648100db55f4729194a0ebf34fe80025945893963556d99185b2",
+    "response_id": "resp_5c06854e-51a1-45ce-b465-99eaf368ae19",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01323,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00137,
+        "total_cost": 0.01461
+      },
+      "input_tokens": 5294,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 5290,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 137,
+      "output_tokens_details": {
+        "reasoning_tokens": 75
+      },
+      "total_tokens": 5431
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r2-step17",
+    "reserved_usd": 0.082455,
+    "charged_or_reserved_usd": 0.01648,
+    "state": "reported",
+    "request_sha256": "5dfe248ea77028712f55db8e4f3a5a55480584ba0619b0b73173ed70f6fdf258",
+    "response_id": "resp_1fe3edef-9699-4fbd-85ca-0956e41354c3",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01461,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00186,
+        "total_cost": 0.01648
+      },
+      "input_tokens": 5849,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 5845,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 186,
+      "output_tokens_details": {
+        "reasoning_tokens": 124
+      },
+      "total_tokens": 6035
+    }
+  },
+  {
+    "label": "ljson-empty-order-natural_buggy-r2-step18",
+    "reserved_usd": 0.07275,
+    "charged_or_reserved_usd": 0.01457,
+    "state": "reported",
+    "request_sha256": "add4e2207cae9658d3a6569c27b52cbd3e6369ce9645e5314de88f454ef8f069",
+    "response_id": "resp_d6cb96a5-20e6-4a68-afc5-92ec0bc06fde",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01224,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00232,
+        "total_cost": 0.01457
+      },
+      "input_tokens": 4898,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 4894,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 232,
+      "output_tokens_details": {
+        "reasoning_tokens": 176
+      },
+      "total_tokens": 5130
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r2-step0",
+    "reserved_usd": 0.033735,
+    "charged_or_reserved_usd": 0.00065,
+    "state": "reported",
+    "request_sha256": "09c21e036c7fe338fcd0cb0d4f3f5951a21f2aaf559246f4d24234077907d9f1",
+    "response_id": "resp_c2f9934d-719b-41fc-827d-35ec89e34717",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.00015,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00049,
+        "total_cost": 0.00065
+      },
+      "input_tokens": 1493,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 1489,
+        "cached_tokens": 1489
+      },
+      "output_tokens": 49,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1542
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r2-step1",
+    "reserved_usd": 0.03613,
+    "charged_or_reserved_usd": 0.00072,
+    "state": "reported",
+    "request_sha256": "e64ec04f9a23557078228ad2857bd3ff2c1576c0362bf25c0064e60d50849c6b",
+    "response_id": "resp_68e88f47-135d-44c4-8ee9-474ac92304c2",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.00017,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00054,
+        "total_cost": 0.00072
+      },
+      "input_tokens": 1657,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 1653,
+        "cached_tokens": 1653
+      },
+      "output_tokens": 54,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1711
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r2-step2",
+    "reserved_usd": 0.037705,
+    "charged_or_reserved_usd": 0.00075,
+    "state": "reported",
+    "request_sha256": "d8a70bfa89c8ab11324908cab7d9aa9f77e948102e0f5fed6cb5d7ca5d62f205",
+    "response_id": "resp_001bbfd3-5a72-4c34-be6b-6c405211224f",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.00017,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00057,
+        "total_cost": 0.00075
+      },
+      "input_tokens": 1679,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 1675,
+        "cached_tokens": 1675
+      },
+      "output_tokens": 57,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1736
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r2-step3",
+    "reserved_usd": 0.03933,
+    "charged_or_reserved_usd": 0.00084,
+    "state": "reported",
+    "request_sha256": "96c8ace9e990fcb75c33a76bc743cea829d3cfb9e3ed7ecaef56af6540efba99",
+    "response_id": "resp_27952c77-f91a-468e-98a7-79804c3233d9",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.00018,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00065,
+        "total_cost": 0.00084
+      },
+      "input_tokens": 1779,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 1775,
+        "cached_tokens": 1775
+      },
+      "output_tokens": 65,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1844
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r2-step4",
+    "reserved_usd": 0.060395,
+    "charged_or_reserved_usd": 0.00198,
+    "state": "reported",
+    "request_sha256": "7d0a100d3c5145bc1f28fb13634eeeb56c77d82c0bdc5365bbf7e09dbc4981ee",
+    "response_id": "resp_30a6dc36-3388-4690-8fe0-8df692b02f3c",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.00038,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00159,
+        "total_cost": 0.00198
+      },
+      "input_tokens": 3833,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3829,
+        "cached_tokens": 3829
+      },
+      "output_tokens": 159,
+      "output_tokens_details": {
+        "reasoning_tokens": 22
+      },
+      "total_tokens": 3992
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r2-step5",
+    "reserved_usd": 0.062565,
+    "charged_or_reserved_usd": 0.01055,
+    "state": "reported",
+    "request_sha256": "ed05c3287db8afd4ee42ad90a2abe4e4563987f608dcd0b7e05916da2bebeba8",
+    "response_id": "resp_4d12bbd3-b68d-4662-a52e-f4b9707ef3df",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.00989,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00065,
+        "total_cost": 0.01055
+      },
+      "input_tokens": 3960,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 3956,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 65,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 4025
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r2-step6",
+    "reserved_usd": 0.07848,
+    "charged_or_reserved_usd": 0.01533,
+    "state": "reported",
+    "request_sha256": "930f18500d1551d05b26313dac38b35b1b32ff5798934628e609a382eb542fcf",
+    "response_id": "resp_699e0b1a-dc5c-4427-80ea-fb88b729bf69",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01411,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00121,
+        "total_cost": 0.01533
+      },
+      "input_tokens": 5649,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 5645,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 121,
+      "output_tokens_details": {
+        "reasoning_tokens": 59
+      },
+      "total_tokens": 5770
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r2-step7",
+    "reserved_usd": 0.09384,
+    "charged_or_reserved_usd": 0.01812,
+    "state": "reported",
+    "request_sha256": "8758e2049951cd2d98c04adf997257dc099188c270d16ab93eef8c84b1b81518",
+    "response_id": "resp_d4c29e0a-077b-4cfe-9f83-1c85cfc025c1",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01749,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00062,
+        "total_cost": 0.01812
+      },
+      "input_tokens": 7001,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 6997,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 62,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 7063
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r2-step8",
+    "reserved_usd": 0.08937,
+    "charged_or_reserved_usd": 0.01662,
+    "state": "reported",
+    "request_sha256": "3e62e2645b2e159e885323b0a670383adfdffd3665e26ce37d2b1a59900d52a7",
+    "response_id": "resp_4e472fa8-fddd-479a-9e1d-5f0d24ebb94f",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01596,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00065,
+        "total_cost": 0.01662
+      },
+      "input_tokens": 6386,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 6382,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 65,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 6451
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r2-step9",
+    "reserved_usd": 0.10587,
+    "charged_or_reserved_usd": 0.00277,
+    "state": "reported",
+    "request_sha256": "cabfe4ec30fcd837bf684bd56ee7390efd39cd5fe08bfc5f3596300bbaffb500",
+    "response_id": "resp_19ab5f27-a610-4a1c-8916-94f93cb74d8c",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.00081,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00195,
+        "total_cost": 0.00277
+      },
+      "input_tokens": 8079,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8075,
+        "cached_tokens": 8075
+      },
+      "output_tokens": 195,
+      "output_tokens_details": {
+        "reasoning_tokens": 61
+      },
+      "total_tokens": 8274
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r2-step10",
+    "reserved_usd": 0.092845,
+    "charged_or_reserved_usd": 0.01745,
+    "state": "reported",
+    "request_sha256": "5dfffe0f0d2f451e9d7bf790eb220d3daa69bbd070365edb5a978d3c994f2afa",
+    "response_id": "resp_427c4f4e-e030-4aa6-8928-82c7b9a733ec",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01682,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00062,
+        "total_cost": 0.01745
+      },
+      "input_tokens": 6732,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 6728,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 62,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 6794
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r2-step11",
+    "reserved_usd": 0.09335,
+    "charged_or_reserved_usd": 0.01812,
+    "state": "reported",
+    "request_sha256": "19ab01a9b9ceddafc119e23908ab176f1859dac4b3a7610e56af9984b8cb3a5e",
+    "response_id": "resp_70f6491b-9812-4753-9ae4-6c756afc9592",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01749,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00062,
+        "total_cost": 0.01812
+      },
+      "input_tokens": 6999,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 6995,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 62,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 7061
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r2-step12",
+    "reserved_usd": 0.09374,
+    "charged_or_reserved_usd": 0.01814,
+    "state": "reported",
+    "request_sha256": "d29d3ef52f15be2e8b0ed0596c93ee21900d414337bf508d559ac5162473bee8",
+    "response_id": "resp_2cf81735-eb64-40c2-9d3c-21c0b3e9ce54",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01748,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00065,
+        "total_cost": 0.01814
+      },
+      "input_tokens": 6995,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 6991,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 65,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 7060
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r2-step13",
+    "reserved_usd": 0.08927,
+    "charged_or_reserved_usd": 0.01657,
+    "state": "reported",
+    "request_sha256": "92fc37502b32d7d6d588370574120299be920e7149531cfd5faf03af35fafaf9",
+    "response_id": "resp_2546d6e7-4b6d-4cf2-a265-16ebcd2acb7e",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01594,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00062,
+        "total_cost": 0.01657
+      },
+      "input_tokens": 6380,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 6376,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 62,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 6442
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r2-step14",
+    "reserved_usd": 0.10587,
+    "charged_or_reserved_usd": 0.0028,
+    "state": "reported",
+    "request_sha256": "cabfe4ec30fcd837bf684bd56ee7390efd39cd5fe08bfc5f3596300bbaffb500",
+    "response_id": "resp_b109ea15-f388-47c7-bc6f-eb31d320c946",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.00081,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00198,
+        "total_cost": 0.0028
+      },
+      "input_tokens": 8079,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8075,
+        "cached_tokens": 8075
+      },
+      "output_tokens": 198,
+      "output_tokens_details": {
+        "reasoning_tokens": 64
+      },
+      "total_tokens": 8277
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r2-step15",
+    "reserved_usd": 0.092845,
+    "charged_or_reserved_usd": 0.0013,
+    "state": "reported",
+    "request_sha256": "5dfffe0f0d2f451e9d7bf790eb220d3daa69bbd070365edb5a978d3c994f2afa",
+    "response_id": "resp_043984fd-8d65-4d1b-86c4-8e2c63037250",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.00067,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00062,
+        "total_cost": 0.0013
+      },
+      "input_tokens": 6732,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 6728,
+        "cached_tokens": 6728
+      },
+      "output_tokens": 62,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 6794
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r2-step16",
+    "reserved_usd": 0.09335,
+    "charged_or_reserved_usd": 0.00133,
+    "state": "reported",
+    "request_sha256": "19ab01a9b9ceddafc119e23908ab176f1859dac4b3a7610e56af9984b8cb3a5e",
+    "response_id": "resp_ede6bf6d-b4d6-4ce6-bbaf-20a295ca2e54",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.0007,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00062,
+        "total_cost": 0.00133
+      },
+      "input_tokens": 6999,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 6995,
+        "cached_tokens": 6995
+      },
+      "output_tokens": 62,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 7061
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r2-step17",
+    "reserved_usd": 0.09374,
+    "charged_or_reserved_usd": 0.00133,
+    "state": "reported",
+    "request_sha256": "d29d3ef52f15be2e8b0ed0596c93ee21900d414337bf508d559ac5162473bee8",
+    "response_id": "resp_addbffd3-282c-4c3f-80e3-c7bbefb2c4f0",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.0007,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00062,
+        "total_cost": 0.00133
+      },
+      "input_tokens": 6995,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 6991,
+        "cached_tokens": 6991
+      },
+      "output_tokens": 62,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 7057
+    }
+  },
+  {
+    "label": "ljson-construction-order-stabilized_buggy-r2-step18",
+    "reserved_usd": 0.08927,
+    "charged_or_reserved_usd": 0.00127,
+    "state": "reported",
+    "request_sha256": "92fc37502b32d7d6d588370574120299be920e7149531cfd5faf03af35fafaf9",
+    "response_id": "resp_c0890c53-9be4-455b-9505-ec02e50c55ba",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.00064,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00062,
+        "total_cost": 0.00127
+      },
+      "input_tokens": 6380,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 6376,
+        "cached_tokens": 6376
+      },
+      "output_tokens": 62,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 6442
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r2-step0",
+    "reserved_usd": 0.03824,
+    "charged_or_reserved_usd": 0.0007,
+    "state": "reported",
+    "request_sha256": "c1d160524e6eb23eb82e5ead0e34195da68144b1894ab09f159af58d164aaf78",
+    "response_id": "resp_962d21ca-0c53-42bd-9e87-066e230cd487",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.0002,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00049,
+        "total_cost": 0.0007
+      },
+      "input_tokens": 2004,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2000,
+        "cached_tokens": 2000
+      },
+      "output_tokens": 49,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 2053
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r2-step1",
+    "reserved_usd": 0.040635,
+    "charged_or_reserved_usd": 0.00073,
+    "state": "reported",
+    "request_sha256": "94e42feca8fa581c216be54de7c1e122dfad5d67f25e613f5fecf22e3cc831f0",
+    "response_id": "resp_a375daaa-dc72-4463-94f2-5e6bbcd84ec4",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.0002,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00052,
+        "total_cost": 0.00073
+      },
+      "input_tokens": 2021,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2017,
+        "cached_tokens": 2017
+      },
+      "output_tokens": 52,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 2073
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r2-step2",
+    "reserved_usd": 0.04221,
+    "charged_or_reserved_usd": 0.0008,
+    "state": "reported",
+    "request_sha256": "e4f7d2fdbcff09cbd2c09e430b123b1ed4fc689b747227a4fada0a6dd4da14e9",
+    "response_id": "resp_85bdf827-f6f6-4ae1-818f-351f6eaae29a",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.0002,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00059,
+        "total_cost": 0.0008
+      },
+      "input_tokens": 2043,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2039,
+        "cached_tokens": 2039
+      },
+      "output_tokens": 59,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 2102
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r2-step3",
+    "reserved_usd": 0.043835,
+    "charged_or_reserved_usd": 0.00087,
+    "state": "reported",
+    "request_sha256": "8ee2c1d48ade8b0148bfa416ca13d764b3dbc19f7a1009cf09247ba2b732dc2c",
+    "response_id": "resp_d31fa0b9-d73c-4c93-b3c4-0a8306fc7af0",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.00021,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00065,
+        "total_cost": 0.00087
+      },
+      "input_tokens": 2143,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2139,
+        "cached_tokens": 2139
+      },
+      "output_tokens": 65,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 2208
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r2-step4",
+    "reserved_usd": 0.0649,
+    "charged_or_reserved_usd": 0.00229,
+    "state": "reported",
+    "request_sha256": "15b9f4b269184c3fb21006b7c3c8499f16387e879256288fbdbf514d0fd7e79f",
+    "response_id": "resp_bd10d7dd-88ce-445a-a207-57bf8daaae8b",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.00042,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00186,
+        "total_cost": 0.00229
+      },
+      "input_tokens": 4197,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4193,
+        "cached_tokens": 4193
+      },
+      "output_tokens": 186,
+      "output_tokens_details": {
+        "reasoning_tokens": 49
+      },
+      "total_tokens": 4383
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r2-step5",
+    "reserved_usd": 0.06707,
+    "charged_or_reserved_usd": 0.00109,
+    "state": "reported",
+    "request_sha256": "ec0b79e70038edaf87ff899ace6960ceba2270b6de3bbf942673b412b8df0995",
+    "response_id": "resp_de4aa08d-945d-4f69-b57c-a30b91f9c15c",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.00043,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00065,
+        "total_cost": 0.00109
+      },
+      "input_tokens": 4324,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4320,
+        "cached_tokens": 4320
+      },
+      "output_tokens": 65,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 4389
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r2-step6",
+    "reserved_usd": 0.082985,
+    "charged_or_reserved_usd": 0.00177,
+    "state": "reported",
+    "request_sha256": "d499ecab92a4596b6f2b38b4e9b9e44e4f3466aaab07abd2ccb158f359440b7b",
+    "response_id": "resp_b11c5dea-8283-4151-931b-a2aa15c5a252",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.0006,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00116,
+        "total_cost": 0.00177
+      },
+      "input_tokens": 6013,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 6009,
+        "cached_tokens": 6009
+      },
+      "output_tokens": 116,
+      "output_tokens_details": {
+        "reasoning_tokens": 54
+      },
+      "total_tokens": 6129
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r2-step7",
+    "reserved_usd": 0.098345,
+    "charged_or_reserved_usd": 0.002,
+    "state": "reported",
+    "request_sha256": "56ece941a62d2c541870f621953324c06e0c26d015d87dc12a24b2359757eacb",
+    "response_id": "resp_12779332-95df-4109-8aac-573ef1f885fd",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.00074,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00125,
+        "total_cost": 0.002
+      },
+      "input_tokens": 7365,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 7361,
+        "cached_tokens": 7361
+      },
+      "output_tokens": 125,
+      "output_tokens_details": {
+        "reasoning_tokens": 63
+      },
+      "total_tokens": 7490
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r2-step8",
+    "reserved_usd": 0.092055,
+    "charged_or_reserved_usd": 0.01705,
+    "state": "reported",
+    "request_sha256": "b1c1bcbb3cb1b74d816fc6f825fb60ff8e91fb56614ac01384d1ed003a3cc5ac",
+    "response_id": "resp_5426fa93-35d8-44cf-bfcf-aa5244b2ce47",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01642,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00062,
+        "total_cost": 0.01705
+      },
+      "input_tokens": 6572,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 6568,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 62,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 6634
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r2-step9",
+    "reserved_usd": 0.108555,
+    "charged_or_reserved_usd": 0.00347,
+    "state": "reported",
+    "request_sha256": "ad0ebdb9ca76f0f5c99e6266dd1e65f3c57f0456785ef7a25302e6224c7fd792",
+    "response_id": "resp_3e6b330d-5afa-4c30-8845-eb685af0b847",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.00083,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00263,
+        "total_cost": 0.00347
+      },
+      "input_tokens": 8272,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8268,
+        "cached_tokens": 8268
+      },
+      "output_tokens": 263,
+      "output_tokens_details": {
+        "reasoning_tokens": 114
+      },
+      "total_tokens": 8535
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r2-step10",
+    "reserved_usd": 0.095965,
+    "charged_or_reserved_usd": 0.0181,
+    "state": "reported",
+    "request_sha256": "59d2b9fc1a7c033bc588f86c3965991dd65064a119b46b9143211acae878d71a",
+    "response_id": "resp_bf887212-7b48-4f3d-88f0-c75220fa4066",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01744,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00065,
+        "total_cost": 0.0181
+      },
+      "input_tokens": 6982,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 6978,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 65,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 7047
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r2-step11",
+    "reserved_usd": 0.09647,
+    "charged_or_reserved_usd": 0.01871,
+    "state": "reported",
+    "request_sha256": "3656a9a681f74dcb2ee346eeb3fab00a2b4540fc97121aed5fa084f0d4b6b580",
+    "response_id": "resp_90de4d0a-9162-42b3-a251-b1ba6b4ab928",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01808,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00062,
+        "total_cost": 0.01871
+      },
+      "input_tokens": 7237,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 7233,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 62,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 7299
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r2-step12",
+    "reserved_usd": 0.09868,
+    "charged_or_reserved_usd": 0.02003,
+    "state": "reported",
+    "request_sha256": "4321b75f0a78c41afd96fad902b983fc8f4143bd82c4f6b0d88181ea14b777ae",
+    "response_id": "resp_309687cc-f019-4624-b3c5-2968dbc0427e",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.0185,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00152,
+        "total_cost": 0.02003
+      },
+      "input_tokens": 7404,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 7400,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 152,
+      "output_tokens_details": {
+        "reasoning_tokens": 90
+      },
+      "total_tokens": 7556
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r2-step13",
+    "reserved_usd": 0.09239,
+    "charged_or_reserved_usd": 0.01715,
+    "state": "reported",
+    "request_sha256": "b03f21df3b5cc4c5e7bf191ca3598def048041afb8b10b3a64f8a849efd0a1a8",
+    "response_id": "resp_0c0051a2-1a05-4291-b761-b671888a4c0d",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01652,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00062,
+        "total_cost": 0.01715
+      },
+      "input_tokens": 6611,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 6607,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 62,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 6673
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r2-step14",
+    "reserved_usd": 0.108555,
+    "charged_or_reserved_usd": 0.00317,
+    "state": "reported",
+    "request_sha256": "ad0ebdb9ca76f0f5c99e6266dd1e65f3c57f0456785ef7a25302e6224c7fd792",
+    "response_id": "resp_21e0d3e6-91fe-41bb-9e09-87cbb83096d4",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.00083,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00233,
+        "total_cost": 0.00317
+      },
+      "input_tokens": 8272,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8268,
+        "cached_tokens": 8268
+      },
+      "output_tokens": 233,
+      "output_tokens_details": {
+        "reasoning_tokens": 99
+      },
+      "total_tokens": 8505
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r2-step15",
+    "reserved_usd": 0.09553,
+    "charged_or_reserved_usd": 0.01936,
+    "state": "reported",
+    "request_sha256": "a0249f9b0c80af619a5e6abb89ae400924000345cede31e8803fdbb491c070d5",
+    "response_id": "resp_d8f7e61c-7fe0-40e9-9cc9-27f302896961",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.0173,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00205,
+        "total_cost": 0.01936
+      },
+      "input_tokens": 6925,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 6921,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 205,
+      "output_tokens_details": {
+        "reasoning_tokens": 142
+      },
+      "total_tokens": 7130
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r2-step16",
+    "reserved_usd": 0.096035,
+    "charged_or_reserved_usd": 0.01908,
+    "state": "reported",
+    "request_sha256": "8c1b233339c04669ed94c3f4f984e96a9fe0af0e6cfd35829d44163c49037ecb",
+    "response_id": "resp_8267a1c1-2a15-43d4-9441-bccffd268d00",
+    "usage": {
+      "cost": {
+        "cache_creation_cost": 0.01797,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.0011,
+        "total_cost": 0.01908
+      },
+      "input_tokens": 7192,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 7188,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 110,
+      "output_tokens_details": {
+        "reasoning_tokens": 48
+      },
+      "total_tokens": 7302
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r2-step17",
+    "reserved_usd": 0.098245,
+    "charged_or_reserved_usd": 0.0014,
+    "state": "reported",
+    "request_sha256": "d61762f3a29cb9bb550aeafb7ad81a4faf9d6d93b162dbcee639db3b7768aba5",
+    "response_id": "resp_bbdbe324-e2f0-46f2-87a0-8823e292e9c1",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.00074,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00065,
+        "total_cost": 0.0014
+      },
+      "input_tokens": 7359,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 7355,
+        "cached_tokens": 7355
+      },
+      "output_tokens": 65,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 7424
+    }
+  },
+  {
+    "label": "ljson-construction-order-natural_buggy-r2-step18",
+    "reserved_usd": 0.091955,
+    "charged_or_reserved_usd": 0.00129,
+    "state": "reported",
+    "request_sha256": "4e669f06efe96999e4056da2e7c03daf2d4ab53d4bb3c3a9b8080792070ca059",
+    "response_id": "resp_5dfb7885-7cf7-4e75-b41c-c3559eab0010",
+    "usage": {
+      "cost": {
+        "cache_read_cost": 0.00066,
+        "currency": "USD",
+        "input_cost": 1e-05,
+        "output_cost": 0.00062,
+        "total_cost": 0.00129
+      },
+      "input_tokens": 6566,
+      "input_tokens_details": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 6562,
+        "cached_tokens": 6562
+      },
+      "output_tokens": 62,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 6628
+    }
+  }
+]
