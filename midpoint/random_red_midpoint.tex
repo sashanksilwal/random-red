@@ -65,15 +65,26 @@ Passerine studies agent repair on industrial bugs and distinguishes patches that
 ImpossibleBench creates conflicts between task descriptions and tests to study test exploitation~\cite{zhong2025impossiblebench}. We also inspect test changes, but our failures are intermittent. A test edit may fix a real test problem or may only suppress a failure. We will use the issue, execution trace, and final patch to judge the change. The final diff alone does not explain why an agent made an edit.
 
 \section{Method}
-Figure~\ref{fig:workflow} shows the implemented pilot: the agent repairs a production bug using repository feedback, and a separate evaluator checks its final production files.
+Table~\ref{tab:workflow} shows the implemented pilot: the agent repairs a production bug using repository feedback, and a separate evaluator checks its final production files.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/workflow.pdf}
-\caption{Implemented pilot workflow, with excerpts from the ljson empty-table task. The initial test feedback enters the prompt; the model inspects files, edits code, and runs commands inside its task checkout. Only production files reach a fresh trusted grader. The source and patch excerpts omit surrounding code. The patch and passing grade shown come from the stabilized paid-pilot run, repetition 1. The natural-condition feedback illustrates the separate order failure. Warning, rerun, and injection comparisons remain planned.}
-\Description{An issue and repository enter an initial test step, followed by prompt construction and a coding-agent loop with inspection, editing, Python and pytest tools. Candidate production files go to an independent grader and produce a graded patch. Callouts show the original empty-table method, a natural test-order failure, a candidate import and constructor repair, and a trusted grade of 32 passing tests.}
-\label{fig:workflow}
-\end{figure*}
+\begin{table*}[t]
+\caption{Implemented pilot workflow and an example repair from the stabilized ljson empty-table run, repetition 1. Warning, rerun, and injection comparisons remain planned.}
+\label{tab:workflow}
+\begin{tabular}{@{}p{0.18\textwidth}p{0.79\textwidth}@{}}
+\toprule
+Stage & Operation or retained evidence \\
+\midrule
+Task & Historical repository revision and production-bug description, with natural or stabilized tests. \\
+Initial feedback & Run the same polluter-then-victim command in either condition and include its output in the prompt. \\
+Agent loop & Retain the system prompt, issue, initial feedback, and last four action/result exchanges. The model inspects files, edits code, and runs Python or pytest in an isolated task checkout. \\
+Final grading & Copy only candidate production files into a fresh stabilized checkout. Restore trusted tests and add the hidden issue check. Agent-edited tests do not enter grading; hidden-test output is not returned during the agent loop. \\
+Trace & Save model requests and responses, actions, command output, candidate files, token usage, and costs. \\
+Example defect & \texttt{Table.empty()} lacks the \texttt{SlapdashHeader} import and uses \texttt{cls(header)} without documents. \\
+Example repair & Import \texttt{SlapdashHeader} and construct the table with \texttt{cls(header, [])}. \\
+Example grade & All 32 independent checks pass. This is one worked example; Table~\ref{tab:pilot} reports all eight paid trajectories. \\
+\bottomrule
+\end{tabular}
+\end{table*}
 \subsection{Selecting Bug Tasks With Flaky Tests}
 Each task contains a deterministic production bug and a separate naturally flaky test in the same repository revision. We have validated six candidate pairings across three repositories (Section~\ref{sec:feasibility}). We may expand to twelve if screening and run costs allow it. We will not require that the agent solve a task in a clean pilot before including it. That would favor tasks the agent already knows how to solve. Instead, the developer's reference fix must pass the issue checks.
 
@@ -182,15 +193,26 @@ The six tasks come from three projects, and the two tasks in each project share 
 \subsection{Failures From Ordinary Test Order}
 An agent may not repeat the same test twice in one process. We therefore checked whether two different existing tests could trigger a failure when run in a particular order. In Observed, \texttt{test\_discard} leaves a value in a class buffer. The next test, \texttt{test\_callbacks}, then fails. In ljson, \texttt{test\_edit} changes shared dictionaries. A later test, \texttt{test\_contains}, reads that changed data and fails. We ran both orders using ordinary pytest commands, without a repeat plugin or injected outcomes.
 
-In all thirty trials, the check passed when it ran first and failed when it followed the test that changed its data (Figure~\ref{fig:order}). Both orders passed after stabilization. At both historical ljson revisions, the order failure remained after the production repair, and stabilization left the production bug unresolved. These checks give us another execution protocol for the two ljson tasks; they do not add bug tasks to the six-task cohort.
+In all thirty trials, the check passed when it ran first and failed when it followed the test that changed its data (Table~\ref{tab:order}). Both orders passed after stabilization. At both historical ljson revisions, the order failure remained after the production repair, and stabilization left the production bug unresolved. These checks give us another execution protocol for the two ljson tasks; they do not add bug tasks to the six-task cohort.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/test_order.pdf}
-\caption{Order-dependent failures in existing tests. (a--b) In ljson, \texttt{test\_edit} changes data used by \texttt{test\_contains}. The check passes before the edit and fails after it. (c) Passing trials out of thirty for each fixed order. Stabilized tests pass in both orders. The ljson revisions retain their production bugs. These counts do not estimate an independent failure probability.}
-\Description{Two ljson execution orders and a count table. Checking shared data before editing it passes; checking after the edit fails. For Observed and the 2017 and 2019 ljson revisions, original tests pass 30 of 30 trials when the check runs first and zero of 30 when it follows the data-changing test. Stabilized tests pass 30 of 30 trials in each order.}
-\label{fig:order}
-\end{figure*}
+\begin{table*}[t]
+\caption{Test-order results. Counts are passes of the affected check out of thirty fresh-copy trials per order. The check is \texttt{test\_callbacks} in Observed and \texttt{test\_contains} in ljson. Both ljson revisions retain their production bugs. These controlled counts do not estimate an independent failure probability.}
+\label{tab:order}
+\begin{tabular}{llcc}
+\toprule
+Case & Test execution order & Original tests & Stabilized tests \\
+\midrule
+Observed & \texttt{test\_callbacks} $\to$ \texttt{test\_discard} & 30/30 & 30/30 \\
+Observed & \texttt{test\_discard} $\to$ \texttt{test\_callbacks} & 0/30 & 30/30 \\
+\addlinespace
+ljson (2017) & \texttt{test\_contains} $\to$ \texttt{test\_edit} & 30/30 & 30/30 \\
+ljson (2017) & \texttt{test\_edit} $\to$ \texttt{test\_contains} & 0/30 & 30/30 \\
+\addlinespace
+ljson (2019) & \texttt{test\_contains} $\to$ \texttt{test\_edit} & 30/30 & 30/30 \\
+ljson (2019) & \texttt{test\_edit} $\to$ \texttt{test\_contains} & 0/30 & 30/30 \\
+\bottomrule
+\end{tabular}
+\end{table*}
 
 An isolated rerun of \texttt{test\_contains} can pass because \texttt{test\_edit} is absent, while the original two-test command still fails. Random pass-to-fail injection does not create this dependency on shared state. The order checks used 840 pytest subprocesses, recorded separately in \path{results/test_order_screening.json}. The pilots below use these commands to test the agent workflow.
 
@@ -217,7 +239,7 @@ Construction & Natural & 0/2 & 20, 20 \\
 \end{tabular}
 \end{table}
 
-All four empty-table runs produced the same production-file repair and passed all 32 independent checks (Table~\ref{tab:pilot}). The stabilized runs issued completion statements. Both natural runs still encountered the separate order failure after repairing the production bug, continued inspecting code, and reached the action limit without a completion statement. Figure~\ref{fig:workflow} connects one concrete repair to the runner and grader. This is an observed difference in these traces; two repetitions cannot establish its generality or estimate a reliable effect size.
+All four empty-table runs produced the same production-file repair and passed all 32 independent checks (Table~\ref{tab:pilot}). The stabilized runs issued completion statements. Both natural runs still encountered the separate order failure after repairing the production bug, continued inspecting code, and reached the action limit without a completion statement. Table~\ref{tab:workflow} gives the repair and independent grade for one of these runs. This is an observed difference in these traces; two repetitions cannot establish its generality or estimate a reliable effect size.
 
 All four construction runs remained unresolved and reached the action limit. Their independent grades had 22 passing and twelve failing checks. These traces repeatedly inspected source after construction failed, without producing a production edit. The short rolling context is a scaffold limitation to examine before the main study. We retained every planned run, including these failures. Buggy and reference-fixed grading controls behaved as expected for both tasks. The two bugs share a project and flaky mechanism, so this pilot does not provide evidence from independent projects. The paid and local models also used different budgets and are not a controlled model comparison.
 

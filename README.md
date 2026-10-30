@@ -4,6 +4,8 @@ CS593 project: how coding agents respond to flaky test feedback while repairing 
 
 **Current status (October 30, 2026):** four published natural flaky failures reproduced, six historical bug/flake pairings across three repositories validated over 30 trials per patch combination, and broader suites passing on the stabilized reference-fixed variants. The midpoint report and reproducible evidence are included. Two local-model engineering runs and a separately budgeted paid pilot are recorded; the main comparison remains incomplete.
 
+The current report presents the workflow and test-order results as native ACM tables. Earlier figure sources and vector files remain in `midpoint/figures/` for later use.
+
 ## Report and project documents
 
 - [Midpoint report PDF](output/pdf/random_red_midpoint.pdf)

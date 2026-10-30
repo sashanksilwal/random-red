@@ -39,3 +39,7 @@ After the user found the second figure difficult, replaced the abstract P/V diag
 The final revision replaces the rounded process cards with two numbered test sequences and their actual pass/fail outcomes. A brief note explains the data dependency below each sequence. Counts appear in a plain ruled table with one restrained failure accent. The surrounding report text now names the concrete isolated-rerun behavior instead of ending with a general statement about why failure causes matter.
 
 The user then explicitly requested ACM styling. The final order figure overrides the generic skill's sans-serif baseline with STIX serif labels, keeps monospaced test identifiers, and uses thin black rules. The report retains the actual ACM caption and two-column template.
+
+## Current report: tables
+
+At the user's request, the PDF now replaces both figures with native ACM tables. The workflow table lists the implemented stages and the retained empty-table example. The order table lists each of the two exact test orders for all three case versions, with original and stabilized pass counts. Its six rows are generated directly from the verified JSON and command definitions. No orders are merged in this table. Existing figure scripts and assets are retained for later use.

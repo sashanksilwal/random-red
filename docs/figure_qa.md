@@ -1,5 +1,7 @@
 # Figure QA and statistics report
 
+The current PDF uses native ACM tables in place of both figures. The notes below document the retained figure assets. The replacement order table displays all six case/order rows and the same original/stabilized counts; the workflow table preserves the implemented stages and worked repair. Tables are checked in the compiled PDF for wrapping, page fit, and reference numbering.
+
 ## Workflow figure
 
 Core message: the coding agent receives fallible repository feedback, while final resolution is checked separately using restored trusted tests. The annotated empty-table example connects actual task code and a candidate patch to the implemented runner. Its passing grade is one explicitly identified trajectory, not an aggregate success claim. The nearby paid-pilot table includes all eight trajectories.
