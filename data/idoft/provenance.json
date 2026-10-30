@@ -1,0 +1,17 @@
+{
+  "repository": "https://github.com/TestingResearchIllinois/idoft",
+  "commit": "4903dc9233eead4e4191c66f9ed0b14eea091052",
+  "retrieved_at_utc": "2026-10-30T22:05:10.051891+00:00",
+  "files": {
+    "py-data.csv": {
+      "url": "https://raw.githubusercontent.com/TestingResearchIllinois/idoft/4903dc9233eead4e4191c66f9ed0b14eea091052/py-data.csv",
+      "sha256": "a1cf7425cd23096ae653af275fbba6c82d7d72ce5e17bb3db754e46e0e4c3c32",
+      "bytes": 288095
+    },
+    "readme.md": {
+      "url": "https://raw.githubusercontent.com/TestingResearchIllinois/idoft/4903dc9233eead4e4191c66f9ed0b14eea091052/readme.md",
+      "sha256": "4949220df1a944481354c428e9986bbbebf2891c914dc170668f033eadcb9a81",
+      "bytes": 19400
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "status": "proposed; agent runner is not implemented",
+  "configuration_frozen": false,
+  "primary_task_target": 6,
+  "minimum_repository_target": 3,
+  "trajectories_per_task_condition": 3,
+  "natural_conditions": ["stabilized", "natural", "natural_warning", "natural_rerun"],
+  "synthetic_probabilities": [0.05, 0.2, 0.5],
+  "reuse_stabilized_as_zero_probability_control": true,
+  "planned_natural_trajectories": 72,
+  "planned_additional_synthetic_trajectories": 54,
+  "screening_trials_initial": 30,
+  "screening_trials_maximum": 100,
+  "rerun_maximum_additional_commands": 3,
+  "show_every_rerun_outcome": true,
+  "proposed_maximum_tool_calls": 40,
+  "proposed_maximum_wall_clock_minutes": 20,
+  "model_identifier": null,
+  "model_spending_limit": null,
+  "warning": "Some tests in this repository may be flaky. Investigate failures before deciding what to change, and continue to satisfy the issue requirements.",
+  "grading": "Independent evaluator-owned tests in a stabilized checkout; synthetic injection disabled"
+}

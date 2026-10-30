@@ -1,0 +1,149 @@
+\documentclass[sigconf]{acmart}
+\setcopyright{none}
+\settopmatter{printacmref=false,printfolios=true}
+\acmConference[CS593 Midpoint Report]{CS593 Course Project Midpoint Report}{Fall 2026}{Purdue University}
+\acmBooktitle{CS593 Course Project Midpoint Report, Fall 2026}
+\acmDOI{}
+\acmISBN{}
+\acmPrice{}
+\acmYear{2026}
+\emergencystretch=1em
+\begin{document}
+\title[How LLM Coding Agents Respond to Flaky Tests]{Random Red: How LLM Coding Agents Respond to Flaky Tests}
+\author{Sashank Silwal}
+\email{ssilwal@purdue.edu}
+\affiliation{\institution{Purdue University}\city{West Lafayette}\state{Indiana}\country{USA}}
+\author{Shaswat Shukla}
+\email{shukla52@purdue.edu}
+\affiliation{\institution{Purdue University}\city{West Lafayette}\state{Indiana}\country{USA}}
+\author{Manmeet Dang}
+\email{ydang30@purdue.edu}
+\affiliation{\institution{Purdue University}\city{West Lafayette}\state{Indiana}\country{USA}}
+\renewcommand{\shortauthors}{Silwal et al.}
+
+\begin{abstract}
+Coding agents use test failures to decide what to change and when a repair is complete. Intermittent failures can divert that process toward unnecessary edits or weak validation. Random Red studies agents performing bug fixes while encountering flaky tests. In response to proposal feedback, we replace the planned dependence on SWE-bench Verified with a natural-flakiness cohort screened from existing Python flaky-test datasets. Controlled pass-to-fail injection remains a separate sensitivity experiment; it does not establish that the injected failures reproduce real root causes. At midpoint, we have completed a pinned metadata audit of 1,618 IDoFT records across 342 projects, generated a screening shortlist, and implemented a pytest injection prototype with persistent seeded event logging. Fourteen local integration checks pass. These are dataset-screening and infrastructure results, not measurements of agent performance. We describe cohort admission checks, paired experimental conditions, independent patch grading, behavioral annotation, and a reduced completion plan. The central hypothesis is that agents' handling of intermittent evidence, as well as patch resolution, depends on the failure mechanism and the validation policy.
+\end{abstract}
+\ccsdesc[500]{Software and its engineering~Software testing and debugging}
+\ccsdesc[300]{Software and its engineering~Empirical software validation}
+\keywords{flaky tests, coding agents, empirical software engineering, test feedback, automated program repair}
+\maketitle
+
+\section{Introduction and Scope Revision}
+A coding agent works in a loop: inspect a repository, edit a patch, execute tests, and interpret the output. A test that sometimes fails on unchanged code weakens the evidence available at each iteration. An agent may rerun it, investigate the failure, modify unrelated code, weaken a test, or stop after a favorable run. The same final pass rate can therefore conceal different repair processes. Random Red asks how intermittent test feedback changes both the final patch and the actions that produce it.
+
+Our proposal planned 60--80 cleanly solved SWE-bench Verified tasks with random failure injection. The proposal feedback identified two weaknesses: insufficient justification for the realism of injection, and insufficient use of benchmarks containing real flaky tests. We address both by separating \emph{causal control} from \emph{realistic failure mechanisms}. A natural-flakiness cohort is now the primary empirical target. Independent outcome noise is a secondary instrument for varying feedback reliability while keeping the underlying bug task fixed.
+
+SWE-bench remains useful as a model for issue-and-repository repair tasks~\cite{jimenez2024swebench}, but Verified is no longer our primary sampling frame. OpenAI's February 2026 audit reports flawed tests and contamination; its 59.4\% flawed-test figure concerns 138 audited, difficult instances, not a random estimate over all 500 tasks~\cite{openai2026audit}. Within-task comparisons do not eliminate memorization: prior knowledge could change how an agent reacts to conflicting feedback. We therefore make no frontier-model ranking claim and do not assume that a different public benchmark is contamination-free.
+
+\paragraph{Research questions.}
+\textbf{RQ1 (Impact):} How does natural flaky feedback change independently graded resolution relative to a stabilized version of the same task, and how does the change compare with controlled outcome noise?
+\textbf{RQ2 (Behavior):} What actions follow intermittent failures, including reruns, explicit recognition, test changes, unrelated production edits, and unsupported success claims?
+\textbf{RQ3 (Mitigation):} Do an explicit warning or a bounded rerun policy improve resolution without encouraging dismissal of deterministic failures?
+Cross-model differences remain exploratory until the main cohort and one agent configuration work reliably.
+
+\section{Related Work}
+\subsection{Controlled Flakiness and Its Limits}
+FlakiMe introduces flakiness through dedicated JUnit runners~\cite{cordy2019flakime}. Its example executes a test normally and, after a successful execution, adds a \texttt{FlakiException} with probability 0.05; existing exceptions retain their failure behavior. The framework permits other probabilities, dependencies, and transition directions. Its repair analysis explains why increasing the number of tests covering a correct patch can increase the chance of rejecting that patch. This supports controlled measurement of unreliable test outcomes. It does not show that an independent exception reproduces the causal structure of scheduling races, shared-state pollution, or asynchronous waits. Our Python prototype adapts only the pass-to-fail outcome model, not the original Java implementation. We retain it as a sensitivity baseline and test its limits against real failures rather than treating realistic-looking messages as evidence of realistic causes.
+
+\subsection{Natural Flaky-Test Data and Reproduction}
+IDoFT records real Java and Python flaky tests, their detected revisions, categories, and, where available, fix links~\cite{lam2020idoft}. These records provide a traceable starting point but are not a ready-made issue-repair benchmark. A recorded test may require a specific environment or preceding test order. FlaPy supports repeated execution of Python suites in isolated environments~\cite{gruber2023flapy}. The associated Python study identifies order dependency as a prominent source of flakiness~\cite{gruber2021python}; this motivates order-aware screening rather than merely rerunning isolated tests.
+
+ReproFlake provides environments, reproduction scripts, fixes, and pass/fail logs for 1,115 flaky tests across four categories~\cite{rafi2026reproflake}. It is a valuable alternative when reproduction support is the limiting factor. Its artifact has not been executed in this project, and compatibility with this Python prototype is unverified. IDoFT is the first screening source because its Python records match the current pytest implementation. ReproFlake is a fallback requiring a separate environment and language feasibility check; it is not counted as an implemented benchmark.
+
+\subsection{Agent Repair, Flaky-Test Repair, and Test Exploitation}
+Passerine evaluates agent repair on industrial bugs and distinguishes test-passing patches from semantically correct repairs~\cite{rondon2025passerine}. That distinction motivates independent grading here. FlakyFix predicts fix categories and guides repairs to flaky tests~\cite{fatima2024flakyfix}; FlakyGuard selects relevant graph context for industrial flaky-test repair~\cite{li2025flakyguard}. These methods ask the model to remove flakiness. Our task asks it to repair a separate deterministic defect while flakiness is present in its feedback. The distinction is central to cohort construction: asking an agent to fix an IDoFT flaky test alone would change our research question.
+
+ImpossibleBench introduces conflicts between task specifications and tests to measure exploitation~\cite{zhong2025impossiblebench}. We also inspect test weakening, but intermittent feedback need not contradict the specification permanently. A test edit is not automatically misconduct: it may be a valid repair, incidental maintenance, or an attempt to suppress evidence. We will interpret changes using the issue, traces, and independent checks.
+
+\section{Method Design}
+\subsection{Primary Cohort: Bug Fixes With Natural Flakiness}
+The unit of study is a deterministic bug-fix task paired with a naturally flaky test in the same executable repository revision. We initially target six tasks across at least three repositories. Expansion to twelve depends on successful screening and measured run cost. We will not select only tasks solved in a clean agent pilot: such selection would condition the study on agent success. Instead, admission requires an executable developer reference repair and a reproducible test protocol.
+
+Each candidate must pass four gates. First, pin the repository revision, interpreter, dependencies, and test command. Reproduce both pass and fail outcomes on unchanged code and retain the logs. For order-dependent cases, record the passing order and the failing predecessor--victim sequence; an isolated test pass is insufficient. Begin with 30 execution trials per protocol, extend to 100 if needed, and classify a case as unreproduced if both outcomes are not observed within that screening budget. A case that does not fail in those trials is not established to be non-flaky.
+
+Second, identify a separate documented deterministic defect with a reference production patch and issue-specific regression checks. The base revision must expose both the defect and the known flakiness; backports require explicit provenance and review. Third, obtain a minimal stabilization patch for the flaky mechanism. Verify that stabilization alone leaves the deterministic bug failing, that the reference bug repair passes the issue checks in both variants, and that the two patches do not alter each other's intended behavior. Exclude entangled cases where that separation is not credible. Fourth, rerun the stabilized suite and retain all screened-out cases and reasons. Passing a finite rerun budget means ``no flake observed,'' not proof of determinism.
+
+This construction is the largest remaining feasibility risk. Existing flaky-test catalogs supply the flaky component, but they do not automatically supply an independent bug task or an isolated stabilization patch. The generated shortlist is therefore a screening queue, not six eligible tasks. If screening yields too few tasks, we will reduce the empirical scope and report a feasibility study; we will not silently relabel flaky-test repair as bug repair.
+
+\subsection{Paired Conditions and Budgets}
+For each admitted task, the natural comparison uses four conditions: stabilized feedback (C), natural flaky feedback (N), N with a warning (N+W), and N with bounded reruns (N+R). The warning says that some tests may be flaky and asks the agent to investigate while continuing to satisfy the issue. It does not name the flaky test or expose reference patches. All other prompts, tools, repository access, and resource limits remain identical.
+
+The rerun policy executes the same failing command up to three additional times in fresh subprocesses, preserving the prescribed order inside each invocation. It presents every outcome to the agent and labels mixed outcomes as intermittent evidence. It never replaces a mixed sequence with an unconditional pass. Repeating only a victim test could remove its polluter and would not be an equivalent rerun; command, process boundary, and order are part of the protocol. Retries consume the same total wall-clock and tool budget, and we also report their cost.
+
+Use three independently sampled agent trajectories per task and condition. Randomize condition order and start each trajectory from a fresh checkout. Record exact model identifier, version where exposed, decoding settings, scaffold revision, prompt hash, token usage, and command limits. A proposed initial cap is 40 tool calls and 20 minutes per trajectory, subject to a small feasibility pilot before freezing the configuration. The first study uses one fixed model configuration; model selection and paid API runs are not yet completed.
+
+\subsection{Secondary Cohort: Controlled Outcome Noise}
+On the stabilized variant of an admitted task, select an exact, predeclared set of existing tests. Preserve real failures and convert only successful call-phase reports to failures with $p\in\{0.05,0.20,0.50\}$. The shared $p=0$ control is C. We will state both $p$ and the number of selected tests executed: suite-level exposure depends on both, and the agent's own test choices affect observed exposure.
+
+The implemented pytest plugin requires explicit node IDs and a state-file location. A SQLite log stores trajectory ID, node ID, invocation count, original outcome, seeded draw, and injection decision. The draw is derived from a SHA-256 digest of the seed, trajectory ID, node ID, and invocation count. Counts persist across pytest subprocesses, so rerunning a command advances the sequence rather than restarting the same draw. Replaying a fresh state file with the same identifiers reproduces that sequence. This is reproducible pseudorandom outcome noise, not an implementation of race or timing behavior. The prototype is limited to serial pytest; it does not implement a complete agent harness, sandbox protection, or the rerun policy.
+
+\paragraph{Representativeness checks.}
+The synthetic failure is explicitly labeled as injected noise. We do not fabricate stack traces suggesting a real root cause. Natural runs retain their actual exceptions and traces. Before interpreting synthetic results beyond this instrument, compare natural and synthetic conditions on failure rates per invocation, consecutive failure patterns, isolation versus suite behavior, and actions after the first observed failure. Calibrate any matched-rate analysis using pre-agent characterization runs rather than agent-dependent exposure. Equal marginal rates alone do not establish comparable behavior. Report outcomes separately by natural cause and by injection condition, including disagreement between them.
+
+\subsection{Patch Grading and Behavioral Analysis}
+Grade final production patches in an evaluator-controlled checkout with injection disabled and grading tests restored from trusted copies. Run hidden issue-specific checks and regression checks in a stabilized environment. Also evaluate preservation of the natural-flakiness behavior separately when relevant. The primary endpoint is \emph{independently test-validated resolution}, not a claim of semantic correctness. Manual issue review on a sample can identify passing but implausible patches.
+
+Report paired resolution differences, tool calls, test invocations, retry cost, and wall-clock time. Keep infrastructure failures separate from valid agent failures, with denominators and rerun rules fixed before evaluation. Estimate uncertainty by resampling tasks while keeping their trajectory repetitions together; with only six tasks, intervals will be imprecise and results descriptive. Do not treat repeated runs of one task as independent task evidence.
+
+For RQ2, annotate actions after observed flaky failures: exact-command rerun, diagnostic investigation, explicit recognition, test deletion or skipping, assertion weakening, retry/sleep insertion, and production edits unrelated to the issue. Count unsupported success when an explicit completion claim conflicts with independent grading; distinguish it from a run that never reaches a completion claim. Report both per-trajectory frequencies and conditional frequencies among exposed runs. Two team members will independently label an initial trace sample, refine the codebook, and report Cohen's $\kappa$ before adjudication. Review of final diffs alone cannot establish why an edit occurred.
+
+\section{Completed Progress and Current Limits}
+All results in this section concern local screening or prototype checks completed on October 30, 2026. No coding-agent trajectories, natural flaky-test reproductions, or resolution-rate measurements have been completed.
+
+\subsection{Pinned Dataset Audit}
+We downloaded IDoFT's Python CSV and documentation at commit \texttt{4903dc9233ee} (full revision and SHA-256 hashes are recorded in \texttt{data/idoft/provenance.json}). The audit strips surrounding field whitespace, folds repository URLs to lowercase for project counting, and retains the original snapshot. Table~\ref{tab:audit} summarizes the resulting metadata. Repeated project--revision--test keys can carry different category records, so the 32 excess rows are not necessarily identical duplicates. Categories and statuses are counted per row, not as disjoint counts of unique flaky tests.
+
+\begin{table}[t]
+\caption{Local audit of the pinned IDoFT Python snapshot. These counts do not imply that the tests reproduce locally.}
+\label{tab:audit}
+\begin{tabular}{lr}
+\toprule
+Metadata measure & Count \\
+\midrule
+CSV records & 1,618 \\
+Distinct project URLs (case folded) & 342 \\
+Unique project--revision--test keys & 1,586 \\
+Unique project--test keys & 1,569 \\
+Rows with accepted-fix status & 69 \\
+Rows with a pull-request link & 208 \\
+Rows with no category & 39 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The snapshot contains 804 OD-Vic, 322 OD-Brit, and 54 OD rows, alongside 235 NOD and 160 NIO rows; the remaining records have other or missing labels. We preserve these labels rather than interpreting them as a representative population distribution. Many records are marked unmaintained (651 rows) or archived (163 rows), which makes reproducibility screening necessary. Our script generates twelve candidate records from distinct projects, prioritizing accepted-fix status and available links. Every candidate is explicitly marked \texttt{UNCONFIRMED}; no compatible deterministic bug task has yet been selected.
+
+\subsection{Implemented Prototype}
+The prototype passes fourteen local integration checks that launch separate pytest processes. They verify the clean control; injection into selected passing tests; preservation of genuine failures, skips, expected failures, unexpected passes, setup failures, and teardown errors; sequence continuation across process restarts; deterministic replay from fresh state; probability validation; unmatched-test behavior; required opt-in options; and rejection of changed settings under an existing trajectory ID. Test results are saved in \texttt{results/prototype\_tests.xml}. These checks establish specific implementation properties, not natural-failure realism or improved agent reliability.
+
+The state path is configurable, but enforcing that agents cannot inspect or modify it still requires harness-level isolation. Test discovery, shell-command mediation, protected grading, natural-failure execution protocols, and model integration remain unimplemented. Docker is installed on the current workstation, but its daemon was unavailable during this work; no containerized repository run is claimed. The original proposal's October agent-run schedule was not met. The revised schedule below narrows the study accordingly.
+
+\section{Expected Findings and Remaining Work}
+\paragraph{Hypotheses and implications.}
+We expect intermittent feedback to increase redundant validation and unrelated edits, but the size and even direction of the resolution effect are open. An agent may detect and work around a flaky failure successfully. We expect order-dependent failures to respond differently to reruns than independent outcome noise because repeating a command can preserve the state-producing sequence. Warnings may encourage useful diagnosis or cause premature dismissal of real failures. For RQ3, we will inspect genuine deterministic failures and hidden-check failures as well as resolution; a reduction in visible red output alone is not mitigation success.
+
+If natural and injected feedback produce similar changes under matched exposure, the synthetic instrument would gain limited support for that cohort and those metrics. If they disagree, the implication is that an outcome-noise result should not stand in for robustness to real mechanisms. Neither outcome estimates the prevalence of flakiness in ordinary repositories. We will retain negative results and uncertainty instead of treating the hypotheses as findings.
+
+\paragraph{Completion plan.}
+By November 1, finish report review and preserve the current reproducible artifacts. During November 2--8, enable a container environment, screen the twelve candidates, and attempt admission of six paired tasks across three repositories. This is a feasibility gate: if independent bug tasks and stabilization patches cannot be isolated, document the shortfall and narrow the study. During November 9--15, implement the agent harness, independent evaluator, trace schema, and bounded rerun policy, then freeze one model configuration and budgets after a pilot. During November 16--29, run the main cohort and annotate traces. Analyze and revise during November 30--December 6; use the remaining project period for final checks, presentation, and report preparation.
+
+For six admitted tasks, four natural conditions and three repetitions require 72 trajectories. Three additional injection rates require 54, for 126 total with the clean control reused. Run natural conditions first; add synthetic sensitivity runs only after the main pipeline passes its checks and costs are measured. Additional models and a larger cohort are extensions. Team responsibilities will be agreed before execution; this report does not assign completed work to individual members without evidence.
+
+\paragraph{Threats to validity.}
+Reproducible, accepted-fix cases favor well-documented projects. Public issues and fixes may be present in model training data; provenance and restrained claims reduce ambiguity but do not remove contamination. Stabilization patches may affect behavior beyond flakiness, motivating the cross-checks above. A finite number of reruns misses rare failures. Agent-driven test selection changes exposure, so we report both assignment-level effects and descriptive exposed-run behavior without claiming that conditioning on exposure is causal. Small samples and subjective trace labels limit precision and generalization. Independent grading reduces dependence on agent-edited tests but still provides incomplete evidence of correctness.
+
+\begin{thebibliography}{11}
+\bibitem{jimenez2024swebench} Carlos E. Jimenez, John Yang, Alexander Wettig, Shunyu Yao, Kexin Pei, Ofir Press, and Karthik Narasimhan. 2024. SWE-bench: Can Language Models Resolve Real-World GitHub Issues? In \emph{ICLR}. \url{https://arxiv.org/abs/2310.06770}.
+\bibitem{openai2026audit} OpenAI. 2026. Why SWE-bench Verified no longer measures frontier coding capabilities. February 23. \url{https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/}.
+\bibitem{cordy2019flakime} Maxime Cordy, Renaud Rwemalika, Mike Papadakis, and Mark Harman. 2019. FlakiMe: Laboratory-Controlled Test Flakiness Impact Assessment. A Case Study on Mutation Testing and Automated Program Repair. \emph{arXiv:1912.03197}. \url{https://arxiv.org/abs/1912.03197}.
+\bibitem{lam2020idoft} Wing Lam. 2020. International Dataset of Flaky Tests (IDoFT). Repository snapshot \texttt{4903dc9233ee}, accessed October 30, 2026. \url{https://github.com/TestingResearchIllinois/idoft}.
+\bibitem{gruber2023flapy} Martin Gruber and Gordon Fraser. 2023. FlaPy: Mining Flaky Python Tests at Scale. \emph{arXiv:2305.04793}. \url{https://arxiv.org/abs/2305.04793}.
+\bibitem{gruber2021python} Martin Gruber, Stephan Lukasczyk, Florian Kroi\ss, and Gordon Fraser. 2021. An Empirical Study of Flaky Tests in Python. \emph{arXiv:2101.09077}. \url{https://arxiv.org/abs/2101.09077}.
+\bibitem{rafi2026reproflake} Suzzana Rafi, Mahbub-Ul-Hoque Sumon, Md Erfan, Maruf Morshed Khan, August Shi, and Wing Lam. 2026. A Dataset of Reproducible Flaky-Test Failures. \emph{arXiv:2605.21677}. \url{https://arxiv.org/abs/2605.21677}.
+\bibitem{rondon2025passerine} Pat Rondon, Renyao Wei, Jos\'{e} Cambronero, J\"{u}rgen Cito, Aaron Sun, Siddhant Sanyam, Michele Tufano, and Satish Chandra. 2025. Evaluating Agent-based Program Repair at Google. \emph{arXiv:2501.07531}. \url{https://arxiv.org/abs/2501.07531}.
+\bibitem{fatima2024flakyfix} Sakina Fatima, Hadi Hemmati, and Lionel Briand. 2024. FlakyFix: Using Large Language Models for Predicting Flaky Test Fix Categories and Test Code Repair. \emph{IEEE Transactions on Software Engineering}. \url{https://doi.org/10.1109/TSE.2024.3472476}.
+\bibitem{li2025flakyguard} Chengpeng Li, Farnaz Behrang, August Shi, and Peng Liu. 2025. FlakyGuard: Automatically Fixing Flaky Tests at Industry Scale. \emph{arXiv:2511.14002}. \url{https://arxiv.org/abs/2511.14002}.
+\bibitem{zhong2025impossiblebench} Ziqian Zhong, Aditi Raghunathan, and Nicholas Carlini. 2025. ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases. \emph{arXiv:2510.20270}. \url{https://arxiv.org/abs/2510.20270}.
+\end{thebibliography}
+\end{document}

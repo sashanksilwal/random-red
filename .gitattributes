@@ -1,0 +1,5 @@
+* text=auto
+# Preserve downloaded snapshots byte-for-byte so provenance hashes remain valid.
+data/idoft/** -text -whitespace
+*.pdf binary
+*.png binary

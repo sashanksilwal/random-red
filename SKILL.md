@@ -1,0 +1,28 @@
+---
+name: random-red
+description: Update Random Red research artifacts, audit its pinned flaky-test data, validate its pytest outcome-noise prototype, and maintain its evidence-based experiment plan and ACM report.
+---
+
+# Random Red workflow
+
+Use this skill for this project's report, dataset screening, prototype validation, and study design. Resolve paths relative to the repository containing this file. Read [README.md](README.md) for commands and [PLAN.md](PLAN.md) for scope, feedback, and execution gates.
+
+## Keep the research question intact
+
+The agent repairs a deterministic defect while encountering a separate naturally flaky test. Repairing the flaky test itself is a different task. An IDoFT record does not establish an executable environment, independent bug, reproducible flaky behavior, or an isolated stabilization patch. Record candidate exclusions and preserve test orders, interpreter/dependency pins, and actual pass/fail evidence.
+
+## Use accountable evidence
+
+Audit the checked-in snapshot with `scripts/audit_idoft.py`; it verifies hashes in `data/idoft/provenance.json` before writing results. Preserve raw upstream files. Treat the generated shortlist as unconfirmed; keep manual screening in a separate artifact to avoid overwriting it on regeneration. In reports, label metadata counts, local prototype checks, natural reproductions, and agent experiments separately. Do not turn planned experiments into completed findings.
+
+## Validate changes at the observable boundary
+
+Run the pytest integration checks after changing the plugin. Preserve original genuine failures, skip/xfail semantics, setup and teardown errors, selected-test scope, and replayable state across command restarts. The prototype changes successful test outcomes and emits explicit synthetic errors. It does not reproduce causal race, timing, or order mechanisms. Its configurable state path does not by itself implement agent isolation.
+
+For experiments, use the proposed settings in [configs/study.json](configs/study.json) as draft inputs, not an implemented runner contract. Freeze model and budget details only after feasibility evidence. Existing project authorization does not automatically authorize paid model runs, course submission, or contacting teammates.
+
+## Update the report
+
+Edit `midpoint/random_red_midpoint.tex`. Keep `acmart` with `sigconf`, preserve verified author information, and meet the eight-page ceiling. Build with `scripts/build_report.py`, then render and inspect every page. Cross-check numeric claims against `results/` and citations against primary sources. Keep the proposal feedback's two issues visible: injection realism and the justification for natural-flakiness benchmark selection.
+
+For behavior analysis, use [docs/codebook.md](docs/codebook.md). Review test edits in the context of the issue and trajectory rather than labeling every change as tampering. Keep agent-edited tests separate from trusted grading.

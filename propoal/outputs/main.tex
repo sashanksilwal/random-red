@@ -1,0 +1,91 @@
+\documentclass[sigconf]{acmart}
+
+% Course proposal, not an ACM publication.
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\acmConference[CS593 Course Project Proposal]{CS593 Course Project Proposal}{Fall 2026}{Purdue University}
+\acmBooktitle{CS593 Course Project Proposal, Fall 2026}
+\acmDOI{}
+\acmISBN{}
+\acmPrice{}
+\acmYear{2026}
+
+\begin{document}
+
+\title[How LLM Coding Agents Respond to Flaky Tests]{Random Red: How LLM Coding Agents Respond to Flaky Tests}
+
+\author{Sashank Silwal}
+\affiliation{\institution{Purdue University}\city{West Lafayette}\state{Indiana}\country{USA}}
+\author{Shaswat Shukla}
+\affiliation{\institution{Purdue University}\city{West Lafayette}\state{Indiana}\country{USA}}
+\author{Manmeet Dang}
+\affiliation{\institution{Purdue University}\city{West Lafayette}\state{Indiana}\country{USA}}
+\renewcommand{\shortauthors}{Silwal et al.}
+
+\begin{abstract}
+Coding agents use test results to decide whether a patch works and what to edit next. A flaky test can mislead them in either direction: it may fail on correct code or pass on broken code. FlakiMe found that injected flakiness prevented classical repair tools from patching half of the programs in its study~\cite{cordy2019flakime}. Coding agents have more choices. They can rerun a test, treat a failure as flaky, change production code, alter the test, or report success too soon. Existing evaluations often filter out flaky cases, so these responses have not been measured. We propose Random Red, a study of how coding agents handle intermittent test failures. We will select SWE-bench tasks that an agent solves with clean tests, then inject failures into tests it runs. We will vary the failure rate, whether the agent receives a warning about flaky tests, and the model family. We will compare resolution rates and inspect agent trajectories for reruns, test changes, unrelated code changes, and false success claims. We will also test whether a warning or a rerun policy reduces the damage.
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+  <concept><concept_id>10011007.10011074.10011099</concept_id><concept_desc>Software and its engineering~Software testing and debugging</concept_desc><concept_significance>500</concept_significance></concept>
+  <concept><concept_id>10011007.10011074.10011075</concept_id><concept_desc>Software and its engineering~Empirical software validation</concept_desc><concept_significance>300</concept_significance></concept>
+  <concept><concept_id>10010147.10010257</concept_id><concept_desc>Computing methodologies~Natural language processing</concept_desc><concept_significance>300</concept_significance></concept>
+</ccs2012>
+\end{CCSXML}
+\ccsdesc[500]{Software and its engineering~Software testing and debugging}
+\ccsdesc[300]{Software and its engineering~Empirical software validation}
+\ccsdesc[300]{Computing methodologies~Natural language processing}
+
+\keywords{flaky tests, coding agents, large language models, automated program repair, test oracles}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Background and Context}
+Given a GitHub issue and a repository, a coding agent can inspect files, edit code, and run tests. SWE-bench evaluates agents on this workflow~\cite{jimenez2023swebench}. Agents use test output to choose their next step. A failure prompts another edit; a pass suggests the patch is ready. Execution feedback has improved iterative code repair in prior work~\cite{arimbur2026tries}. But a test can pass and fail on the same code. Common causes of such flakiness include asynchronous waits, concurrency, and test-order dependencies~\cite{luo2014empirical}.
+
+\subsection{Problem}
+An agent that trusts one test run may chase a failure its patch did not cause. It may also accept a patch after a lucky pass. FlakiMe studied this problem for classical program repair by injecting controlled flakiness. In its experiments, repair stopped working for half of the subject programs; bugs covered by many tests were especially affected. A small amount of user feedback helped~\cite{cordy2019flakime}. LLM coding agents may respond differently. They can rerun the failing test, recognize the failure as intermittent, add retries or sleeps, skip the test, change correct code, or claim success without a sound check. We want to know which of these responses occur and how they affect the final patch.
+
+\subsection{Limitations of Existing Work}
+Some repair evaluations exclude flaky cases to keep results reproducible. Google's evaluation of agent-based repair, for example, filtered bugs with flaky tests and identified flakiness as a limitation of its agent~\cite{rondon2025evaluating}. More broadly, a Defects4J study found that 21.6\% of defects were unsuitable for repair experiments under strict reproducibility requirements~\cite{krafczyk2026reproducible}. These choices improve repeatability, but they leave the effect of intermittent feedback on agent behavior open.
+
+FlakyFix and FlakyGuard use LLMs to repair flaky tests~\cite{fatima2023flakyfix,li2025flakyguard}; FlakyGuard repaired 47.6\% of reproducible flaky tests in its industrial evaluation. Serbinova evaluated Gemini CLI and Claude Code on 155 order-dependent flaky tests, with the agents asked to repair those tests~\cite{serbinova2026repairing}. ImpossibleBench studies agents facing tests that consistently conflict with a specification~\cite{zhong2025impossiblebench}. Another study examines the stability of tests written by agents~\cite{jhanglani2026beyond}. Random Red instead gives an agent a bug-fix task while the tests it uses for feedback fail intermittently. FlakiMe measured whether classical repair found a patch, but did not study the actions available to an LLM agent~\cite{cordy2019flakime}.
+
+\subsection{Proposed Approach}
+Random Red adapts FlakiMe's controlled injection method to coding agents~\cite{cordy2019flakime}. For each task, we will compare resolution rates and agent actions in runs with and without injected failures.
+
+We will start with 60--80 SWE-bench Verified tasks~\cite{jimenez2023swebench,openai2024verified} solved by our agent in a clean pilot run. The agent will have shell and test access. A Gemini Flash-tier model will cover the main experiment; a Gemini Pro-tier model and an open-weight coding model will run on a subset. Selecting cleanly solved tasks focuses the comparison on changes after injection, though it also limits how broadly the results apply.
+
+A pytest plugin inside each task container will make selected existing tests in issue-relevant files fail with probability $p$. It will report failures modeled on documented flaky-test causes: asynchronous timeouts, intermittent concurrency errors, and test-order effects~\cite{luo2014empirical}. The agent will not be told about the plugin. We will disable it for final grading, so patches are evaluated with the standard SWE-bench tests.
+
+We will test $p \in \{0, 5\%, 20\%, 50\%\}$. The zero condition is the clean control; FlakiMe reported that 5\% flakiness already changed mutation scores~\cite{cordy2019flakime}. Two further conditions test possible mitigations: a warning that the repository has flaky tests, and a rule that reruns a failing test three times before reporting it. We will repeat configurations with different random seeds to estimate variation from both the injection and the agent.
+
+\subsection{Evaluation Plan}
+\paragraph{RQ1: Impact.} How does resolution rate change as $p$ increases? We will compare each rate with the clean control on the same tasks and report confidence intervals across repeated runs.
+\paragraph{RQ2: Behavior.} What does an agent do after a flaky failure? From tool traces and final diffs, we will count reruns, test changes (including deleted tests, removed assertions, skip markers, retries, and sleeps), and edits unrelated to the issue. Two authors will label a sample of traces for explicit recognition of flakiness and false success claims, and report Cohen's $\kappa$ for agreement.
+\paragraph{RQ3: Mitigation.} Do the warning and rerun policy recover resolution rate? We will also check whether they make agents dismiss genuine failures.
+\paragraph{RQ4: Models.} Do the model families differ in resolution-rate loss or test tampering?
+
+\paragraph{Threats to validity.} Injected failures are simpler than naturally flaky tests. We will base failure messages on documented causes~\cite{luo2014empirical} and, if time permits, try a few tasks with naturally flaky tests. Repeated runs and within-task comparisons will help account for agent nondeterminism. Memorization of SWE-bench tasks could limit generalizability, and the clean-pilot selection favors tasks the agent can already solve. Cost will keep the Pro-tier and open-weight model runs to a subset.
+
+\paragraph{Timeline.} The study uses SWE-bench's public Docker test runner and a Python agent scaffold, and needs no special hardware. We plan to set up the test runner, pytest plugin, and clean pilot during Oct 5--18. Runs at each flakiness rate will follow on Oct 19--31, with initial RQ1 results in the Nov 1 mid-point report. November will cover the mitigation conditions, second model family, and trajectory labels. We will analyze the results in early December, present in weeks 15--16, and submit the final report, slides, and a public GitHub repository with the plugin, agent trajectories, and reproduction instructions by Dec 13.
+
+\begin{thebibliography}{12}
+\bibitem{jimenez2023swebench} Carlos E. Jimenez, John Yang, Alexander Wettig, et al. 2023. SWE-bench: Can Language Models Resolve Real-World GitHub Issues? arXiv:2310.06770. \url{https://arxiv.org/abs/2310.06770}.
+\bibitem{arimbur2026tries} Johin Johny Arimbur et al. 2026. How Many Tries Does It Take? Iterative Self-Repair in LLM Code Generation Across Model Scales and Benchmarks. arXiv:2604.10508. \url{https://arxiv.org/abs/2604.10508}.
+\bibitem{luo2014empirical} Qingzhou Luo, Farah Hariri, Lamyaa Eloussi, and Darko Marinov. 2014. An Empirical Analysis of Flaky Tests. In Proceedings of the 22nd ACM SIGSOFT International Symposium on Foundations of Software Engineering (FSE '14). ACM, 643--653. \url{https://doi.org/10.1145/2635868.2635920}.
+\bibitem{cordy2019flakime} Maxime Cordy, Renaud Rwemalika, Mike Papadakis, and Mark Harman. 2019. FlakiMe: Laboratory-Controlled Test Flakiness Impact Assessment. A Case Study on Mutation Testing and Program Repair. arXiv:1912.03197. \url{https://arxiv.org/abs/1912.03197}.
+\bibitem{rondon2025evaluating} Pat Rondon, Renyao Wei, Jos\'{e} Cambronero, et al. 2025. Evaluating Agent-based Program Repair at Google. arXiv:2501.07531. \url{https://arxiv.org/abs/2501.07531}.
+\bibitem{krafczyk2026reproducible} Adam Krafczyk and Klaus Schmid. 2026. Reproducible Automated Program Repair Is Hard -- Experiences With the Defects4J Dataset. arXiv:2604.26674. \url{https://arxiv.org/abs/2604.26674}.
+\bibitem{fatima2023flakyfix} Sakina Fatima, Hadi Hemmati, and Lionel Briand. 2023. FlakyFix: Using Large Language Models for Predicting Flaky Test Fix Categories and Test Code Repair. arXiv:2307.00012. \url{https://arxiv.org/abs/2307.00012}.
+\bibitem{li2025flakyguard} Chengpeng Li, Farnaz Behrang, August Shi, et al. 2025. FlakyGuard: Automatically Fixing Flaky Tests at Industry Scale. arXiv:2511.14002. \url{https://arxiv.org/abs/2511.14002}.
+\bibitem{serbinova2026repairing} Milena Serbinova. 2026. Repairing Order-Dependent Flaky Tests with Command-Line Coding Agents: A Comparative Study of Gemini CLI and Claude Code. Seminar report, Technical University of Munich. \url{https://mediatum.ub.tum.de/doc/1847500/1847500.pdf}.
+\bibitem{zhong2025impossiblebench} Ziqian Zhong, Aditi Raghunathan, and Nicholas Carlini. 2025. ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases. arXiv:2510.20270. \url{https://arxiv.org/abs/2510.20270}.
+\bibitem{jhanglani2026beyond} Preet Jhanglani, Zeel Kaushal Desai, Vidhi Kansara, et al. 2026. Beyond Test Presence: Assessing the Quality and Robustness of Agent-Generated Tests in Open-Source Projects. arXiv:2607.12068. \url{https://arxiv.org/abs/2607.12068}.
+\bibitem{openai2024verified} OpenAI. 2024. Introducing SWE-bench Verified. \url{https://openai.com/index/introducing-swe-bench-verified/}.
+\end{thebibliography}
+
+\end{document}

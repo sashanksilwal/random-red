@@ -1,0 +1,12 @@
+.venv/
+.DS_Store
+__pycache__/
+.pytest_cache/
+tmp/
+*.sqlite
+midpoint/*.aux
+midpoint/*.log
+midpoint/*.out
+midpoint/*.bbl
+midpoint/*.blg
+output/pdf/*.log

@@ -1,0 +1,37 @@
+{
+  "scope": "Metadata audit only; no repository builds, flaky reproductions, or agent runs",
+  "commit": "4903dc9233eead4e4191c66f9ed0b14eea091052",
+  "csv_sha256": "a1cf7425cd23096ae653af275fbba6c82d7d72ce5e17bb3db754e46e0e4c3c32",
+  "rows": 1618,
+  "projects_casefolded": 342,
+  "unique_project_revision_test": 1586,
+  "unique_project_test": 1569,
+  "duplicate_project_revision_test_rows": 32,
+  "category_rows": {
+    "ID": 3,
+    "NIO": 160,
+    "NOD": 235,
+    "OD": 54,
+    "OD-Brit": 322,
+    "OD-Vic": 804,
+    "UD": 1,
+    "UNSPECIFIED": 39
+  },
+  "status_rows": {
+    "Accepted": 69,
+    "Deleted": 15,
+    "DeveloperFixed": 8,
+    "DevelopersDoNotWantFix": 5,
+    "InspiredAFix": 5,
+    "MovedOrRenamed": 2,
+    "Open": 8,
+    "Opened": 106,
+    "Rejected": 11,
+    "RepoArchived": 163,
+    "RepoDeleted": 35,
+    "UNSPECIFIED": 540,
+    "Unmaintained": 651
+  },
+  "rows_with_pr_link": 208,
+  "rows_with_notes": 720
+}
