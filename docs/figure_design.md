@@ -31,3 +31,11 @@ Used [TingxiYu/academic-figure-skill](https://github.com/TingxiYu/academic-figur
 Also inspected [llmsresearch/paperbanana](https://github.com/llmsresearch/paperbanana) at commit `87e01fd8aba2b3bc55abbe9b8826ff73f5696797`. Applied its methodology style guide and polish checklist: pale stage colors, rounded process nodes, a dashed scope boundary, consistent flow arrows, document icons, aligned modules, and separate concrete code callouts. This is use of its design guidance, not a run of its image-generation pipeline. We retain editable vector text and code-driven geometry; no additional image-provider API or figure-generation charges were used.
 
 Final workflow outputs: vector PDF, editable SVG, and 300 dpi PNG. See `docs/figure_qa.md` for the checks and the quantitative figure's sample definition. The full packages' source checkouts and reference PDFs remain outside the tracked project artifact in ignored temporary storage or the local skills directory.
+
+## Figure 2 readability revision
+
+After the user found the second figure difficult, replaced the abstract P/V diagram with actual ljson test names and the plain actions “Check shared data” and “Change shared data.” Both orders now have explicit check outcomes. The count table uses full-language column headings and combines the identical stabilized-order results into “either order,” after an equality assertion. All three case versions and all measured order outcomes remain represented. Counts still use thirty trials per order; the combined display is not a sixty-trial pooled estimate. Larger Arial labels, vector PDF/SVG, and a 300 dpi preview match the workflow figure.
+
+The final revision replaces the rounded process cards with two numbered test sequences and their actual pass/fail outcomes. A brief note explains the data dependency below each sequence. Counts appear in a plain ruled table with one restrained failure accent. The surrounding report text now names the concrete isolated-rerun behavior instead of ending with a general statement about why failure causes matter.
+
+The user then explicitly requested ACM styling. The final order figure overrides the generic skill's sans-serif baseline with STIX serif labels, keeps monospaced test identifiers, and uses thin black rules. The report retains the actual ACM caption and two-column template.

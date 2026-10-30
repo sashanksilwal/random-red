@@ -18,11 +18,11 @@ Raw automated findings are retained in `results/figure_qa.json`. The workflow ha
 ## Order-effect figure
 
 - Source: all three cases in verified `results/test_order_screening.json`; no cases or trials dropped.
-- Displayed values: victim-test pass count / total trials in each natural/stabilized and victim-first/polluter-first cell. The buggy ljson variants are displayed; reference-fixed checks remain in the evidence and are discussed in the text.
+- Displayed values: check-test pass count / 30 trials for the two original test orders. One final column reports the stabilized result for either order, only after asserting that both orders have identical counts. This combines two equal cells without pooling trials or dropping an order. The buggy ljson variants are displayed; reference-fixed checks remain in the evidence and are discussed in the text.
 - Each replicate starts from a fresh source copy and executes one fixed two-test order. `n=30` per cell. These are controlled contextual trials, not independent draws from a population failure probability.
 - The two ljson revisions concern existing bug tasks and share one failure mechanism. Three displayed rows do not establish three independent mechanisms.
 - The display uses raw counts. No mean, median, SD, SEM, confidence interval, significance test, or multiplicity adjustment is calculated or implied.
-- Direct labels and numeric counts make the pale color fills redundant. The mechanism panel defines polluter and victim. The paper supplies a `\Description` for both figures.
+- The revised example panels list the actual ljson test sequences, mark each outcome, and briefly explain which data the check reads. It removes P/V symbols, ratio-only headings, and the duplicated stabilized columns. Explicit PASS/FAIL labels and numbers retain meaning without color. The requested ACM styling uses embedded STIX serif labels of at least 8 pt and monospace test names. The paper supplies a `\Description` for both figures.
 
 ## Pilot table (paper)
 
