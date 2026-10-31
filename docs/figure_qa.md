@@ -47,3 +47,12 @@ The expanded result table groups all twenty tasks by project. Four output-limit 
 The report adds a paired ljson trace comparison, checked by `scripts/summarize_trace_example.py` and recorded with source hashes in `results/expanded_trace_example.json`. No additional model calls or intermediate hidden-test grades were generated. The existing pilot and screening verifiers pass, and all 24 local tests pass. Supporting audit, billing and earlier-pilot descriptions were shortened to keep the report at seven pages without changing the ACM template, margins or font sizes.
 
 All seven final pages were rendered and inspected after the edits. The final build reports no overfull boxes or unresolved references. Table markers, grouped rows and the new trace paragraph are legible and remain inside their columns.
+
+
+## October 31 simplification and prose review
+
+At the user's request, a separate read-only subagent reviewed the manuscript for formulaic prose, repetition, and unnecessary administrative detail against the proposal and Humanizer guidance. This was an editorial review, not an authorship detector. A second review confirmed that the sixteen completed pairs, forced initial exposure, protocol failures, engfmt mismatch, python-fs grading correction, one run per condition, and Parso concentration remain explicit.
+
+The paper removes exact dollar amounts and API request counts, authorization/ceiling details, metadata-key/status/category bookkeeping and its audit table, SQLite/hash/storage mechanics, and hypothetical future-run arithmetic. Those details remain in the repository's existing evidence and documentation. Captions and stiff terminology were simplified. The first workflow figure and the order and pilot-result tables remain; grading values are unchanged.
+
+The final report is six pages in the unchanged ACM template. All six pages were rendered and inspected; there are no overfull boxes or unresolved references. The audit, expanded screening, expanded pilot, and paired-trace verifiers pass, as do all 24 local tests. No additional model inference was run.
