@@ -1,0 +1,92 @@
+{
+  "case": "parso-unicode-fstring",
+  "variant": "stabilized_buggy",
+  "trials": 1,
+  "mode": "order",
+  "python": "3.9.25 (main, Oct 31 2025, 23:16:58) \n[GCC 14.2.0]",
+  "platform": "Linux-7.0.14-orbstack-00380-ga7e0a2dc9535-aarch64-with-glibc2.41",
+  "case_manifest": {
+    "id": "parso-unicode-fstring",
+    "repository_key": "parso",
+    "repository_url": "https://github.com/davidhalter/parso",
+    "revision": "b08b61b578a0077f00481cd9f635ba2a3e54bddc",
+    "reference_commit": "d39aadc4ccaedbba040a32df11df99c439328003",
+    "reference_source": "https://github.com/davidhalter/parso/commit/d39aadc4ccaedbba040a32df11df99c439328003",
+    "reference_patch": "screening/expanded_patches/parso-unicode-fstring-reference.patch",
+    "stabilization_patch": "screening/expanded_patches/parso-unicode-fstring-stabilize.patch",
+    "regression": "screening/expanded_regressions/parso-unicode-fstring.py",
+    "task_description": "Parse named Unicode escapes such as \\N{BULLET} inside f-strings as literal text rather than treating their braces as a replacement expression.",
+    "production_paths": [
+      "parso"
+    ],
+    "status": "UNCONFIRMED",
+    "flake_node": "test/test_cache.py::test_permission_error",
+    "category": "NIO",
+    "stabilization_source": "https://github.com/davidhalter/parso/pull/195",
+    "stabilization_adaptation": "Upstream cleanup applied in finally so failed assertions do not retain state. Assertions remain unchanged.",
+    "applied_patches": [
+      "screening/expanded_patches/parso-unicode-fstring-stabilize.patch"
+    ],
+    "source_archive_sha256": "702ab7b9327b868b36e776ed6ef2d1a6fea498cc5aa8d983eb8339751435f001",
+    "patch_sha256": {
+      "screening/expanded_patches/parso-unicode-fstring-stabilize.patch": "f70bc6f651e892c1ba60ee006edd1a2403ae75367f5aaa95caae72916aecaf8f"
+    },
+    "regression_sha256": "38d09af83fd11dbefe9d004e486f718f99721e9917f460dc248fa00e1ac14356"
+  },
+  "aggregate_call_outcomes": {
+    "flake": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "regression": {
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "errors": 0
+    }
+  },
+  "executions": [
+    {
+      "trial": 0,
+      "phase": "flake",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 0,
+      "phase": "regression",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    }
+  ],
+  "evidence_sha256": "6dc02027f0ea007563f7423c2f0ef49951e05a513586f752b1856bb1e201f8fb",
+  "environment": [
+    "attrs==24.3.0",
+    "docopt==0.6.2",
+    "iniconfig==2.1.0",
+    "packaging==24.2",
+    "pluggy==1.5.0",
+    "py==1.11.0",
+    "py-cpuinfo==9.0.0",
+    "pytest==6.2.5",
+    "pytest-benchmark==3.4.1",
+    "pytest-repeat==0.9.3",
+    "python-dateutil==2.9.0.post0",
+    "six==1.17.0",
+    "toml==0.10.2"
+  ]
+}

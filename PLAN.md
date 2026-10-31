@@ -60,3 +60,10 @@ There were no prior team implementation results supplied. Two local-model engine
 ## Outcome and interpretation rules
 
 RQ1 measures independently test-validated resolution and cost. RQ2 uses `docs/codebook.md`. RQ3 compares warnings and a maximum of three additional full-command reruns while showing all outcomes. Use project-level grouping for tasks that share mechanisms, disclose the three-project sample, and separate infrastructure failures. Natural and synthetic arms remain separately reported. Do not infer semantic correctness solely from passing tests or infer real-world prevalence from this screened sample.
+
+
+## October 30 expansion
+
+The twenty-task cohort is now validated across seven repositories, including the original six tasks once. All four patch combinations passed thirty-trial separation checks, using 5,280 pytest commands. An evaluator-isolated runner supports the cohort and passed twenty buggy/twenty fixed controls before inference. The new pilot uses one trajectory per condition under a separately authorized $7 budget and $6.50 operational ceiling. Its complete pairs and budget censoring must remain separate from the original pilots. See `docs/expanded_pilot.md` and the expanded verifiers.
+
+The earlier six-task, 126-run main-study arithmetic above is superseded as a scope estimate: twenty tasks × four natural conditions × three runs would require 240 trajectories, plus 180 for three injection rates (420 total). This is an unfunded planning scenario; no additional paid study is authorized. Review the engfmt prompt/hidden-check mismatch, protocol failures, project clustering, and actual pilot costs before fixing the main study's scope. Warning, rerun, injection, and independent double-labeling remain planned.

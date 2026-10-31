@@ -1,0 +1,125 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________________________________ test_issue __________________________________
+
+    def test_issue():
+        from mdutils.tools.TableOfContents import TableOfContents
+        result = TableOfContents().create_table_of_contents(["Hello, World!"], depth=1)
+>       assert "[Hello, World!](#hello-world)" in result
+E       AssertionError: assert '[Hello, World!](#hello-world)' in '\n* [Hello, World!](#hello,-world!)\n'
+
+rr_regression_test.py:4: AssertionError
+------------------- generated xml file: /evidence/issue.xml --------------------
+=========================== short test summary info ============================
+FAILED rr_regression_test.py::test_issue - AssertionError: assert '[Hello, Wo...
+1 failed in 0.02s
+..........................F............................................. [ 73%]
+..........................                                               [100%]
+=================================== FAILURES ===================================
+____________________ TestMdUtils.test_new_table_of_contents ____________________
+
+self = <tests.test_mdutils.TestMdUtils testMethod=test_new_table_of_contents>
+
+    def test_new_table_of_contents(self):
+        # Create headers level 1 and 2.
+        md_file = MdUtils(file_name="Test_file", title="Testing table of contents")
+        list_headers = ["Header 1", "Header 1.1", "Header 2", "Header 2.2", "Header 2.3"]
+        table_of_content_title = MdUtils(file_name='').new_header(level=1, title='Index', style='setext')
+        md_file.new_header(level=1, title=list_headers[0])
+        md_file.new_header(level=2, title=list_headers[1])
+        md_file.new_header(level=1, title=list_headers[2])
+        md_file.new_header(level=2, title=list_headers[3])
+        md_file.new_header(level=2, title=list_headers[4])
+    
+        # Testing Depth 1
+        table_of_contents_result = md_file.new_table_of_contents(table_title="Index", depth=1)
+        table_of_content_expected = table_of_content_title \
+                                    + '\n* [' + list_headers[0] + '](#' \
+                                    + re.sub('[^a-z0-9_\-]', '', list_headers[0].lower().replace(' ', '-')) + ')' \
+                                    + '\n* [' + list_headers[2] + '](#' \
+                                    + re.sub('[^a-z0-9_\-]', '', list_headers[2].lower().replace(' ', '-')) + ')\n'
+        self.assertEqual(table_of_contents_result, table_of_content_expected)
+        # Testing created file
+        md_file.create_md_file()
+        data_file_result = MdUtils('').read_md_file('Test_file')
+        data_file_expected = MdUtils('').new_header(1, "Testing table of contents", 'setext') \
+                             + md_file.table_of_contents \
+                             + md_file.file_data_text
+        self.assertEqual(data_file_result, data_file_expected)
+        os.remove('Test_file.md')
+    
+        # Testing Depth 2
+        md_file = MdUtils(file_name="Test_file", title="Testing table of contents")
+        list_headers = ["Header 1", "Header 1.1", "Header 2", "Header 2.2", "Header 2.3"]
+        table_of_content_title = MdUtils(file_name='').new_header(level=1, title='Index', style='setext')
+        md_file.new_header(level=1, title=list_headers[0])
+        md_file.new_header(level=2, title=list_headers[1])
+        md_file.new_header(level=1, title=list_headers[2])
+        md_file.new_header(level=2, title=list_headers[3])
+        md_file.new_header(level=2, title=list_headers[4])
+    
+        table_of_contents_result = md_file.new_table_of_contents(table_title="Index", depth=2)
+        table_of_content_expected = table_of_content_title
+        for x in range(len(list_headers)):
+            if x in (0, 2):
+                table_of_content_expected += '\n* [' + list_headers[x] + '](#' \
+                                             + re.sub('[^a-z0-9_\-]', '', list_headers[x].lower().replace(' ', '-')) \
+                                             + ')'
+            else:
+                table_of_content_expected += '\n\t* [' + list_headers[x] + '](#' \
+                                             + re.sub('[^a-z0-9_\-]', '', list_headers[x].lower().replace(' ', '-')) \
+                                             + ')'
+        table_of_content_expected += '\n'
+>       self.assertEqual(table_of_contents_result, table_of_content_expected)
+E       AssertionError: '\nIn[60 chars]der-1.1)\n* [Header 2](#header-2)\n\t* [Header[47 chars]3)\n' != '\nIn[60 chars]der-11)\n* [Header 2](#header-2)\n\t* [Header [44 chars]3)\n'
+E         
+E         Index
+E         =====
+E         
+E         * [Header 1](#header-1)
+E       - 	* [Header 1.1](#header-1.1)
+E       ? 	                        -
+E       + 	* [Header 1.1](#header-11)
+E         * [Header 2](#header-2)
+E       - 	* [Header 2.2](#header-2.2)
+E       ? 	                        -
+E       + 	* [Header 2.2](#header-22)
+E       - 	* [Header 2.3](#header-2.3)
+E       ? 	                        -
+E       + 	* [Header 2.3](#header-23)
+
+tests/test_mdutils.py:118: AssertionError
+=============================== warnings summary ===============================
+tests/test_mdutils.py:83
+  /work/tests/test_mdutils.py:83: DeprecationWarning: invalid escape sequence \-
+    + re.sub('[^a-z0-9_\-]', '', list_headers[0].lower().replace(' ', '-')) + ')' \
+
+tests/test_mdutils.py:85
+  /work/tests/test_mdutils.py:85: DeprecationWarning: invalid escape sequence \-
+    + re.sub('[^a-z0-9_\-]', '', list_headers[2].lower().replace(' ', '-')) + ')\n'
+
+tests/test_mdutils.py:111
+  /work/tests/test_mdutils.py:111: DeprecationWarning: invalid escape sequence \-
+    + re.sub('[^a-z0-9_\-]', '', list_headers[x].lower().replace(' ', '-')) \
+
+tests/test_mdutils.py:115
+  /work/tests/test_mdutils.py:115: DeprecationWarning: invalid escape sequence \-
+    + re.sub('[^a-z0-9_\-]', '', list_headers[x].lower().replace(' ', '-')) \
+
+<unknown>:83
+  <unknown>:83: DeprecationWarning: invalid escape sequence \-
+
+<unknown>:85
+  <unknown>:85: DeprecationWarning: invalid escape sequence \-
+
+<unknown>:111
+  <unknown>:111: DeprecationWarning: invalid escape sequence \-
+
+<unknown>:115
+  <unknown>:115: DeprecationWarning: invalid escape sequence \-
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+------------------- generated xml file: /evidence/tests.xml --------------------
+=========================== short test summary info ============================
+FAILED tests/test_mdutils.py::TestMdUtils::test_new_table_of_contents - Asser...
+1 failed, 97 passed, 8 warnings in 0.25s

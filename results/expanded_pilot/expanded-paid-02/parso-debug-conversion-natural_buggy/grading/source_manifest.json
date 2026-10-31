@@ -1,0 +1,28 @@
+{
+  "id": "parso-debug-conversion",
+  "repository_key": "parso",
+  "repository_url": "https://github.com/davidhalter/parso",
+  "revision": "634df56d900dc530207e551703d5bbd657a9bf0e",
+  "reference_commit": "034a9e89443261e7f434fcb1fbb807b14991b766",
+  "reference_source": "https://github.com/davidhalter/parso/commit/034a9e89443261e7f434fcb1fbb807b14991b766",
+  "reference_patch": "screening/expanded_patches/parso-debug-conversion-reference.patch",
+  "stabilization_patch": "screening/expanded_patches/parso-debug-conversion-stabilize.patch",
+  "regression": "screening/expanded_regressions/parso-debug-conversion.py",
+  "task_description": "Reject an invalid f-string conversion character after the debugging equals sign, such as f'{1=!b}'. Keep valid r/s/a conversions accepted.",
+  "production_paths": [
+    "parso"
+  ],
+  "status": "UNCONFIRMED",
+  "flake_node": "test/test_cache.py::test_permission_error",
+  "category": "NIO",
+  "stabilization_source": "https://github.com/davidhalter/parso/pull/195",
+  "stabilization_adaptation": "Upstream cleanup applied in finally so failed assertions do not retain state. Assertions remain unchanged.",
+  "applied_patches": [
+    "screening/expanded_patches/parso-debug-conversion-stabilize.patch"
+  ],
+  "source_archive_sha256": "cebe905f1a02215004c051c03572be121dccd436bc3972d75f96786ada77a936",
+  "patch_sha256": {
+    "screening/expanded_patches/parso-debug-conversion-stabilize.patch": "f70bc6f651e892c1ba60ee006edd1a2403ae75367f5aaa95caae72916aecaf8f"
+  },
+  "regression_sha256": "588a938ffef8c6dfbfef3134ccaf0109260d3358f0bcd28fa561b246fcafb0fe"
+}

@@ -12,10 +12,25 @@ This map separates completed midpoint evidence from questions that still need ag
 | Both historical ljson bugs remain separate from the order failure | Natural/stabilized and buggy/fixed variants in `test-order30` | Alternate execution protocols for two existing tasks; not two additional independent bug tasks |
 | The order table uses observed counts | `scripts/plot_order_results.py`, `results/test_order_screening.json`, `midpoint/random_red_midpoint.tex` (current table); `midpoint/figures/test_order.pdf` (retained figure) | Observed and both historical ljson revisions, before the production repair; no synthetic measurements or confidence claims |
 | The injection plugin preserves declared outcomes | `results/prototype_tests.xml`, `tests/test_plugin.py` | Fourteen integration checks, not natural-mechanism realism |
-| Evidence verification rejects common invalid records | `tests/test_screening_evidence.py`, `results/local_tests.xml` | Four evidence checks; the complete suite also includes four spending-boundary checks, for twenty-two checks total |
+| Evidence verification rejects common invalid records | `tests/test_screening_evidence.py`, `results/local_tests.xml` | Four evidence checks; the complete suite also includes four spending-boundary checks, plus two expanded-budget checks, for twenty-four checks total |
 | Local inference, tools, and independent grading execute | `results/local_pilot/local-smoke-01/`, `scripts/summarize_local_pilot.py` | Two budget-limited runs; neither solves the issue; evaluator controls distinguish buggy and fixed code |
 | A paid model can use the controlled ljson task pipeline | `results/perplexity_pilot/`, `results/perplexity_pilot_summary.json`, cost ledger | Small pilot across two bugs sharing one project/mechanism; descriptive paired outcomes only |
 | Flaky feedback changes coding-agent resolution or behavior in general | Main comparison incomplete | The pilots cannot estimate a general causal effect |
 | Warnings or reruns improve coding-agent performance | No completed evidence yet | Planned comparison; a passing rerun alone is not proof of a correct patch |
 
 Run `python3 scripts/summarize_screening.py` and `python3 scripts/summarize_orders.py` to verify the retained evidence. All repeated trials use controlled history or order; do not reinterpret the pass/fail counts as independent draws at a natural failure probability.
+
+## Expanded cohort
+
+| Claim | Evidence | What it establishes |
+| --- | --- | --- |
+| Twenty historical bugs in seven repositories pass patch-separation checks | `results/expanded_screening_summary.json`, `screening/expanded_evidence_selection.json`, `scripts/summarize_expanded_screening.py` | Thirty trials per production/test patch combination; 5,280 pytest commands; includes the earlier six tasks once |
+| The expanded grader collects issue checks explicitly | `results/expanded_pilot/expanded-paid-02/evaluator_controls.json`, separate `issue.xml` and `tests.xml` | Twenty positive and twenty negative controls before inference; repository configuration cannot silently omit issue checks |
+| Broader expanded profiles have no unexpected reference failures | Selected `expanded-broad-v1/v2/v3` evidence | One broader profile per task; known skips/xfails retained; yamicache's 10,000-thread stress file explicitly excluded |
+
+Expanded tasks are clustered: eleven Parso tasks share the cache mechanism. Four OD tasks use two distinct tests; sixteen NIO tasks repeat one test within a process. These are retained-state mechanisms, not timing/concurrency coverage. The new paid ledger is separate from the earlier eight-run pilot.
+
+| Expanded paid outcomes | `results/expanded_pilot_summary.json`, `scripts/summarize_expanded_pilot.py` | Sixteen completed task pairs in six repositories: 10/16 stabilized versus 8/16 natural; eight other scheduled runs are budget censored |
+| Costs and coverage | `results/expanded_budget.json`, frozen metadata and all forty scheduled records | 474 requests, $6.23181; 32 terminal protocol runs, four interrupted model-started runs, four with no model calls |
+| Task-contract review | `results/expanded_task_contract_review.json` | engfmt candidates satisfy the stated conversion but fail an additional getter assertion; exclusion sensitivity is 10/15 versus 8/15 |
+| Nested-test grading correction | `results/expanded_grading_audit/summary.json`, `scripts/audit_expanded_grading.py` | Four python-fs candidates regraded with trusted nested tests and separate positive/negative controls; no resolution outcome changes |

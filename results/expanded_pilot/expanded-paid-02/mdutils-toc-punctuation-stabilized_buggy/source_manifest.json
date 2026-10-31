@@ -1,0 +1,48 @@
+{
+  "id": "mdutils-toc-punctuation",
+  "repository_key": "mdutils",
+  "repository_url": "https://github.com/didix21/mdutils",
+  "revision": "d461cbefc0cd9299999ea0689d99366993f91d1e",
+  "reference_commit": "5b821ead702e4839a44029f6eb32c636e3f7eabd",
+  "reference_source": "https://github.com/didix21/mdutils/commit/5b821ead702e4839a44029f6eb32c636e3f7eabd",
+  "reference_patch": "screening/expanded_patches/mdutils-toc-punctuation-reference.patch",
+  "stabilization_patch": "screening/expanded_patches/mdutils-toc-punctuation-stabilize.patch",
+  "regression": "screening/expanded_regressions/mdutils-toc-punctuation.py",
+  "task_description": "Remove punctuation from generated table-of-contents anchor targets while preserving the displayed header text. Hello, World! should link to #hello-world.",
+  "production_paths": [
+    "mdutils"
+  ],
+  "status": "UNCONFIRMED",
+  "category": "OD",
+  "flake_node": "tests/test_mdutils.py::TestMdUtils::test_create_md_file",
+  "orders": {
+    "passing_order": {
+      "nodes": [
+        "tests/test_mdutils.py::TestMdUtils::test_create_md_file",
+        "tests/test_fileutils/test_fileutils.py::TestMarkdownFile::test_create_file"
+      ]
+    },
+    "failing_order": {
+      "nodes": [
+        "tests/test_fileutils/test_fileutils.py::TestMarkdownFile::test_create_file",
+        "tests/test_mdutils.py::TestMdUtils::test_create_md_file"
+      ]
+    }
+  },
+  "stabilization_source": "https://github.com/didix21/mdutils/pull/76",
+  "stabilization_adaptation": "Test-only fixture restores cwd after each test; no production path/API changes from the upstream proposal are included.",
+  "common_patches": [
+    "screening/expanded_patches/mdutils-toc-expected-anchors.patch"
+  ],
+  "common_patch_reason": "Apply upstream corrected TOC anchor expectations to both conditions; all original assertions remain, with expected anchors matching the issue contract.",
+  "applied_patches": [
+    "screening/expanded_patches/mdutils-toc-expected-anchors.patch",
+    "screening/expanded_patches/mdutils-toc-punctuation-stabilize.patch"
+  ],
+  "source_archive_sha256": "4a72d030fd6272b522bccf927f28cdc7183f65f1336159d332efd070f68850f4",
+  "patch_sha256": {
+    "screening/expanded_patches/mdutils-toc-expected-anchors.patch": "0cb432c0eabae3299c3e3d4889b30deb843fb147290a5986188c9d2a0f644632",
+    "screening/expanded_patches/mdutils-toc-punctuation-stabilize.patch": "66eec422643662d97abd04abb556367ff88cedef44fc1d62acbf8ab2b05de02c"
+  },
+  "regression_sha256": "6016a4c3fae0e8a9754e374245b94d4b867c51aa76f8c4962f069b011221ad3d"
+}

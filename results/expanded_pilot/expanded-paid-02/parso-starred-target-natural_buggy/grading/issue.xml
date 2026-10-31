@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.067" timestamp="2026-10-31T00:09:48.241528" hostname="6488dfd0a495"><testcase classname="rr_regression_test" name="test_issue" time="0.021"><failure message="AssertionError: assert not [&lt;Issue: 901&gt;]&#10; +  where [&lt;Issue: 901&gt;] = errors('[*x] = 1')">def test_issue():
+&gt;       assert not errors("[*x] = 1")
+E       AssertionError: assert not [&lt;Issue: 901&gt;]
+E        +  where [&lt;Issue: 901&gt;] = errors('[*x] = 1')
+
+rr_regression_test.py:8: AssertionError</failure></testcase></testsuite></testsuites>

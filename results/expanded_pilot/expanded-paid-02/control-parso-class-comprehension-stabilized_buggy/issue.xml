@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.069" timestamp="2026-10-31T00:05:23.992435" hostname="ead409e0e19f"><testcase classname="rr_regression_test" name="test_issue" time="0.023"><failure message="AssertionError: assert []&#10; +  where [] = errors('class X(base for base in bases): pass')">def test_issue():
+&gt;       assert errors("class X(base for base in bases): pass")
+E       AssertionError: assert []
+E        +  where [] = errors('class X(base for base in bases): pass')
+
+rr_regression_test.py:8: AssertionError</failure></testcase></testsuite></testsuites>

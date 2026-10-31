@@ -1,0 +1,22 @@
+--- a/parso/python/errors.py
++++ b/parso/python/errors.py
+@@ -936,6 +936,19 @@
+                     self.add_issue(argument, message=message)
+ 
+ 
++@ErrorFinder.register_rule(type='classdef')
++class _ClassBasesRule(SyntaxRule):
++    message = "invalid syntax"
++
++    def is_issue(self, node):
++        arglist = node.get_super_arglist()
++        if arglist is not None and arglist.type == 'argument' \
++                and arglist.children[1].type in _COMP_FOR_TYPES:
++            # class C(x for x in y): pass
++            return True
++        return False
++
++
+ @ErrorFinder.register_rule(type='parameters')
+ @ErrorFinder.register_rule(type='lambdef')
+ class _ParameterRule(SyntaxRule):

@@ -1,0 +1,10 @@
+{
+  "command": [
+    "/usr/local/bin/python",
+    "-c",
+    "import subprocess,sys\nr=subprocess.run(['python', '-m', 'pytest', '-q', '-o', 'addopts=', '-p', 'pytest_repeat', '--count=2', 'fs/tests/test_touch.py::test_touch_on_new_file'],text=True,capture_output=True)\nprint(r.stdout)\nprint(r.stderr,file=sys.stderr)\nsys.exit(r.returncode)"
+  ],
+  "returncode": 0,
+  "stdout": "..                                                                       [100%]\n2 passed in 0.01s\n\n",
+  "stderr": "\n"
+}

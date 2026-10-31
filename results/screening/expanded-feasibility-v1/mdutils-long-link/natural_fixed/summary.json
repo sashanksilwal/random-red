@@ -1,0 +1,124 @@
+{
+  "case": "mdutils-long-link",
+  "variant": "natural_fixed",
+  "trials": 1,
+  "mode": "order",
+  "python": "3.9.25 (main, Oct 31 2025, 23:16:58) \n[GCC 14.2.0]",
+  "platform": "Linux-7.0.14-orbstack-00380-ga7e0a2dc9535-aarch64-with-glibc2.41",
+  "case_manifest": {
+    "id": "mdutils-long-link",
+    "repository_key": "mdutils",
+    "repository_url": "https://github.com/didix21/mdutils",
+    "revision": "9cc2a5cfc86a052f987feddcee7f37a4349fb8de",
+    "reference_commit": "5b9bc99ae1b3c984f43cba018897c29d2a75ab13",
+    "reference_source": "https://github.com/didix21/mdutils/commit/5b9bc99ae1b3c984f43cba018897c29d2a75ab13",
+    "reference_patch": "screening/expanded_patches/mdutils-long-link-reference.patch",
+    "stabilization_patch": "screening/expanded_patches/mdutils-long-link-stabilize.patch",
+    "regression": "screening/expanded_regressions/mdutils-long-link.py",
+    "task_description": "Stop default text wrapping from inserting line breaks inside long Markdown links. new_line, new_paragraph and write should preserve a complete link unless wrapping is explicitly requested.",
+    "production_paths": [
+      "mdutils"
+    ],
+    "status": "UNCONFIRMED",
+    "category": "OD",
+    "flake_node": "tests/test_mdutils.py::TestMdUtils::test_create_md_file",
+    "orders": {
+      "passing_order": {
+        "nodes": [
+          "tests/test_mdutils.py::TestMdUtils::test_create_md_file",
+          "tests/test_fileutils/test_fileutils.py::TestMarkdownFile::test_create_file"
+        ]
+      },
+      "failing_order": {
+        "nodes": [
+          "tests/test_fileutils/test_fileutils.py::TestMarkdownFile::test_create_file",
+          "tests/test_mdutils.py::TestMdUtils::test_create_md_file"
+        ]
+      }
+    },
+    "stabilization_source": "https://github.com/didix21/mdutils/pull/76",
+    "stabilization_adaptation": "Test-only fixture restores cwd after each test; no production path/API changes from the upstream proposal are included.",
+    "applied_patches": [
+      "screening/expanded_patches/mdutils-long-link-reference.patch"
+    ],
+    "source_archive_sha256": "bd380ab4e747ae75534043c490c33030fbe199e94cab8e96ecc5ad2de1a3f21f",
+    "patch_sha256": {
+      "screening/expanded_patches/mdutils-long-link-reference.patch": "d1e152970b2c01bc77ea361a3a698e23a735a35804d0693abf9fc80710e56844"
+    },
+    "regression_sha256": "3968b36f0de391663442117894af12696a3703e1732b411c25ce1d03e4106cf0"
+  },
+  "aggregate_call_outcomes": {
+    "passing_order": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "failing_order": {
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "errors": 0
+    },
+    "regression": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0
+    }
+  },
+  "executions": [
+    {
+      "trial": 0,
+      "phase": "passing_order",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 0,
+      "phase": "failing_order",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 0,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    }
+  ],
+  "evidence_sha256": "42b18396b6924fa0e025cb6542c094baafc281910e9a7eb44e5de7f24342806c",
+  "environment": [
+    "attrs==24.3.0",
+    "docopt==0.6.2",
+    "iniconfig==2.1.0",
+    "packaging==24.2",
+    "pluggy==1.5.0",
+    "py==1.11.0",
+    "py-cpuinfo==9.0.0",
+    "pytest==6.2.5",
+    "pytest-benchmark==3.4.1",
+    "pytest-repeat==0.9.3",
+    "python-dateutil==2.9.0.post0",
+    "six==1.17.0",
+    "toml==0.10.2"
+  ]
+}

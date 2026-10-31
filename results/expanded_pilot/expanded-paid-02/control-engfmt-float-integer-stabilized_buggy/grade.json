@@ -1,0 +1,47 @@
+{
+  "returncode": 1,
+  "timed_out": false,
+  "metrics": {
+    "tests": 7,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "test_identities": [
+    [
+      "rr_regression_test",
+      "test_issue"
+    ],
+    [
+      "test_constants",
+      "test_constants"
+    ],
+    [
+      "test_format",
+      "test_format"
+    ],
+    [
+      "test_misc",
+      "test_misc"
+    ],
+    [
+      "test_namespace",
+      "test_namespace"
+    ],
+    [
+      "test_quantity",
+      "test_number_recognition"
+    ],
+    [
+      "test_text_processing",
+      "test_text_processing"
+    ]
+  ],
+  "independent_tests_resolved": false,
+  "issue_checks_passed": false,
+  "trusted_tests_restored": true,
+  "production_hashes": {
+    "engfmt.py": "555dc8ee51400e3c67540b442c3d94e6248df4e4b9c484f1ccbcecdea7ccf48e"
+  },
+  "image_id": "sha256:39d95480c9d03a5c277c7da655435230a4e2d81f59db41232ce7d9fa75aa84b9"
+}

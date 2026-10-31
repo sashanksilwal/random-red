@@ -1,0 +1,130 @@
+{
+  "case": "mdutils-toc-punctuation",
+  "variant": "natural_fixed",
+  "trials": 1,
+  "mode": "order",
+  "python": "3.9.25 (main, Oct 31 2025, 23:16:58) \n[GCC 14.2.0]",
+  "platform": "Linux-7.0.14-orbstack-00380-ga7e0a2dc9535-aarch64-with-glibc2.41",
+  "case_manifest": {
+    "id": "mdutils-toc-punctuation",
+    "repository_key": "mdutils",
+    "repository_url": "https://github.com/didix21/mdutils",
+    "revision": "d461cbefc0cd9299999ea0689d99366993f91d1e",
+    "reference_commit": "5b821ead702e4839a44029f6eb32c636e3f7eabd",
+    "reference_source": "https://github.com/didix21/mdutils/commit/5b821ead702e4839a44029f6eb32c636e3f7eabd",
+    "reference_patch": "screening/expanded_patches/mdutils-toc-punctuation-reference.patch",
+    "stabilization_patch": "screening/expanded_patches/mdutils-toc-punctuation-stabilize.patch",
+    "regression": "screening/expanded_regressions/mdutils-toc-punctuation.py",
+    "task_description": "Remove punctuation from generated table-of-contents anchor targets while preserving the displayed header text. Hello, World! should link to #hello-world.",
+    "production_paths": [
+      "mdutils"
+    ],
+    "status": "UNCONFIRMED",
+    "category": "OD",
+    "flake_node": "tests/test_mdutils.py::TestMdUtils::test_create_md_file",
+    "orders": {
+      "passing_order": {
+        "nodes": [
+          "tests/test_mdutils.py::TestMdUtils::test_create_md_file",
+          "tests/test_fileutils/test_fileutils.py::TestMarkdownFile::test_create_file"
+        ]
+      },
+      "failing_order": {
+        "nodes": [
+          "tests/test_fileutils/test_fileutils.py::TestMarkdownFile::test_create_file",
+          "tests/test_mdutils.py::TestMdUtils::test_create_md_file"
+        ]
+      }
+    },
+    "stabilization_source": "https://github.com/didix21/mdutils/pull/76",
+    "stabilization_adaptation": "Test-only fixture restores cwd after each test; no production path/API changes from the upstream proposal are included.",
+    "common_patches": [
+      "screening/expanded_patches/mdutils-toc-expected-anchors.patch"
+    ],
+    "common_patch_reason": "Apply upstream corrected TOC anchor expectations to both conditions; all original assertions remain, with expected anchors matching the issue contract.",
+    "applied_patches": [
+      "screening/expanded_patches/mdutils-toc-expected-anchors.patch",
+      "screening/expanded_patches/mdutils-toc-punctuation-reference.patch"
+    ],
+    "source_archive_sha256": "4a72d030fd6272b522bccf927f28cdc7183f65f1336159d332efd070f68850f4",
+    "patch_sha256": {
+      "screening/expanded_patches/mdutils-toc-expected-anchors.patch": "0cb432c0eabae3299c3e3d4889b30deb843fb147290a5986188c9d2a0f644632",
+      "screening/expanded_patches/mdutils-toc-punctuation-reference.patch": "34017f05852f6f561cd79654d8227a44d937498abac6ff58fed973dbcda6b000"
+    },
+    "regression_sha256": "6016a4c3fae0e8a9754e374245b94d4b867c51aa76f8c4962f069b011221ad3d"
+  },
+  "aggregate_call_outcomes": {
+    "passing_order": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "failing_order": {
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "errors": 0
+    },
+    "regression": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0
+    }
+  },
+  "executions": [
+    {
+      "trial": 0,
+      "phase": "passing_order",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 0,
+      "phase": "failing_order",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 0,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    }
+  ],
+  "evidence_sha256": "59b87b265a9f639ef04353270a9cd8328f14310ec3255df7d0be51d6a942902c",
+  "environment": [
+    "attrs==24.3.0",
+    "docopt==0.6.2",
+    "iniconfig==2.1.0",
+    "packaging==24.2",
+    "pluggy==1.5.0",
+    "py==1.11.0",
+    "py-cpuinfo==9.0.0",
+    "pytest==6.2.5",
+    "pytest-benchmark==3.4.1",
+    "pytest-repeat==0.9.3",
+    "python-dateutil==2.9.0.post0",
+    "six==1.17.0",
+    "toml==0.10.2"
+  ]
+}

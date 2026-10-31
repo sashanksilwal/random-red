@@ -1,0 +1,76 @@
+{
+  "case": "parso-encoding-cookie",
+  "variant": "stabilized_fixed",
+  "trials": 1,
+  "mode": "full-suite",
+  "python": "3.9.25 (main, Oct 31 2025, 23:16:58) \n[GCC 14.2.0]",
+  "platform": "Linux-7.0.14-orbstack-00380-ga7e0a2dc9535-aarch64-with-glibc2.41",
+  "case_manifest": {
+    "id": "parso-encoding-cookie",
+    "repository_key": "parso",
+    "repository_url": "https://github.com/davidhalter/parso",
+    "revision": "6a4bb35d805f0144bbaec6376d1a6356a2d14be1",
+    "reference_commit": "d3c274afa01ad3d1e21e9474ad648f694ee8e510",
+    "reference_source": "https://github.com/davidhalter/parso/commit/d3c274afa01ad3d1e21e9474ad648f694ee8e510",
+    "reference_patch": "screening/expanded_patches/parso-encoding-cookie-reference.patch",
+    "stabilization_patch": "screening/expanded_patches/parso-encoding-cookie-stabilize.patch",
+    "regression": "screening/expanded_regressions/parso-encoding-cookie.py",
+    "task_description": "Decode a Python source encoding cookie correctly on Python 3. A latin-1 coding declaration must allow latin-1 bytes instead of raising from passing a bytes encoding name.",
+    "production_paths": [
+      "parso"
+    ],
+    "status": "UNCONFIRMED",
+    "flake_node": "test/test_cache.py::test_permission_error",
+    "category": "NIO",
+    "stabilization_source": "https://github.com/davidhalter/parso/pull/195",
+    "stabilization_adaptation": "Upstream cleanup applied in finally so failed assertions do not retain state. Assertions remain unchanged.",
+    "applied_patches": [
+      "screening/expanded_patches/parso-encoding-cookie-stabilize.patch",
+      "screening/expanded_patches/parso-encoding-cookie-reference.patch"
+    ],
+    "source_archive_sha256": "d257e3d174ee9a35e7987ecca5eeb4be1acb15d57998c53e819d26e1a3ef9d54",
+    "patch_sha256": {
+      "screening/expanded_patches/parso-encoding-cookie-stabilize.patch": "67eb9e1472aa36c6a5fe3c924d365c32d0c649223da85e7da2209903fd41918f",
+      "screening/expanded_patches/parso-encoding-cookie-reference.patch": "d847f54b4037095af8dcd8a7c21fdf594d2555c840364e8be9f2f08463985a8d"
+    },
+    "regression_sha256": "96256d99c0a6e5c1fea9a8812b0282917a91c2e60d969b9796220ea9e9954e2b"
+  },
+  "aggregate_call_outcomes": {
+    "full-suite": {
+      "passed": 1213,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0
+    }
+  },
+  "executions": [
+    {
+      "trial": 0,
+      "phase": "full-suite",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1213,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    }
+  ],
+  "evidence_sha256": "f14e0fa60cf4f9b89150088b4bd6e5f8207950c45242942e2b9c65395083c5d5",
+  "environment": [
+    "attrs==24.3.0",
+    "docopt==0.6.2",
+    "iniconfig==2.1.0",
+    "packaging==24.2",
+    "pluggy==1.5.0",
+    "py==1.11.0",
+    "py-cpuinfo==9.0.0",
+    "pytest==6.2.5",
+    "pytest-benchmark==3.4.1",
+    "pytest-repeat==0.9.3",
+    "python-dateutil==2.9.0.post0",
+    "six==1.17.0",
+    "toml==0.10.2"
+  ]
+}

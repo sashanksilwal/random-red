@@ -1,0 +1,22 @@
+--- a/tests/test_noclass.py
++++ b/tests/test_noclass.py
+@@ -18,12 +18,15 @@
+ 
+ 
+ def test_main():
+-    assert len(c) == 0
++    try:
++        assert len(c) == 0
+ 
+-    for _ in [0, 1, 2, 3, 4, 5]:
+-        my_func(2, 3)
++        for _ in [0, 1, 2, 3, 4, 5]:
++            my_func(2, 3)
+ 
+-    assert len(c) == 1
++        assert len(c) == 1
++    finally:
++        c.clear()
+ 
+ 
+ if __name__ == '__main__':

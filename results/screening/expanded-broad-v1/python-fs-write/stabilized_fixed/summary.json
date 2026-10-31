@@ -1,0 +1,78 @@
+{
+  "case": "python-fs-write",
+  "variant": "stabilized_fixed",
+  "trials": 1,
+  "mode": "full-suite",
+  "python": "3.9.25 (main, Oct 31 2025, 23:16:58) \n[GCC 14.2.0]",
+  "platform": "Linux-7.0.14-orbstack-00380-ga7e0a2dc9535-aarch64-with-glibc2.41",
+  "case_manifest": {
+    "id": "python-fs-write",
+    "repository_key": "python-fs",
+    "repository_url": "https://github.com/chaosmail/python-fs",
+    "revision": "88407c7a9e4390c7789de5d01ce1419d7a35f14f",
+    "recorded_revision": "2567922ced9387e327e65f3244caff3b7af35684",
+    "revision_relationship": "Historical bug-fix base; flakiness must be independently reproduced here, not assumed from IDoFT",
+    "flake_node": "fs/tests/test_touch.py::test_touch_on_new_file",
+    "category": "NIO",
+    "stabilization_source": "https://github.com/chaosmail/python-fs/pull/9",
+    "stabilization_patch": "screening/patches/python-fs-write-stabilize.patch",
+    "reference_commit": "b754b8723b7ba21bbb883c9e125a3239d3bdef37",
+    "reference_source": "https://github.com/chaosmail/python-fs/commit/b754b8723b7ba21bbb883c9e125a3239d3bdef37",
+    "reference_patch": "screening/patches/python-fs-write-reference.patch",
+    "regression": "screening/regressions/python-fs-write.py",
+    "task_description": "Write file content using the requested encoding instead of ignoring the encoded bytes.",
+    "scope": "Local orthogonality screening; not an agent performance task result",
+    "production_paths": [
+      "fs"
+    ],
+    "status": "PREVIOUSLY_VALIDATED_RECHECK_REQUIRED",
+    "applied_patches": [
+      "screening/patches/python-fs-write-stabilize.patch",
+      "screening/patches/python-fs-write-reference.patch"
+    ],
+    "source_archive_sha256": "08339789ad1821a97dc98bae9f2dae5ffa6caa5901b8fdb27d0c9509311b3a01",
+    "patch_sha256": {
+      "screening/patches/python-fs-write-stabilize.patch": "52046de2b13fe3b9764217874d24be4c54b2d07e2339a07b47fb79827c413489",
+      "screening/patches/python-fs-write-reference.patch": "d6d130b9dd663d235a852fde42ca5448ed474f9937d74e0c969086c847d00625"
+    },
+    "regression_sha256": "4ae2473d1e71a63b3142c5203443670e0bd0efe225f31e570c670df444d826d1"
+  },
+  "aggregate_call_outcomes": {
+    "full-suite": {
+      "passed": 33,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0
+    }
+  },
+  "executions": [
+    {
+      "trial": 0,
+      "phase": "full-suite",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 33,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    }
+  ],
+  "evidence_sha256": "f0fb7b8eda817da653d8730a43850ed390c425b3266997cd9d9db40436fed5d2",
+  "environment": [
+    "attrs==24.3.0",
+    "docopt==0.6.2",
+    "iniconfig==2.1.0",
+    "packaging==24.2",
+    "pluggy==1.5.0",
+    "py==1.11.0",
+    "py-cpuinfo==9.0.0",
+    "pytest==6.2.5",
+    "pytest-benchmark==3.4.1",
+    "pytest-repeat==0.9.3",
+    "python-dateutil==2.9.0.post0",
+    "six==1.17.0",
+    "toml==0.10.2"
+  ]
+}

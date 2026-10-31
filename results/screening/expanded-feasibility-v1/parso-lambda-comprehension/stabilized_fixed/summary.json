@@ -1,0 +1,94 @@
+{
+  "case": "parso-lambda-comprehension",
+  "variant": "stabilized_fixed",
+  "trials": 1,
+  "mode": "order",
+  "python": "3.9.25 (main, Oct 31 2025, 23:16:58) \n[GCC 14.2.0]",
+  "platform": "Linux-7.0.14-orbstack-00380-ga7e0a2dc9535-aarch64-with-glibc2.41",
+  "case_manifest": {
+    "id": "parso-lambda-comprehension",
+    "repository_key": "parso",
+    "repository_url": "https://github.com/davidhalter/parso",
+    "revision": "5edab0407aff085bc1d4468f8920dc90a0450665",
+    "reference_commit": "8dee324d0c2a0dcfc92d0d937a3c9e9e9638a59d",
+    "reference_source": "https://github.com/davidhalter/parso/commit/8dee324d0c2a0dcfc92d0d937a3c9e9e9638a59d",
+    "reference_patch": "screening/expanded_patches/parso-lambda-comprehension-reference.patch",
+    "stabilization_patch": "screening/expanded_patches/parso-lambda-comprehension-stabilize.patch",
+    "regression": "screening/expanded_regressions/parso-lambda-comprehension.py",
+    "task_description": "Make comprehension-if lambda validation version-aware: unparenthesized lambda is allowed for Python 3.8 but rejected for 3.9; parenthesized lambda remains valid.",
+    "production_paths": [
+      "parso"
+    ],
+    "status": "UNCONFIRMED",
+    "flake_node": "test/test_cache.py::test_permission_error",
+    "category": "NIO",
+    "stabilization_source": "https://github.com/davidhalter/parso/pull/195",
+    "stabilization_adaptation": "Upstream cleanup applied in finally so failed assertions do not retain state. Assertions remain unchanged.",
+    "applied_patches": [
+      "screening/expanded_patches/parso-lambda-comprehension-stabilize.patch",
+      "screening/expanded_patches/parso-lambda-comprehension-reference.patch"
+    ],
+    "source_archive_sha256": "f64937df45fe9dcd24c9bac5e09ab33c409b0b41f019aa6742e7f77921468d9a",
+    "patch_sha256": {
+      "screening/expanded_patches/parso-lambda-comprehension-stabilize.patch": "f70bc6f651e892c1ba60ee006edd1a2403ae75367f5aaa95caae72916aecaf8f",
+      "screening/expanded_patches/parso-lambda-comprehension-reference.patch": "49b3a4cecc7450475c2d4eb8405be1e85281723ea4cba9e9fd30f7c183bb41c1"
+    },
+    "regression_sha256": "94dbe35d97d02193382d9391afd333ecbb95d5d284f46b39b7bcb9a4a1a6cbb1"
+  },
+  "aggregate_call_outcomes": {
+    "flake": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "regression": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0
+    }
+  },
+  "executions": [
+    {
+      "trial": 0,
+      "phase": "flake",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 0,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    }
+  ],
+  "evidence_sha256": "7ced3faafc12b8ec40a70ea6728a20cc8a2d4e520fefe81d9cb784caba48b296",
+  "environment": [
+    "attrs==24.3.0",
+    "docopt==0.6.2",
+    "iniconfig==2.1.0",
+    "packaging==24.2",
+    "pluggy==1.5.0",
+    "py==1.11.0",
+    "py-cpuinfo==9.0.0",
+    "pytest==6.2.5",
+    "pytest-benchmark==3.4.1",
+    "pytest-repeat==0.9.3",
+    "python-dateutil==2.9.0.post0",
+    "six==1.17.0",
+    "toml==0.10.2"
+  ]
+}

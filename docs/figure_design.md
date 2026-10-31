@@ -40,6 +40,8 @@ The final revision replaces the rounded process cards with two numbered test seq
 
 The user then explicitly requested ACM styling. The final order figure overrides the generic skill's sans-serif baseline with STIX serif labels, keeps monospaced test identifiers, and uses thin black rules. The report retains the actual ACM caption and two-column template.
 
-## Current report: tables
+## Table revision and retained first figure
 
 At the user's request, the PDF now replaces both figures with native ACM tables. The workflow table lists the implemented stages and the retained empty-table example. The order table lists each of the two exact test orders for all three case versions, with original and stabilized pass counts. Its six rows are generated directly from the verified JSON and command definitions. No orders are merged in this table. Existing figure scripts and assets are retained for later use.
+
+The user subsequently clarified that the first workflow figure should remain. The current report restores `workflow.pdf` as Figure 1 and keeps the test-order results as a native ACM table. The expanded pilot results also use a table. The long inline engfmt code expression was rewritten to avoid crossing the column boundary; this is a manuscript layout correction, independent of the restored figure.

@@ -1,0 +1,92 @@
+{
+  "case": "parso-debug-conversion",
+  "variant": "natural_fixed",
+  "trials": 1,
+  "mode": "order",
+  "python": "3.9.25 (main, Oct 31 2025, 23:16:58) \n[GCC 14.2.0]",
+  "platform": "Linux-7.0.14-orbstack-00380-ga7e0a2dc9535-aarch64-with-glibc2.41",
+  "case_manifest": {
+    "id": "parso-debug-conversion",
+    "repository_key": "parso",
+    "repository_url": "https://github.com/davidhalter/parso",
+    "revision": "634df56d900dc530207e551703d5bbd657a9bf0e",
+    "reference_commit": "034a9e89443261e7f434fcb1fbb807b14991b766",
+    "reference_source": "https://github.com/davidhalter/parso/commit/034a9e89443261e7f434fcb1fbb807b14991b766",
+    "reference_patch": "screening/expanded_patches/parso-debug-conversion-reference.patch",
+    "stabilization_patch": "screening/expanded_patches/parso-debug-conversion-stabilize.patch",
+    "regression": "screening/expanded_regressions/parso-debug-conversion.py",
+    "task_description": "Reject an invalid f-string conversion character after the debugging equals sign, such as f'{1=!b}'. Keep valid r/s/a conversions accepted.",
+    "production_paths": [
+      "parso"
+    ],
+    "status": "UNCONFIRMED",
+    "flake_node": "test/test_cache.py::test_permission_error",
+    "category": "NIO",
+    "stabilization_source": "https://github.com/davidhalter/parso/pull/195",
+    "stabilization_adaptation": "Upstream cleanup applied in finally so failed assertions do not retain state. Assertions remain unchanged.",
+    "applied_patches": [
+      "screening/expanded_patches/parso-debug-conversion-reference.patch"
+    ],
+    "source_archive_sha256": "cebe905f1a02215004c051c03572be121dccd436bc3972d75f96786ada77a936",
+    "patch_sha256": {
+      "screening/expanded_patches/parso-debug-conversion-reference.patch": "8677aefc58bd11b33c2f31c5746200c76de293bc4ce4390832c20e5cee4fea50"
+    },
+    "regression_sha256": "588a938ffef8c6dfbfef3134ccaf0109260d3358f0bcd28fa561b246fcafb0fe"
+  },
+  "aggregate_call_outcomes": {
+    "flake": {
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "errors": 0
+    },
+    "regression": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0
+    }
+  },
+  "executions": [
+    {
+      "trial": 0,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 0,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    }
+  ],
+  "evidence_sha256": "d35facba97c73a04001f14c961017d8606d78bef450f6ba76002d65b5321e42d",
+  "environment": [
+    "attrs==24.3.0",
+    "docopt==0.6.2",
+    "iniconfig==2.1.0",
+    "packaging==24.2",
+    "pluggy==1.5.0",
+    "py==1.11.0",
+    "py-cpuinfo==9.0.0",
+    "pytest==6.2.5",
+    "pytest-benchmark==3.4.1",
+    "pytest-repeat==0.9.3",
+    "python-dateutil==2.9.0.post0",
+    "six==1.17.0",
+    "toml==0.10.2"
+  ]
+}

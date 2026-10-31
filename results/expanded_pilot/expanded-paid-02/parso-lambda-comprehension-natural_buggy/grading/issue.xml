@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.095" timestamp="2026-10-31T00:11:48.780161" hostname="30c702cafcb5"><testcase classname="rr_regression_test" name="test_issue" time="0.047"><failure message="AssertionError: assert []&#10; +  where [] = errors('[x for x in range(10) if lambda: 1]', '3.9')">def test_issue():
+        source = "[x for x in range(10) if lambda: 1]"
+        assert not errors(source, "3.8")
+&gt;       assert errors(source, "3.9")
+E       AssertionError: assert []
+E        +  where [] = errors('[x for x in range(10) if lambda: 1]', '3.9')
+
+rr_regression_test.py:10: AssertionError</failure></testcase></testsuite></testsuites>

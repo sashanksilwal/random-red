@@ -1,0 +1,30 @@
+--- a/test/test_cache.py
++++ b/test/test_cache.py
+@@ -177,14 +177,18 @@
+ 
+ @skip_pypy
+ def test_permission_error(monkeypatch):
+-    def save(*args, **kwargs):
+-        nonlocal was_called
+-        was_called = True
+-        raise PermissionError
++    try:
++        def save(*args, **kwargs):
++            nonlocal was_called
++            was_called = True
++            raise PermissionError
+ 
+-    was_called = False
++        was_called = False
+ 
+-    monkeypatch.setattr(cache, '_save_to_file_system', save)
+-    with pytest.warns(Warning):
+-        parse(path=__file__, cache=True, diff_cache=True)
+-    assert was_called
++        monkeypatch.setattr(cache, '_save_to_file_system', save)
++        with pytest.warns(Warning):
++            parse(path=__file__, cache=True, diff_cache=True)
++        assert was_called
++    finally:
++        from parso.cache import parser_cache
++        parser_cache.clear()

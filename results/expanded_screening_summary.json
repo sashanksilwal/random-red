@@ -1,0 +1,310 @@
+{
+  "all_checks_passed": true,
+  "cases_validated": 20,
+  "repositories": 7,
+  "pytest_commands": 5280,
+  "scope": "Controlled reproduction and patch separation, not agent performance",
+  "cases": [
+    {
+      "case": "parso-keyword-only",
+      "repository": "parso",
+      "reference_commit": "e5731d3932f5f168cb6b224f705ac5695c03c467",
+      "trials_per_variant": 30,
+      "broader_counts": {
+        "passed": 1321,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      },
+      "broader_evidence": "results/screening/expanded-broad-v1/parso-keyword-only/stabilized_fixed",
+      "suite_scope": "Repository suite including declared doctests and the issue regression",
+      "source_archive_sha256": "ac23b8edfd7d8c08d3bd5babf38b00c11f332d1e43b5ad81250dda3bf82c82cb"
+    },
+    {
+      "case": "parso-nonlocal",
+      "repository": "parso",
+      "reference_commit": "e5d6663721d5b8c5be5d7e4a3971a6d09c8cb4ca",
+      "trials_per_variant": 30,
+      "broader_counts": {
+        "passed": 1321,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      },
+      "broader_evidence": "results/screening/expanded-broad-v1/parso-nonlocal/stabilized_fixed",
+      "suite_scope": "Repository suite including declared doctests and the issue regression",
+      "source_archive_sha256": "ac23b8edfd7d8c08d3bd5babf38b00c11f332d1e43b5ad81250dda3bf82c82cb"
+    },
+    {
+      "case": "ljson-empty",
+      "repository": "ljson",
+      "reference_commit": "5ace3f57d6e806b18059df5dd1ff19ab5beaab81",
+      "trials_per_variant": 30,
+      "broader_counts": {
+        "passed": 32,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      },
+      "broader_evidence": "results/screening/expanded-broad-v1/ljson-empty/stabilized_fixed",
+      "suite_scope": "Repository suite including declared doctests and the issue regression",
+      "source_archive_sha256": "7cece2253d41e617c9c673d686a821b0ff8fd648fe90b1f62965dc2a2d50a57b"
+    },
+    {
+      "case": "ljson-construction",
+      "repository": "ljson",
+      "reference_commit": "deee2814d1ef28c5e07da095afa9742c8df0c60a",
+      "trials_per_variant": 30,
+      "broader_counts": {
+        "passed": 34,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      },
+      "broader_evidence": "results/screening/expanded-broad-v1/ljson-construction/stabilized_fixed",
+      "suite_scope": "Repository suite including declared doctests and the issue regression",
+      "source_archive_sha256": "fc8b6e2d4f38b7557668a129a7a4c8a4e6a2b90bfb01af76000ecd307cab050a"
+    },
+    {
+      "case": "python-fs-read",
+      "repository": "python-fs",
+      "reference_commit": "af40fafc55ef9c19753af21d99f5f980e92e8d50",
+      "trials_per_variant": 30,
+      "broader_counts": {
+        "passed": 31,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      },
+      "broader_evidence": "results/screening/expanded-broad-v1/python-fs-read/stabilized_fixed",
+      "suite_scope": "Repository suite including declared doctests and the issue regression",
+      "source_archive_sha256": "19db5b11ce63e7d630ee8e29f575b734ee58583d9916725a22f2a84cdd2e0f0d"
+    },
+    {
+      "case": "python-fs-write",
+      "repository": "python-fs",
+      "reference_commit": "b754b8723b7ba21bbb883c9e125a3239d3bdef37",
+      "trials_per_variant": 30,
+      "broader_counts": {
+        "passed": 33,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      },
+      "broader_evidence": "results/screening/expanded-broad-v1/python-fs-write/stabilized_fixed",
+      "suite_scope": "Repository suite including declared doctests and the issue regression",
+      "source_archive_sha256": "08339789ad1821a97dc98bae9f2dae5ffa6caa5901b8fdb27d0c9509311b3a01"
+    },
+    {
+      "case": "parso-starred-target",
+      "repository": "parso",
+      "reference_commit": "79aeb2a80187fe06280286ea718baad66a3d4206",
+      "trials_per_variant": 30,
+      "broader_counts": {
+        "passed": 1247,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      },
+      "broader_evidence": "results/screening/expanded-broad-v1/parso-starred-target/stabilized_fixed",
+      "suite_scope": "Repository suite including declared doctests and the issue regression",
+      "source_archive_sha256": "6302169ed08fb5dbc850a8a41c363bc7b7fc11abb5db98d908b40c3390ab4a53"
+    },
+    {
+      "case": "parso-debug-conversion",
+      "repository": "parso",
+      "reference_commit": "034a9e89443261e7f434fcb1fbb807b14991b766",
+      "trials_per_variant": 30,
+      "broader_counts": {
+        "passed": 1214,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      },
+      "broader_evidence": "results/screening/expanded-broad-v1/parso-debug-conversion/stabilized_fixed",
+      "suite_scope": "Repository suite including declared doctests and the issue regression",
+      "source_archive_sha256": "cebe905f1a02215004c051c03572be121dccd436bc3972d75f96786ada77a936"
+    },
+    {
+      "case": "parso-line-endings",
+      "repository": "parso",
+      "reference_commit": "7000dd24d7abcaf472cf324d1875744e53ab8dcf",
+      "trials_per_variant": 30,
+      "broader_counts": {
+        "passed": 1346,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      },
+      "broader_evidence": "results/screening/expanded-broad-v1/parso-line-endings/stabilized_fixed",
+      "suite_scope": "Repository suite including declared doctests and the issue regression",
+      "source_archive_sha256": "983652cac9121c96b18e63e30552b2efcc15eb797dfc7480da3e9f8661637e9c"
+    },
+    {
+      "case": "parso-lambda-comprehension",
+      "repository": "parso",
+      "reference_commit": "8dee324d0c2a0dcfc92d0d937a3c9e9e9638a59d",
+      "trials_per_variant": 30,
+      "broader_counts": {
+        "passed": 1322,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      },
+      "broader_evidence": "results/screening/expanded-broad-v1/parso-lambda-comprehension/stabilized_fixed",
+      "suite_scope": "Repository suite including declared doctests and the issue regression",
+      "source_archive_sha256": "f64937df45fe9dcd24c9bac5e09ab33c409b0b41f019aa6742e7f77921468d9a"
+    },
+    {
+      "case": "parso-encoding-cookie",
+      "repository": "parso",
+      "reference_commit": "d3c274afa01ad3d1e21e9474ad648f694ee8e510",
+      "trials_per_variant": 30,
+      "broader_counts": {
+        "passed": 1213,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      },
+      "broader_evidence": "results/screening/expanded-broad-v1/parso-encoding-cookie/stabilized_fixed",
+      "suite_scope": "Repository suite including declared doctests and the issue regression",
+      "source_archive_sha256": "d257e3d174ee9a35e7987ecca5eeb4be1acb15d57998c53e819d26e1a3ef9d54"
+    },
+    {
+      "case": "parso-class-comprehension",
+      "repository": "parso",
+      "reference_commit": "c53321a4405d0c45c14b75d93940b79c61029b34",
+      "trials_per_variant": 30,
+      "broader_counts": {
+        "passed": 1249,
+        "failed": 0,
+        "skipped": 1,
+        "errors": 0
+      },
+      "broader_evidence": "results/screening/expanded-broad-v1/parso-class-comprehension/stabilized_fixed",
+      "suite_scope": "Repository suite including declared doctests and the issue regression",
+      "source_archive_sha256": "4ddc3c98ef313dd920866ecefe0f62b326aaa55c1f43998a405c76d8551fe61e"
+    },
+    {
+      "case": "parso-unicode-fstring",
+      "repository": "parso",
+      "reference_commit": "d39aadc4ccaedbba040a32df11df99c439328003",
+      "trials_per_variant": 30,
+      "broader_counts": {
+        "passed": 1222,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      },
+      "broader_evidence": "results/screening/expanded-broad-v1/parso-unicode-fstring/stabilized_fixed",
+      "suite_scope": "Repository suite including declared doctests and the issue regression",
+      "source_archive_sha256": "702ab7b9327b868b36e776ed6ef2d1a6fea498cc5aa8d983eb8339751435f001"
+    },
+    {
+      "case": "parso-fstring-expression",
+      "repository": "parso",
+      "reference_commit": "b08b61b578a0077f00481cd9f635ba2a3e54bddc",
+      "trials_per_variant": 30,
+      "broader_counts": {
+        "passed": 1216,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      },
+      "broader_evidence": "results/screening/expanded-broad-v1/parso-fstring-expression/stabilized_fixed",
+      "suite_scope": "Repository suite including declared doctests and the issue regression",
+      "source_archive_sha256": "490742336b104ae43ffcf5e832cc2082239eb2ed133c7bd1149c18b300438a70"
+    },
+    {
+      "case": "parso-prerelease-version",
+      "repository": "parso",
+      "reference_commit": "40e78ff7e05815698e3bdcebf945c1df56c0d255",
+      "trials_per_variant": 30,
+      "broader_counts": {
+        "passed": 1246,
+        "failed": 0,
+        "skipped": 1,
+        "errors": 0
+      },
+      "broader_evidence": "results/screening/expanded-broad-v1/parso-prerelease-version/stabilized_fixed",
+      "suite_scope": "Repository suite including declared doctests and the issue regression",
+      "source_archive_sha256": "471a13856a832cee94e8ce84d431d2f4bef92dbb23a7351ee2208354adc6c84a"
+    },
+    {
+      "case": "mdutils-toc-punctuation",
+      "repository": "mdutils",
+      "reference_commit": "5b821ead702e4839a44029f6eb32c636e3f7eabd",
+      "trials_per_variant": 30,
+      "broader_counts": {
+        "passed": 99,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      },
+      "broader_evidence": "results/screening/expanded-broad-v2/mdutils-toc-punctuation/stabilized_fixed",
+      "suite_scope": "Repository suite including declared doctests and the issue regression",
+      "source_archive_sha256": "4a72d030fd6272b522bccf927f28cdc7183f65f1336159d332efd070f68850f4"
+    },
+    {
+      "case": "mdutils-long-link",
+      "repository": "mdutils",
+      "reference_commit": "5b9bc99ae1b3c984f43cba018897c29d2a75ab13",
+      "trials_per_variant": 30,
+      "broader_counts": {
+        "passed": 107,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      },
+      "broader_evidence": "results/screening/expanded-broad-v1/mdutils-long-link/stabilized_fixed",
+      "suite_scope": "Repository suite including declared doctests and the issue regression",
+      "source_archive_sha256": "bd380ab4e747ae75534043c490c33030fbe199e94cab8e96ecc5ad2de1a3f21f"
+    },
+    {
+      "case": "yamicache-expired-value",
+      "repository": "yamicache",
+      "reference_commit": "d69731e64d588a24bbbb6bf0db8ab3708296471c",
+      "trials_per_variant": 30,
+      "broader_counts": {
+        "passed": 19,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      },
+      "broader_evidence": "results/screening/expanded-broad-v2/yamicache-expired-value/stabilized_fixed",
+      "suite_scope": "Broader regression suite excluding the 10,000-thread stress test, which exceeds the fixed container process budget. No assertions in included tests are changed.",
+      "source_archive_sha256": "a4a370e65cd2f33bc5cf177326f4ad1c32178a028f5c7c95b0ac4540bccd0b72"
+    },
+    {
+      "case": "engfmt-float-integer",
+      "repository": "engfmt",
+      "reference_commit": "953ac447dff664b71838e9b397da99bf846e4fb4",
+      "trials_per_variant": 30,
+      "broader_counts": {
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      },
+      "broader_evidence": "results/screening/expanded-broad-v1/engfmt-float-integer/stabilized_fixed",
+      "suite_scope": "Repository suite including declared doctests and the issue regression",
+      "source_archive_sha256": "cfc7120b8e1079b41b8005975ac3c5470715b8906f498406bc58e13de0278ded"
+    },
+    {
+      "case": "freezegun-stop-alias",
+      "repository": "freezegun",
+      "reference_commit": "1ef33c4eb08ee43e86e48414c5494b4c163daf0b",
+      "trials_per_variant": 30,
+      "broader_counts": {
+        "passed": 111,
+        "failed": 0,
+        "skipped": 4,
+        "errors": 0
+      },
+      "broader_evidence": "results/screening/expanded-broad-v3/freezegun-stop-alias/stabilized_fixed",
+      "suite_scope": "Repository suite including declared doctests and the issue regression",
+      "source_archive_sha256": "751d4898b3d8a00713d362ae7c00e64d7fafe53022fb7a1cd9685dfd1bdf4961"
+    }
+  ],
+  "warning": "Trials repeat fixed contextual sequences; tasks within a project share mechanisms."
+}

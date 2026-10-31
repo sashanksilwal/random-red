@@ -1,0 +1,238 @@
+{
+  "note": "The frozen screening summary default suite_scope describes intended scope. Actual repository collection can omit the root-level issue file, as recorded below. The separate targeted regression phase always invokes that file explicitly. The expanded paid grader also invokes issue tests explicitly and runs the repository suite separately.",
+  "cases": [
+    {
+      "case": "parso-keyword-only",
+      "evidence": "results/screening/expanded-broad-v1/parso-keyword-only/stabilized_fixed/runs.jsonl.gz",
+      "evidence_sha256": "4afb89b9d9528acf396ecf8d974326c2673dcf92fd096802691a397477bc3fc4",
+      "issue_ids_in_broad_profile": [],
+      "issue_collected_in_broad_profile": false,
+      "skipped_or_xfailed_events": []
+    },
+    {
+      "case": "parso-nonlocal",
+      "evidence": "results/screening/expanded-broad-v1/parso-nonlocal/stabilized_fixed/runs.jsonl.gz",
+      "evidence_sha256": "d7b1110d51965d45055e03d42c60596a3bfb6cf2d6755a3a7cbaec8d904e5cbc",
+      "issue_ids_in_broad_profile": [],
+      "issue_collected_in_broad_profile": false,
+      "skipped_or_xfailed_events": []
+    },
+    {
+      "case": "ljson-empty",
+      "evidence": "results/screening/expanded-broad-v1/ljson-empty/stabilized_fixed/runs.jsonl.gz",
+      "evidence_sha256": "bdc17f89edf245117465eb670c7c3fe2a0a676302513a49a921b551a011aaf8f",
+      "issue_ids_in_broad_profile": [
+        "rr_regression_test.py::test_empty_slapdash_memory_table"
+      ],
+      "issue_collected_in_broad_profile": true,
+      "skipped_or_xfailed_events": []
+    },
+    {
+      "case": "ljson-construction",
+      "evidence": "results/screening/expanded-broad-v1/ljson-construction/stabilized_fixed/runs.jsonl.gz",
+      "evidence_sha256": "ea4f4db42e4ba4d179db01b0dd969357f212cb1aa1910c69087049fe125b6a36",
+      "issue_ids_in_broad_profile": [
+        "rr_regression_test.py::test_construct_slapdash_memory_table"
+      ],
+      "issue_collected_in_broad_profile": true,
+      "skipped_or_xfailed_events": []
+    },
+    {
+      "case": "python-fs-read",
+      "evidence": "results/screening/expanded-broad-v1/python-fs-read/stabilized_fixed/runs.jsonl.gz",
+      "evidence_sha256": "007defb1b04361c842362822957076ac9fe9c2ee45f18dcb57c0c82bbdc7e349",
+      "issue_ids_in_broad_profile": [
+        "rr_regression_test.py::test_read_decodes_file_content"
+      ],
+      "issue_collected_in_broad_profile": true,
+      "skipped_or_xfailed_events": []
+    },
+    {
+      "case": "python-fs-write",
+      "evidence": "results/screening/expanded-broad-v1/python-fs-write/stabilized_fixed/runs.jsonl.gz",
+      "evidence_sha256": "f0fb7b8eda817da653d8730a43850ed390c425b3266997cd9d9db40436fed5d2",
+      "issue_ids_in_broad_profile": [
+        "rr_regression_test.py::test_write_honors_requested_encoding"
+      ],
+      "issue_collected_in_broad_profile": true,
+      "skipped_or_xfailed_events": []
+    },
+    {
+      "case": "parso-starred-target",
+      "evidence": "results/screening/expanded-broad-v1/parso-starred-target/stabilized_fixed/runs.jsonl.gz",
+      "evidence_sha256": "5f376dfa161adcb58755efc44b34f24a9e5b257121352b35bddfd91e1fabb56a",
+      "issue_ids_in_broad_profile": [],
+      "issue_collected_in_broad_profile": false,
+      "skipped_or_xfailed_events": []
+    },
+    {
+      "case": "parso-debug-conversion",
+      "evidence": "results/screening/expanded-broad-v1/parso-debug-conversion/stabilized_fixed/runs.jsonl.gz",
+      "evidence_sha256": "3ba9003140673ee85e55c04b2e9f04c5bdca98a54b2d9a1ada3a3ccded1c0d04",
+      "issue_ids_in_broad_profile": [],
+      "issue_collected_in_broad_profile": false,
+      "skipped_or_xfailed_events": []
+    },
+    {
+      "case": "parso-line-endings",
+      "evidence": "results/screening/expanded-broad-v1/parso-line-endings/stabilized_fixed/runs.jsonl.gz",
+      "evidence_sha256": "c8a02ebce68a4799af0ae9396c2e5aed4be7db21705e6518069b57284c42b967",
+      "issue_ids_in_broad_profile": [],
+      "issue_collected_in_broad_profile": false,
+      "skipped_or_xfailed_events": []
+    },
+    {
+      "case": "parso-lambda-comprehension",
+      "evidence": "results/screening/expanded-broad-v1/parso-lambda-comprehension/stabilized_fixed/runs.jsonl.gz",
+      "evidence_sha256": "221ac802b536b8f641f3e22b2cb351de6fe0b36d7c0613ebf601e5818754336c",
+      "issue_ids_in_broad_profile": [],
+      "issue_collected_in_broad_profile": false,
+      "skipped_or_xfailed_events": []
+    },
+    {
+      "case": "parso-encoding-cookie",
+      "evidence": "results/screening/expanded-broad-v1/parso-encoding-cookie/stabilized_fixed/runs.jsonl.gz",
+      "evidence_sha256": "f14e0fa60cf4f9b89150088b4bd6e5f8207950c45242942e2b9c65395083c5d5",
+      "issue_ids_in_broad_profile": [],
+      "issue_collected_in_broad_profile": false,
+      "skipped_or_xfailed_events": []
+    },
+    {
+      "case": "parso-class-comprehension",
+      "evidence": "results/screening/expanded-broad-v1/parso-class-comprehension/stabilized_fixed/runs.jsonl.gz",
+      "evidence_sha256": "91e5b3c2d8d8875d4d0c5a728265433267eb3449a6c1947e148be95cc2cb51ea",
+      "issue_ids_in_broad_profile": [],
+      "issue_collected_in_broad_profile": false,
+      "skipped_or_xfailed_events": [
+        {
+          "nodeid": "test/test_pgen2.py::test_async_var",
+          "when": "call",
+          "outcome": "skipped",
+          "duration": 0.0001366239994240459
+        }
+      ]
+    },
+    {
+      "case": "parso-unicode-fstring",
+      "evidence": "results/screening/expanded-broad-v1/parso-unicode-fstring/stabilized_fixed/runs.jsonl.gz",
+      "evidence_sha256": "1bcd03d4eb0ca340b1d92174ed14b9483b6dd53ddc1ebf30b4f398c37e50d703",
+      "issue_ids_in_broad_profile": [],
+      "issue_collected_in_broad_profile": false,
+      "skipped_or_xfailed_events": []
+    },
+    {
+      "case": "parso-fstring-expression",
+      "evidence": "results/screening/expanded-broad-v1/parso-fstring-expression/stabilized_fixed/runs.jsonl.gz",
+      "evidence_sha256": "0195c6d416356d8560af7b75dea890f98f8a25d5ee91ed0130039b81065679ba",
+      "issue_ids_in_broad_profile": [],
+      "issue_collected_in_broad_profile": false,
+      "skipped_or_xfailed_events": []
+    },
+    {
+      "case": "parso-prerelease-version",
+      "evidence": "results/screening/expanded-broad-v1/parso-prerelease-version/stabilized_fixed/runs.jsonl.gz",
+      "evidence_sha256": "377197cf98c6b438e335d697a321890e8c3066e95b4dd2999a47e78f82e2f238",
+      "issue_ids_in_broad_profile": [],
+      "issue_collected_in_broad_profile": false,
+      "skipped_or_xfailed_events": [
+        {
+          "nodeid": "test/test_pgen2.py::test_async_var",
+          "when": "call",
+          "outcome": "skipped",
+          "duration": 0.00014937300056772074
+        }
+      ]
+    },
+    {
+      "case": "mdutils-toc-punctuation",
+      "evidence": "results/screening/expanded-broad-v2/mdutils-toc-punctuation/stabilized_fixed/runs.jsonl.gz",
+      "evidence_sha256": "f7883e9a9c1035571b6b56a66a6868b7f58c06ae5a4f9359998149fb385dc738",
+      "issue_ids_in_broad_profile": [
+        "rr_regression_test.py::test_issue"
+      ],
+      "issue_collected_in_broad_profile": true,
+      "skipped_or_xfailed_events": []
+    },
+    {
+      "case": "mdutils-long-link",
+      "evidence": "results/screening/expanded-broad-v1/mdutils-long-link/stabilized_fixed/runs.jsonl.gz",
+      "evidence_sha256": "9254f58db42309a4124bf0db43fa9cd5462b8e760daab4fca7b9e4efd2006b75",
+      "issue_ids_in_broad_profile": [
+        "rr_regression_test.py::test_issue"
+      ],
+      "issue_collected_in_broad_profile": true,
+      "skipped_or_xfailed_events": []
+    },
+    {
+      "case": "yamicache-expired-value",
+      "evidence": "results/screening/expanded-broad-v2/yamicache-expired-value/stabilized_fixed/runs.jsonl.gz",
+      "evidence_sha256": "00b4119dd38540774afb0bba7741a8566d793ba9fee3a7df6fe90abb75b2de39",
+      "issue_ids_in_broad_profile": [
+        "rr_regression_test.py::test_issue"
+      ],
+      "issue_collected_in_broad_profile": true,
+      "skipped_or_xfailed_events": []
+    },
+    {
+      "case": "engfmt-float-integer",
+      "evidence": "results/screening/expanded-broad-v1/engfmt-float-integer/stabilized_fixed/runs.jsonl.gz",
+      "evidence_sha256": "eafccf0a0eda15829fa95b4d6ab9097bbb3bf731279ad7d6b34a5e620b826c89",
+      "issue_ids_in_broad_profile": [],
+      "issue_collected_in_broad_profile": false,
+      "skipped_or_xfailed_events": []
+    },
+    {
+      "case": "freezegun-stop-alias",
+      "evidence": "results/screening/expanded-broad-v3/freezegun-stop-alias/stabilized_fixed/runs.jsonl.gz",
+      "evidence_sha256": "828038a6378a00ff10589e248fd8f576e0d5036256f3fcb4e5a7cad29be97989",
+      "issue_ids_in_broad_profile": [
+        "rr_regression_test.py::test_issue"
+      ],
+      "issue_collected_in_broad_profile": true,
+      "skipped_or_xfailed_events": [
+        {
+          "nodeid": "tests/test_datetimes.py::test_time_clock",
+          "when": "setup",
+          "outcome": "skipped",
+          "duration": 0.000103207000393013
+        },
+        {
+          "nodeid": "tests/test_datetimes.py::test_date_with_locale",
+          "when": "call",
+          "outcome": "skipped",
+          "duration": 0.0001822480007831473
+        },
+        {
+          "nodeid": "tests/test_datetimes.py::test_maya_datetimes",
+          "when": "call",
+          "outcome": "skipped",
+          "duration": 0.0001663309994910378
+        },
+        {
+          "nodeid": "tests/test_datetimes.py::test_datetime_with_locale",
+          "when": "call",
+          "outcome": "skipped",
+          "duration": 0.00011770699984481325
+        },
+        {
+          "nodeid": "tests/test_datetimes.py::Tester::test_class_decorator_skips_callable_object_py2",
+          "when": "call",
+          "outcome": "skipped",
+          "duration": 0.0034577070000523236
+        },
+        {
+          "nodeid": "tests/test_datetimes.py::test_datetime_in_timezone",
+          "when": "setup",
+          "outcome": "skipped",
+          "duration": 7.983300019986928e-05
+        },
+        {
+          "nodeid": "tests/test_ticking.py::test_ticking_time_clock",
+          "when": "setup",
+          "outcome": "skipped",
+          "duration": 9.983199925045483e-05
+        }
+      ]
+    }
+  ]
+}

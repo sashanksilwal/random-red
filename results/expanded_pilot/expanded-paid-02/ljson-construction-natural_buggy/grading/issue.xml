@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.025" timestamp="2026-10-31T00:09:16.550134" hostname="c0040b545dc8"><testcase classname="rr_regression_test" name="test_construct_slapdash_memory_table" time="0.006"><failure message="TypeError: Can't instantiate abstract class Table with abstract methods open, split">def test_construct_slapdash_memory_table():
+        from ljson.slapdash.mem import Table
+        from ljson.slapdash.generic import SlapdashHeader
+&gt;       table = Table(SlapdashHeader({}), [{"name": "example"}])
+E       TypeError: Can't instantiate abstract class Table with abstract methods open, split
+
+rr_regression_test.py:4: TypeError</failure></testcase></testsuite></testsuites>

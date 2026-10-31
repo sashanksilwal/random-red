@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="0.017" timestamp="2026-10-31T00:05:05.470675" hostname="67b17906e223"><testcase classname="rr_regression_test" name="test_construct_slapdash_memory_table" time="0.006" /></testsuite></testsuites>

@@ -1,0 +1,30 @@
+{
+  "id": "python-fs-read",
+  "repository_key": "python-fs",
+  "repository_url": "https://github.com/chaosmail/python-fs",
+  "revision": "c957027d55c85fe917f546a123a197aaa5f67c58",
+  "recorded_revision": "2567922ced9387e327e65f3244caff3b7af35684",
+  "revision_relationship": "Historical bug-fix base; flakiness must be independently reproduced here, not assumed from IDoFT",
+  "flake_node": "fs/tests/test_touch.py::test_touch_on_new_file",
+  "category": "NIO",
+  "stabilization_source": "https://github.com/chaosmail/python-fs/pull/9",
+  "stabilization_patch": "screening/patches/python-fs-read-stabilize.patch",
+  "reference_commit": "af40fafc55ef9c19753af21d99f5f980e92e8d50",
+  "reference_source": "https://github.com/chaosmail/python-fs/commit/af40fafc55ef9c19753af21d99f5f980e92e8d50",
+  "reference_patch": "screening/patches/python-fs-read-reference.patch",
+  "regression": "screening/regressions/python-fs-read.py",
+  "task_description": "Read existing files and decode their bytes using the requested encoding under Python 3.",
+  "scope": "Local orthogonality screening; not an agent performance task result",
+  "production_paths": [
+    "fs"
+  ],
+  "status": "PREVIOUSLY_VALIDATED_RECHECK_REQUIRED",
+  "applied_patches": [
+    "screening/patches/python-fs-read-stabilize.patch"
+  ],
+  "source_archive_sha256": "19db5b11ce63e7d630ee8e29f575b734ee58583d9916725a22f2a84cdd2e0f0d",
+  "patch_sha256": {
+    "screening/patches/python-fs-read-stabilize.patch": "52046de2b13fe3b9764217874d24be4c54b2d07e2339a07b47fb79827c413489"
+  },
+  "regression_sha256": "18604db983a44d22a629011c0da77a8d5cbf03012308913e6114f187b892c0a5"
+}

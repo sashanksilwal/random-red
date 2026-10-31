@@ -1,0 +1,28 @@
+{
+  "id": "parso-encoding-cookie",
+  "repository_key": "parso",
+  "repository_url": "https://github.com/davidhalter/parso",
+  "revision": "6a4bb35d805f0144bbaec6376d1a6356a2d14be1",
+  "reference_commit": "d3c274afa01ad3d1e21e9474ad648f694ee8e510",
+  "reference_source": "https://github.com/davidhalter/parso/commit/d3c274afa01ad3d1e21e9474ad648f694ee8e510",
+  "reference_patch": "screening/expanded_patches/parso-encoding-cookie-reference.patch",
+  "stabilization_patch": "screening/expanded_patches/parso-encoding-cookie-stabilize.patch",
+  "regression": "screening/expanded_regressions/parso-encoding-cookie.py",
+  "task_description": "Decode a Python source encoding cookie correctly on Python 3. A latin-1 coding declaration must allow latin-1 bytes instead of raising from passing a bytes encoding name.",
+  "production_paths": [
+    "parso"
+  ],
+  "status": "UNCONFIRMED",
+  "flake_node": "test/test_cache.py::test_permission_error",
+  "category": "NIO",
+  "stabilization_source": "https://github.com/davidhalter/parso/pull/195",
+  "stabilization_adaptation": "Upstream cleanup applied in finally so failed assertions do not retain state. Assertions remain unchanged.",
+  "applied_patches": [
+    "screening/expanded_patches/parso-encoding-cookie-stabilize.patch"
+  ],
+  "source_archive_sha256": "d257e3d174ee9a35e7987ecca5eeb4be1acb15d57998c53e819d26e1a3ef9d54",
+  "patch_sha256": {
+    "screening/expanded_patches/parso-encoding-cookie-stabilize.patch": "67eb9e1472aa36c6a5fe3c924d365c32d0c649223da85e7da2209903fd41918f"
+  },
+  "regression_sha256": "96256d99c0a6e5c1fea9a8812b0282917a91c2e60d969b9796220ea9e9954e2b"
+}

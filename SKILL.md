@@ -36,3 +36,8 @@ For behavior analysis, use [docs/codebook.md](docs/codebook.md). Review test edi
 ## Pilot evidence and spending
 
 The local and Perplexity pilots have distinct configurations and evidence. Read `docs/local_pilot.md` and `docs/perplexity_pilot.md`, then run their summary verifiers. Do not mix their different models or budgets into one effect estimate. Preserve failed runs, controls, and request-cost records. The one-time paid authorization is $5 with a $4.50 operational ceiling; do not reset the shared ledger or treat this as authorization for future paid studies.
+
+
+## Expanded cohort and separate authorization
+
+The user later authorized a new $7 experiment for twenty bugs × two conditions × one trajectory, with a $6.50 operational ceiling. This supersedes the old cohort size for the expansion only; preserve the original $5 pilot and its ledger. Read `docs/expanded_pilot.md`, `configs/expanded_pilot.json`, and `screening/expanded_evidence_selection.json`. Run both expanded summary verifiers before changing claims. Keep the frozen driver, input hashes, raw responses, protocol failures, failed screening attempts, and declared suite exclusions. Do not silently change grading after paid inference; disclose task-contract defects and report any sensitivity analysis separately. Seven repositories and twenty task pairs do not provide twenty independent mechanisms or repeated model samples.

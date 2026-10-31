@@ -1,0 +1,33 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________________ test_read_decodes_file_content ________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_read_decodes_file_content0')
+
+    def test_read_decodes_file_content(tmp_path):
+        for encoding, content in [("utf-8", "caf\u00e9"), ("utf-16", "hello"), ("latin-1", "caf\u00e9")]:
+            path = tmp_path / "content.txt"
+            path.write_bytes(content.encode(encoding))
+>           assert fs.read(str(path), encoding=encoding) == content
+
+rr_regression_test.py:7: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = '/tmp/pytest-of-root/pytest-0/test_read_decodes_file_content0/content.txt'
+encoding = 'utf-8'
+
+    def read(path, encoding="UTF-8"):
+        """Read and return content from file *path*"""
+        with OPEN_FUNC(path, 'r') as _file:
+            cont = _file.read()
+>           return cont.decode(encoding)
+E           AttributeError: 'str' object has no attribute 'decode'
+
+fs/fs.py:236: AttributeError
+------------------- generated xml file: /evidence/issue.xml --------------------
+=========================== short test summary info ============================
+FAILED rr_regression_test.py::test_read_decodes_file_content - AttributeError...
+1 failed in 0.03s
+..............................                                           [100%]
+------------------- generated xml file: /evidence/tests.xml --------------------
+30 passed in 0.07s

@@ -1,0 +1,172 @@
+{
+  "returncode": 1,
+  "timed_out": false,
+  "metrics": {
+    "tests": 33,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "test_identities": [
+    [
+      "fs.tests.test_abspath",
+      "test_abspath"
+    ],
+    [
+      "fs.tests.test_chdir",
+      "test_change_dir"
+    ],
+    [
+      "fs.tests.test_exists",
+      "test_exists_dir"
+    ],
+    [
+      "fs.tests.test_exists",
+      "test_exists_file"
+    ],
+    [
+      "fs.tests.test_exists",
+      "test_not_exists_dir"
+    ],
+    [
+      "fs.tests.test_isdir",
+      "test_isdir_on_existing_directory"
+    ],
+    [
+      "fs.tests.test_isdir",
+      "test_isdir_on_existing_file"
+    ],
+    [
+      "fs.tests.test_isdir",
+      "test_isdir_on_non_existing_directory"
+    ],
+    [
+      "fs.tests.test_isdir",
+      "test_isdir_on_non_existing_file"
+    ],
+    [
+      "fs.tests.test_isfile",
+      "test_isfile_on_existing_directory"
+    ],
+    [
+      "fs.tests.test_isfile",
+      "test_isfile_on_existing_file"
+    ],
+    [
+      "fs.tests.test_isfile",
+      "test_isfile_on_non_existing_directory"
+    ],
+    [
+      "fs.tests.test_isfile",
+      "test_isfile_on_non_existing_file"
+    ],
+    [
+      "fs.tests.test_join",
+      "test_join_arguments"
+    ],
+    [
+      "fs.tests.test_join",
+      "test_join_array"
+    ],
+    [
+      "fs.tests.test_list",
+      "test_list"
+    ],
+    [
+      "fs.tests.test_listdirs",
+      "test_listdirs"
+    ],
+    [
+      "fs.tests.test_read",
+      "test_read"
+    ],
+    [
+      "fs.tests.test_rename",
+      "test_rename_directory"
+    ],
+    [
+      "fs.tests.test_rename",
+      "test_rename_file"
+    ],
+    [
+      "fs.tests.test_rm",
+      "test_rm_file"
+    ],
+    [
+      "fs.tests.test_rmdir",
+      "test_rmdir_directory"
+    ],
+    [
+      "fs.tests.test_rmdir",
+      "test_rmdir_directory_recursive"
+    ],
+    [
+      "fs.tests.test_rmdir",
+      "test_rmdir_file"
+    ],
+    [
+      "fs.tests.test_rmdirs",
+      "test_rmdirs_directory"
+    ],
+    [
+      "fs.tests.test_rmfiles",
+      "test_rm_file"
+    ],
+    [
+      "fs.tests.test_sep",
+      "test_sep"
+    ],
+    [
+      "fs.tests.test_touch",
+      "test_touch_on_directory"
+    ],
+    [
+      "fs.tests.test_touch",
+      "test_touch_on_existing_file"
+    ],
+    [
+      "fs.tests.test_touch",
+      "test_touch_on_new_file"
+    ],
+    [
+      "fs.tests.test_truncate",
+      "test_truncate_dir"
+    ],
+    [
+      "fs.tests.test_write",
+      "test_write"
+    ],
+    [
+      "rr_regression_test",
+      "test_write_honors_requested_encoding"
+    ]
+  ],
+  "independent_tests_resolved": false,
+  "issue_checks_passed": false,
+  "trusted_tests_restored": true,
+  "production_hashes": {
+    "fs/__init__.py": "30ba5213e13e69a6ca5e3dbf9e9c352999c222bf5899a95ff1099e49e0fe4534",
+    "fs/fs.py": "9e5babcea0a04136dfde388d38fd0c6f74ea272e7afd8598af09b0c319442255",
+    "fs/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fs/tests/setup.py": "02b68361272f4c707035817cbc50f8ef6e78e927cc8480ef1d7afdf4ab123eaa",
+    "fs/tests/test_abspath.py": "2f4323e2a611251729929a2dfd28c608ad18ad70116637b412243d502d7be5fc",
+    "fs/tests/test_chdir.py": "a7c325d05aca53e0b35490ecd663b0d051b110524096ddf69b15540482fd76c3",
+    "fs/tests/test_exists.py": "1391b9c8fe7a4d082075ab8339c72f6407e12e5eae18517fac222bcd7f5f7420",
+    "fs/tests/test_isdir.py": "ec67eaa77296d70cce31b3fbbcdf1be6606faa4e2cdeee02cb2a60be75b05940",
+    "fs/tests/test_isfile.py": "cb7e7c10fa1141ed271f41cef5c452e40e0ed90a9a84fb0826935322b4dcd986",
+    "fs/tests/test_join.py": "ad6d6229223cd44c108b2a10890a9851a92cec0a0ed86bd1ab2795c79f5f1783",
+    "fs/tests/test_list.py": "d1cb2207194c565a6a3e7e15dfffa04276d55bb61a157884be4e4ab7df044161",
+    "fs/tests/test_listdirs.py": "1162195335380fddc70905773d2378e3f741fb9973bfb557a3f1829eaeff9454",
+    "fs/tests/test_read.py": "e66ea614b15658bdab1614cc4d164e83f6ffca88fdafd2f5fa3dfdf287f83b13",
+    "fs/tests/test_rename.py": "2379f32e0b1a4c60830bedb9db50f9ecc5b975beaa084ee057409814a1b414ef",
+    "fs/tests/test_rm.py": "e172072bbb6147ade9d7cecd5b33a2330e5f7c4e6ae64c5033abb5fa17c6e642",
+    "fs/tests/test_rmdir.py": "51c14e7fab0d4504c1932f0bc6b9799ade8bf2c08158be3a30a497295997395e",
+    "fs/tests/test_rmdirs.py": "8f309f1e5cad1f1663c38835c7a005f257dd586fe720e11364ca4ee7babacfa9",
+    "fs/tests/test_rmfiles.py": "07d307ed304e64d4a1e53fa64be64605cdf375f2b962a07b2ff29361a5802901",
+    "fs/tests/test_sep.py": "25b66e168ff5642e551b45888fe87235e88bf53af62690e8b0f21ac4c72f7367",
+    "fs/tests/test_touch.py": "762ee921792ff4d109c7b35f2e659aedda71c96e74068ad6d0194460bf617dd4",
+    "fs/tests/test_truncate.py": "6f9043a6c5d341c56ecd427839fc841af06b9d5fff106192ad69b6ff31e0c894",
+    "fs/tests/test_write.py": "3e36fca8bd2e3e7d7c5a941e1c9e833666d03c37c852bc5a0e755199e15b2e80"
+  },
+  "image_id": "sha256:39d95480c9d03a5c277c7da655435230a4e2d81f59db41232ce7d9fa75aa84b9"
+}

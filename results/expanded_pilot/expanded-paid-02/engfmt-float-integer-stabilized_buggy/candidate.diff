@@ -1,0 +1,11 @@
+--- a/engfmt.py
++++ b/engfmt.py
+@@ -569,7 +569,7 @@
+             return self.to_eng()
+ 
+     def __float__(self):
+-        return self.to_float()
++        return float(self.to_float())
+ 
+ 
+ # Shortcut functions {{{1

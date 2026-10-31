@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.078" timestamp="2026-10-31T00:05:27.673419" hostname="9efb8ff5b10e"><testcase classname="rr_regression_test" name="test_issue" time="0.024"><failure message="assert []&#10; +  where [] = errors(&quot;f'{1=!b}'&quot;)">def test_issue():
+&gt;       assert errors("f'{1=!b}'")
+E       assert []
+E        +  where [] = errors("f'{1=!b}'")
+
+rr_regression_test.py:8: AssertionError</failure></testcase></testsuite></testsuites>

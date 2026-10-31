@@ -10,3 +10,9 @@ results/local_pilot/** -text -whitespace
 results/perplexity_pilot/** -text -whitespace
 # Matplotlib's generated SVG paths contain insignificant trailing spaces.
 midpoint/figures/*.svg -whitespace
+
+# Expanded evidence and historical patches retain their exact bytes.
+results/expanded_pilot/** -text -whitespace
+screening/expanded_patches/** -text -whitespace
+screening/licenses/** -text -whitespace
+results/expanded_grading_audit/** -text -whitespace

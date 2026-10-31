@@ -18,3 +18,12 @@ Python and test dependencies are installed into local environments or Docker ima
 The local inference pilot uses Qwen2.5-Coder 7B Instruct through Ollama. Model weights remain outside Git in ignored local storage; see the [model card](https://ollama.com/library/qwen2.5-coder:7b-instruct-q4_K_M) and its Apache 2.0 license. Candidate source excerpts in pilot evidence originate from the already-attributed ljson repository. The workflow figure is original; ACM papers influenced its visual structure and are credited in `docs/figure_design.md`.
 
 The workflow and order-result plotting scripts include the typography, palette, and export baseline code from [academic-figure-skill](https://github.com/TingxiYu/academic-figure-skill), revision `1df9940dd01ac939f072b12fe28d6353b79b90f9`, under Apache 2.0. Its license is retained in `docs/licenses/academic-figure-skill-Apache-2.0.txt`; custom workflow geometry and semantic colors are project modifications. PaperBanana's design guidance is credited separately in `docs/figure_design.md`; its implementation code is not redistributed here.
+
+The expanded cohort adds historical patches and candidate-source excerpts from:
+
+- [mdutils](https://github.com/didix21/mdutils): Dídac Coll and contributors, MIT. Both Markdown reference fixes, the common TOC expectation correction, and local working-directory cleanup are identified in `screening/expanded_candidates.json`.
+- [yamicache](https://github.com/mtik00/yamicache): Timothy McFadden and contributors, MIT. The cache-expiration reference fix is upstream; test cleanup is separately recorded.
+- [engfmt](https://github.com/KenKundert/engfmt): Ken Kundert and contributors, GPL v3. The original license applies to redistributed source excerpts and modified candidate files; this repository does not relicense them.
+- [Freezegun](https://github.com/spulec/freezegun): Steve Pulec and contributors, Apache 2.0. The reference repair and adapted module-state cleanup are separately recorded.
+
+Byte-preserved licenses, revisions, source URLs, and SHA-256 hashes are in `screening/expanded_licenses.json` and `screening/licenses/`. Additional Parso fixes remain covered by the existing MIT attribution; their full upstream reference revisions are in the expanded manifest. Raw source clones remain local and ignored.

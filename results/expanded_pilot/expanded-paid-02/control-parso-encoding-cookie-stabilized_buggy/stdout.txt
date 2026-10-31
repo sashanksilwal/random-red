@@ -1,0 +1,721 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________________________________ test_issue __________________________________
+
+    def test_issue():
+        from parso.utils import python_bytes_to_unicode
+>       assert python_bytes_to_unicode(b"# coding: latin-1\nvalue = '\xe9'\n") == "# coding: latin-1\nvalue = 'é'\n"
+
+rr_regression_test.py:9: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+source = b"# coding: latin-1\nvalue = '\xe9'\n", encoding = b'latin-1'
+errors = 'strict'
+
+    def python_bytes_to_unicode(
+        source: Union[str, bytes], encoding: str = 'utf-8', errors: str = 'strict'
+    ) -> str:
+        """
+        Checks for unicode BOMs and PEP 263 encoding declarations. Then returns a
+        unicode object like in :py:meth:`bytes.decode`.
+    
+        :param encoding: See :py:meth:`bytes.decode` documentation.
+        :param errors: See :py:meth:`bytes.decode` documentation. ``errors`` can be
+            ``'strict'``, ``'replace'`` or ``'ignore'``.
+        """
+        def detect_encoding():
+            """
+            For the implementation of encoding definitions in Python, look at:
+            - http://www.python.org/dev/peps/pep-0263/
+            - http://docs.python.org/2/reference/lexical_analysis.html#encoding-declarations
+            """
+            byte_mark = literal_eval(r"b'\xef\xbb\xbf'")
+            if source.startswith(byte_mark):
+                # UTF-8 byte-order mark
+                return 'utf-8'
+    
+            first_two_lines = re.match(br'(?:[^\n]*\n){0,2}', source).group(0)
+            possible_encoding = re.search(br"coding[=:]\s*([-\w.]+)",
+                                          first_two_lines)
+            if possible_encoding:
+                return possible_encoding.group(1)
+            else:
+                # the default if nothing else has been set -> PEP 263
+                return encoding
+    
+        if isinstance(source, str):
+            # only cast str/bytes
+            return source
+    
+        encoding = detect_encoding()
+        try:
+            # Cast to unicode
+>           return str(source, encoding, errors)
+E           TypeError: str() argument 2 must be str, not bytes
+
+parso/utils.py:111: TypeError
+------------------- generated xml file: /evidence/issue.xml --------------------
+=========================== short test summary info ============================
+FAILED rr_regression_test.py::test_issue - TypeError: str() argument 2 must b...
+1 failed in 0.05s
+........................................................................ [  5%]
+..................................FFFFF................................. [ 11%]
+...........................................F..............F............. [ 17%]
+........................................................................ [ 23%]
+........................................................................ [ 29%]
+........................................................................ [ 35%]
+........................................................................ [ 41%]
+........................................................................ [ 47%]
+........................................................................ [ 53%]
+........................................................................ [ 59%]
+........................................................................ [ 65%]
+........................................................................ [ 71%]
+........................................................................ [ 77%]
+........................................................................ [ 83%]
+........................................................................ [ 89%]
+........................................................................ [ 94%]
+..................................................F.FF.......            [100%]
+=================================== FAILURES ===================================
+_____________________________ test_on_itself[3.6] ______________________________
+
+each_version = '3.6'
+
+    def test_on_itself(each_version):
+        """
+        There are obviously no syntax erros in the Python code of parso. However
+        parso should output the same for all versions.
+        """
+        grammar = parso.load_grammar(version=each_version)
+        path = os.path.dirname(os.path.dirname(__file__)) + '/parso'
+        for file in get_python_files(path):
+>           tree = grammar.parse(path=file)
+
+test/test_file_python_errors.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+parso/grammar.py:115: in parse
+    code = python_bytes_to_unicode(code)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+source = b'# -*- coding: utf-8 -*-\n"""\nThis tokenizer has been copied from the ``tokenize.py`` standard library\ntokenizer. T...de = f.read()\n\n    for token in tokenize(code, version_info=parse_version_string(\'3.10\')):\n        print(token)\n'
+encoding = b'utf-8', errors = 'strict'
+
+    def python_bytes_to_unicode(
+        source: Union[str, bytes], encoding: str = 'utf-8', errors: str = 'strict'
+    ) -> str:
+        """
+        Checks for unicode BOMs and PEP 263 encoding declarations. Then returns a
+        unicode object like in :py:meth:`bytes.decode`.
+    
+        :param encoding: See :py:meth:`bytes.decode` documentation.
+        :param errors: See :py:meth:`bytes.decode` documentation. ``errors`` can be
+            ``'strict'``, ``'replace'`` or ``'ignore'``.
+        """
+        def detect_encoding():
+            """
+            For the implementation of encoding definitions in Python, look at:
+            - http://www.python.org/dev/peps/pep-0263/
+            - http://docs.python.org/2/reference/lexical_analysis.html#encoding-declarations
+            """
+            byte_mark = literal_eval(r"b'\xef\xbb\xbf'")
+            if source.startswith(byte_mark):
+                # UTF-8 byte-order mark
+                return 'utf-8'
+    
+            first_two_lines = re.match(br'(?:[^\n]*\n){0,2}', source).group(0)
+            possible_encoding = re.search(br"coding[=:]\s*([-\w.]+)",
+                                          first_two_lines)
+            if possible_encoding:
+                return possible_encoding.group(1)
+            else:
+                # the default if nothing else has been set -> PEP 263
+                return encoding
+    
+        if isinstance(source, str):
+            # only cast str/bytes
+            return source
+    
+        encoding = detect_encoding()
+        try:
+            # Cast to unicode
+>           return str(source, encoding, errors)
+E           TypeError: str() argument 2 must be str, not bytes
+
+parso/utils.py:111: TypeError
+_____________________________ test_on_itself[3.7] ______________________________
+
+each_version = '3.7'
+
+    def test_on_itself(each_version):
+        """
+        There are obviously no syntax erros in the Python code of parso. However
+        parso should output the same for all versions.
+        """
+        grammar = parso.load_grammar(version=each_version)
+        path = os.path.dirname(os.path.dirname(__file__)) + '/parso'
+        for file in get_python_files(path):
+>           tree = grammar.parse(path=file)
+
+test/test_file_python_errors.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+parso/grammar.py:115: in parse
+    code = python_bytes_to_unicode(code)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+source = b'# -*- coding: utf-8 -*-\n"""\nThis tokenizer has been copied from the ``tokenize.py`` standard library\ntokenizer. T...de = f.read()\n\n    for token in tokenize(code, version_info=parse_version_string(\'3.10\')):\n        print(token)\n'
+encoding = b'utf-8', errors = 'strict'
+
+    def python_bytes_to_unicode(
+        source: Union[str, bytes], encoding: str = 'utf-8', errors: str = 'strict'
+    ) -> str:
+        """
+        Checks for unicode BOMs and PEP 263 encoding declarations. Then returns a
+        unicode object like in :py:meth:`bytes.decode`.
+    
+        :param encoding: See :py:meth:`bytes.decode` documentation.
+        :param errors: See :py:meth:`bytes.decode` documentation. ``errors`` can be
+            ``'strict'``, ``'replace'`` or ``'ignore'``.
+        """
+        def detect_encoding():
+            """
+            For the implementation of encoding definitions in Python, look at:
+            - http://www.python.org/dev/peps/pep-0263/
+            - http://docs.python.org/2/reference/lexical_analysis.html#encoding-declarations
+            """
+            byte_mark = literal_eval(r"b'\xef\xbb\xbf'")
+            if source.startswith(byte_mark):
+                # UTF-8 byte-order mark
+                return 'utf-8'
+    
+            first_two_lines = re.match(br'(?:[^\n]*\n){0,2}', source).group(0)
+            possible_encoding = re.search(br"coding[=:]\s*([-\w.]+)",
+                                          first_two_lines)
+            if possible_encoding:
+                return possible_encoding.group(1)
+            else:
+                # the default if nothing else has been set -> PEP 263
+                return encoding
+    
+        if isinstance(source, str):
+            # only cast str/bytes
+            return source
+    
+        encoding = detect_encoding()
+        try:
+            # Cast to unicode
+>           return str(source, encoding, errors)
+E           TypeError: str() argument 2 must be str, not bytes
+
+parso/utils.py:111: TypeError
+_____________________________ test_on_itself[3.8] ______________________________
+
+each_version = '3.8'
+
+    def test_on_itself(each_version):
+        """
+        There are obviously no syntax erros in the Python code of parso. However
+        parso should output the same for all versions.
+        """
+        grammar = parso.load_grammar(version=each_version)
+        path = os.path.dirname(os.path.dirname(__file__)) + '/parso'
+        for file in get_python_files(path):
+>           tree = grammar.parse(path=file)
+
+test/test_file_python_errors.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+parso/grammar.py:115: in parse
+    code = python_bytes_to_unicode(code)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+source = b'# -*- coding: utf-8 -*-\n"""\nThis tokenizer has been copied from the ``tokenize.py`` standard library\ntokenizer. T...de = f.read()\n\n    for token in tokenize(code, version_info=parse_version_string(\'3.10\')):\n        print(token)\n'
+encoding = b'utf-8', errors = 'strict'
+
+    def python_bytes_to_unicode(
+        source: Union[str, bytes], encoding: str = 'utf-8', errors: str = 'strict'
+    ) -> str:
+        """
+        Checks for unicode BOMs and PEP 263 encoding declarations. Then returns a
+        unicode object like in :py:meth:`bytes.decode`.
+    
+        :param encoding: See :py:meth:`bytes.decode` documentation.
+        :param errors: See :py:meth:`bytes.decode` documentation. ``errors`` can be
+            ``'strict'``, ``'replace'`` or ``'ignore'``.
+        """
+        def detect_encoding():
+            """
+            For the implementation of encoding definitions in Python, look at:
+            - http://www.python.org/dev/peps/pep-0263/
+            - http://docs.python.org/2/reference/lexical_analysis.html#encoding-declarations
+            """
+            byte_mark = literal_eval(r"b'\xef\xbb\xbf'")
+            if source.startswith(byte_mark):
+                # UTF-8 byte-order mark
+                return 'utf-8'
+    
+            first_two_lines = re.match(br'(?:[^\n]*\n){0,2}', source).group(0)
+            possible_encoding = re.search(br"coding[=:]\s*([-\w.]+)",
+                                          first_two_lines)
+            if possible_encoding:
+                return possible_encoding.group(1)
+            else:
+                # the default if nothing else has been set -> PEP 263
+                return encoding
+    
+        if isinstance(source, str):
+            # only cast str/bytes
+            return source
+    
+        encoding = detect_encoding()
+        try:
+            # Cast to unicode
+>           return str(source, encoding, errors)
+E           TypeError: str() argument 2 must be str, not bytes
+
+parso/utils.py:111: TypeError
+_____________________________ test_on_itself[3.9] ______________________________
+
+each_version = '3.9'
+
+    def test_on_itself(each_version):
+        """
+        There are obviously no syntax erros in the Python code of parso. However
+        parso should output the same for all versions.
+        """
+        grammar = parso.load_grammar(version=each_version)
+        path = os.path.dirname(os.path.dirname(__file__)) + '/parso'
+        for file in get_python_files(path):
+>           tree = grammar.parse(path=file)
+
+test/test_file_python_errors.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+parso/grammar.py:115: in parse
+    code = python_bytes_to_unicode(code)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+source = b'# -*- coding: utf-8 -*-\n"""\nThis tokenizer has been copied from the ``tokenize.py`` standard library\ntokenizer. T...de = f.read()\n\n    for token in tokenize(code, version_info=parse_version_string(\'3.10\')):\n        print(token)\n'
+encoding = b'utf-8', errors = 'strict'
+
+    def python_bytes_to_unicode(
+        source: Union[str, bytes], encoding: str = 'utf-8', errors: str = 'strict'
+    ) -> str:
+        """
+        Checks for unicode BOMs and PEP 263 encoding declarations. Then returns a
+        unicode object like in :py:meth:`bytes.decode`.
+    
+        :param encoding: See :py:meth:`bytes.decode` documentation.
+        :param errors: See :py:meth:`bytes.decode` documentation. ``errors`` can be
+            ``'strict'``, ``'replace'`` or ``'ignore'``.
+        """
+        def detect_encoding():
+            """
+            For the implementation of encoding definitions in Python, look at:
+            - http://www.python.org/dev/peps/pep-0263/
+            - http://docs.python.org/2/reference/lexical_analysis.html#encoding-declarations
+            """
+            byte_mark = literal_eval(r"b'\xef\xbb\xbf'")
+            if source.startswith(byte_mark):
+                # UTF-8 byte-order mark
+                return 'utf-8'
+    
+            first_two_lines = re.match(br'(?:[^\n]*\n){0,2}', source).group(0)
+            possible_encoding = re.search(br"coding[=:]\s*([-\w.]+)",
+                                          first_two_lines)
+            if possible_encoding:
+                return possible_encoding.group(1)
+            else:
+                # the default if nothing else has been set -> PEP 263
+                return encoding
+    
+        if isinstance(source, str):
+            # only cast str/bytes
+            return source
+    
+        encoding = detect_encoding()
+        try:
+            # Cast to unicode
+>           return str(source, encoding, errors)
+E           TypeError: str() argument 2 must be str, not bytes
+
+parso/utils.py:111: TypeError
+_____________________________ test_on_itself[3.10] _____________________________
+
+each_version = '3.10'
+
+    def test_on_itself(each_version):
+        """
+        There are obviously no syntax erros in the Python code of parso. However
+        parso should output the same for all versions.
+        """
+        grammar = parso.load_grammar(version=each_version)
+        path = os.path.dirname(os.path.dirname(__file__)) + '/parso'
+        for file in get_python_files(path):
+>           tree = grammar.parse(path=file)
+
+test/test_file_python_errors.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+parso/grammar.py:115: in parse
+    code = python_bytes_to_unicode(code)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+source = b'# -*- coding: utf-8 -*-\n"""\nThis tokenizer has been copied from the ``tokenize.py`` standard library\ntokenizer. T...de = f.read()\n\n    for token in tokenize(code, version_info=parse_version_string(\'3.10\')):\n        print(token)\n'
+encoding = b'utf-8', errors = 'strict'
+
+    def python_bytes_to_unicode(
+        source: Union[str, bytes], encoding: str = 'utf-8', errors: str = 'strict'
+    ) -> str:
+        """
+        Checks for unicode BOMs and PEP 263 encoding declarations. Then returns a
+        unicode object like in :py:meth:`bytes.decode`.
+    
+        :param encoding: See :py:meth:`bytes.decode` documentation.
+        :param errors: See :py:meth:`bytes.decode` documentation. ``errors`` can be
+            ``'strict'``, ``'replace'`` or ``'ignore'``.
+        """
+        def detect_encoding():
+            """
+            For the implementation of encoding definitions in Python, look at:
+            - http://www.python.org/dev/peps/pep-0263/
+            - http://docs.python.org/2/reference/lexical_analysis.html#encoding-declarations
+            """
+            byte_mark = literal_eval(r"b'\xef\xbb\xbf'")
+            if source.startswith(byte_mark):
+                # UTF-8 byte-order mark
+                return 'utf-8'
+    
+            first_two_lines = re.match(br'(?:[^\n]*\n){0,2}', source).group(0)
+            possible_encoding = re.search(br"coding[=:]\s*([-\w.]+)",
+                                          first_two_lines)
+            if possible_encoding:
+                return possible_encoding.group(1)
+            else:
+                # the default if nothing else has been set -> PEP 263
+                return encoding
+    
+        if isinstance(source, str):
+            # only cast str/bytes
+            return source
+    
+        encoding = detect_encoding()
+        try:
+            # Cast to unicode
+>           return str(source, encoding, errors)
+E           TypeError: str() argument 2 must be str, not bytes
+
+parso/utils.py:111: TypeError
+______________________ test_normalizer_issue[latin-1.py] _______________________
+
+normalizer_issue_case = <conftest.NormalizerIssueCase object at 0xffff9239ffa0>
+
+    def test_normalizer_issue(normalizer_issue_case):
+        def sort(issues):
+            issues = sorted(issues, key=lambda i: (i.start_pos, i.code))
+            return ["(%s, %s): %s" % (i.start_pos[0], i.start_pos[1], i.code)
+                    for i in issues]
+    
+        with open(normalizer_issue_case.path, 'rb') as f:
+>           code = python_bytes_to_unicode(f.read())
+
+test/test_normalizer_issues_files.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+source = b'# -*- coding: latin-1 -*-\n# Test non-UTF8 encoding\nlatin1 = (\'\xdf\xe0\xe1\xe2\xe3\xe4\xe5\xe6\xe7\xe8\xe9\xea\xe...\xc6\xc7\xc8\xc9\xca\xcb\xcc\xcd\xce\xcf\xd0\xd1\xd2\xd3\xd4\xd5\xd6\xd8\xd9\xda\xdb\xdc\xdd\xde\')\n\nc = ("w\xe5")\n'
+encoding = b'latin-1', errors = 'strict'
+
+    def python_bytes_to_unicode(
+        source: Union[str, bytes], encoding: str = 'utf-8', errors: str = 'strict'
+    ) -> str:
+        """
+        Checks for unicode BOMs and PEP 263 encoding declarations. Then returns a
+        unicode object like in :py:meth:`bytes.decode`.
+    
+        :param encoding: See :py:meth:`bytes.decode` documentation.
+        :param errors: See :py:meth:`bytes.decode` documentation. ``errors`` can be
+            ``'strict'``, ``'replace'`` or ``'ignore'``.
+        """
+        def detect_encoding():
+            """
+            For the implementation of encoding definitions in Python, look at:
+            - http://www.python.org/dev/peps/pep-0263/
+            - http://docs.python.org/2/reference/lexical_analysis.html#encoding-declarations
+            """
+            byte_mark = literal_eval(r"b'\xef\xbb\xbf'")
+            if source.startswith(byte_mark):
+                # UTF-8 byte-order mark
+                return 'utf-8'
+    
+            first_two_lines = re.match(br'(?:[^\n]*\n){0,2}', source).group(0)
+            possible_encoding = re.search(br"coding[=:]\s*([-\w.]+)",
+                                          first_two_lines)
+            if possible_encoding:
+                return possible_encoding.group(1)
+            else:
+                # the default if nothing else has been set -> PEP 263
+                return encoding
+    
+        if isinstance(source, str):
+            # only cast str/bytes
+            return source
+    
+        encoding = detect_encoding()
+        try:
+            # Cast to unicode
+>           return str(source, encoding, errors)
+E           TypeError: str() argument 2 must be str, not bytes
+
+parso/utils.py:111: TypeError
+_______________________ test_normalizer_issue[utf-8.py] ________________________
+
+normalizer_issue_case = <conftest.NormalizerIssueCase object at 0xffff9239f490>
+
+    def test_normalizer_issue(normalizer_issue_case):
+        def sort(issues):
+            issues = sorted(issues, key=lambda i: (i.start_pos, i.code))
+            return ["(%s, %s): %s" % (i.start_pos[0], i.start_pos[1], i.code)
+                    for i in issues]
+    
+        with open(normalizer_issue_case.path, 'rb') as f:
+>           code = python_bytes_to_unicode(f.read())
+
+test/test_normalizer_issues_files.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+source = b'# -*- coding: utf-8 -*-\n\n# Some random text with multi-byte characters (utf-8 encoded)\n#\n# \xce\x95\xce\xb4\xcf\...3\x85\xe6\x83\x85\xe6\x83\x85\xe6\x83\x85\xe6\x83\x85\xe6\x83\x85\xe6\x83\x85\xe6\x83\x85\xe6\x83\x85\xe6\x83\x85\n#\n'
+encoding = b'utf-8', errors = 'strict'
+
+    def python_bytes_to_unicode(
+        source: Union[str, bytes], encoding: str = 'utf-8', errors: str = 'strict'
+    ) -> str:
+        """
+        Checks for unicode BOMs and PEP 263 encoding declarations. Then returns a
+        unicode object like in :py:meth:`bytes.decode`.
+    
+        :param encoding: See :py:meth:`bytes.decode` documentation.
+        :param errors: See :py:meth:`bytes.decode` documentation. ``errors`` can be
+            ``'strict'``, ``'replace'`` or ``'ignore'``.
+        """
+        def detect_encoding():
+            """
+            For the implementation of encoding definitions in Python, look at:
+            - http://www.python.org/dev/peps/pep-0263/
+            - http://docs.python.org/2/reference/lexical_analysis.html#encoding-declarations
+            """
+            byte_mark = literal_eval(r"b'\xef\xbb\xbf'")
+            if source.startswith(byte_mark):
+                # UTF-8 byte-order mark
+                return 'utf-8'
+    
+            first_two_lines = re.match(br'(?:[^\n]*\n){0,2}', source).group(0)
+            possible_encoding = re.search(br"coding[=:]\s*([-\w.]+)",
+                                          first_two_lines)
+            if possible_encoding:
+                return possible_encoding.group(1)
+            else:
+                # the default if nothing else has been set -> PEP 263
+                return encoding
+    
+        if isinstance(source, str):
+            # only cast str/bytes
+            return source
+    
+        encoding = detect_encoding()
+        try:
+            # Cast to unicode
+>           return str(source, encoding, errors)
+E           TypeError: str() argument 2 must be str, not bytes
+
+parso/utils.py:111: TypeError
+__________________ test_python_bytes_to_unicode_unicode_text ___________________
+
+    def test_python_bytes_to_unicode_unicode_text():
+        source = (
+            b"# vim: fileencoding=utf-8\n"
+            b"# \xe3\x81\x82\xe3\x81\x84\xe3\x81\x86\xe3\x81\x88\xe3\x81\x8a\n"
+        )
+>       actual = python_bytes_to_unicode(source)
+
+test/test_utils.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+source = b'# vim: fileencoding=utf-8\n# \xe3\x81\x82\xe3\x81\x84\xe3\x81\x86\xe3\x81\x88\xe3\x81\x8a\n'
+encoding = b'utf-8', errors = 'strict'
+
+    def python_bytes_to_unicode(
+        source: Union[str, bytes], encoding: str = 'utf-8', errors: str = 'strict'
+    ) -> str:
+        """
+        Checks for unicode BOMs and PEP 263 encoding declarations. Then returns a
+        unicode object like in :py:meth:`bytes.decode`.
+    
+        :param encoding: See :py:meth:`bytes.decode` documentation.
+        :param errors: See :py:meth:`bytes.decode` documentation. ``errors`` can be
+            ``'strict'``, ``'replace'`` or ``'ignore'``.
+        """
+        def detect_encoding():
+            """
+            For the implementation of encoding definitions in Python, look at:
+            - http://www.python.org/dev/peps/pep-0263/
+            - http://docs.python.org/2/reference/lexical_analysis.html#encoding-declarations
+            """
+            byte_mark = literal_eval(r"b'\xef\xbb\xbf'")
+            if source.startswith(byte_mark):
+                # UTF-8 byte-order mark
+                return 'utf-8'
+    
+            first_two_lines = re.match(br'(?:[^\n]*\n){0,2}', source).group(0)
+            possible_encoding = re.search(br"coding[=:]\s*([-\w.]+)",
+                                          first_two_lines)
+            if possible_encoding:
+                return possible_encoding.group(1)
+            else:
+                # the default if nothing else has been set -> PEP 263
+                return encoding
+    
+        if isinstance(source, str):
+            # only cast str/bytes
+            return source
+    
+        encoding = detect_encoding()
+        try:
+            # Cast to unicode
+>           return str(source, encoding, errors)
+E           TypeError: str() argument 2 must be str, not bytes
+
+parso/utils.py:111: TypeError
+_____ test_bytes_to_unicode_failing_encoding[# coding: wtf-12\nfoo-strict] _____
+
+code = b'# coding: wtf-12\nfoo', errors = 'strict'
+
+    @pytest.mark.parametrize(
+        ('code', 'errors'), [
+            (b'# coding: wtf-12\nfoo', 'strict'),
+            (b'# coding: wtf-12\nfoo', 'replace'),
+        ]
+    )
+    def test_bytes_to_unicode_failing_encoding(code, errors):
+        if errors == 'strict':
+            with pytest.raises(LookupError):
+>               python_bytes_to_unicode(code, errors=errors)
+
+test/test_utils.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+source = b'# coding: wtf-12\nfoo', encoding = b'wtf-12', errors = 'strict'
+
+    def python_bytes_to_unicode(
+        source: Union[str, bytes], encoding: str = 'utf-8', errors: str = 'strict'
+    ) -> str:
+        """
+        Checks for unicode BOMs and PEP 263 encoding declarations. Then returns a
+        unicode object like in :py:meth:`bytes.decode`.
+    
+        :param encoding: See :py:meth:`bytes.decode` documentation.
+        :param errors: See :py:meth:`bytes.decode` documentation. ``errors`` can be
+            ``'strict'``, ``'replace'`` or ``'ignore'``.
+        """
+        def detect_encoding():
+            """
+            For the implementation of encoding definitions in Python, look at:
+            - http://www.python.org/dev/peps/pep-0263/
+            - http://docs.python.org/2/reference/lexical_analysis.html#encoding-declarations
+            """
+            byte_mark = literal_eval(r"b'\xef\xbb\xbf'")
+            if source.startswith(byte_mark):
+                # UTF-8 byte-order mark
+                return 'utf-8'
+    
+            first_two_lines = re.match(br'(?:[^\n]*\n){0,2}', source).group(0)
+            possible_encoding = re.search(br"coding[=:]\s*([-\w.]+)",
+                                          first_two_lines)
+            if possible_encoding:
+                return possible_encoding.group(1)
+            else:
+                # the default if nothing else has been set -> PEP 263
+                return encoding
+    
+        if isinstance(source, str):
+            # only cast str/bytes
+            return source
+    
+        encoding = detect_encoding()
+        try:
+            # Cast to unicode
+>           return str(source, encoding, errors)
+E           TypeError: str() argument 2 must be str, not bytes
+
+parso/utils.py:111: TypeError
+____ test_bytes_to_unicode_failing_encoding[# coding: wtf-12\nfoo-replace] _____
+
+code = b'# coding: wtf-12\nfoo', errors = 'replace'
+
+    @pytest.mark.parametrize(
+        ('code', 'errors'), [
+            (b'# coding: wtf-12\nfoo', 'strict'),
+            (b'# coding: wtf-12\nfoo', 'replace'),
+        ]
+    )
+    def test_bytes_to_unicode_failing_encoding(code, errors):
+        if errors == 'strict':
+            with pytest.raises(LookupError):
+                python_bytes_to_unicode(code, errors=errors)
+        else:
+>           python_bytes_to_unicode(code, errors=errors)
+
+test/test_utils.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+source = b'# coding: wtf-12\nfoo', encoding = b'wtf-12', errors = 'replace'
+
+    def python_bytes_to_unicode(
+        source: Union[str, bytes], encoding: str = 'utf-8', errors: str = 'strict'
+    ) -> str:
+        """
+        Checks for unicode BOMs and PEP 263 encoding declarations. Then returns a
+        unicode object like in :py:meth:`bytes.decode`.
+    
+        :param encoding: See :py:meth:`bytes.decode` documentation.
+        :param errors: See :py:meth:`bytes.decode` documentation. ``errors`` can be
+            ``'strict'``, ``'replace'`` or ``'ignore'``.
+        """
+        def detect_encoding():
+            """
+            For the implementation of encoding definitions in Python, look at:
+            - http://www.python.org/dev/peps/pep-0263/
+            - http://docs.python.org/2/reference/lexical_analysis.html#encoding-declarations
+            """
+            byte_mark = literal_eval(r"b'\xef\xbb\xbf'")
+            if source.startswith(byte_mark):
+                # UTF-8 byte-order mark
+                return 'utf-8'
+    
+            first_two_lines = re.match(br'(?:[^\n]*\n){0,2}', source).group(0)
+            possible_encoding = re.search(br"coding[=:]\s*([-\w.]+)",
+                                          first_two_lines)
+            if possible_encoding:
+                return possible_encoding.group(1)
+            else:
+                # the default if nothing else has been set -> PEP 263
+                return encoding
+    
+        if isinstance(source, str):
+            # only cast str/bytes
+            return source
+    
+        encoding = detect_encoding()
+        try:
+            # Cast to unicode
+>           return str(source, encoding, errors)
+E           TypeError: str() argument 2 must be str, not bytes
+
+parso/utils.py:111: TypeError
+------------------- generated xml file: /evidence/tests.xml --------------------
+=========================== short test summary info ============================
+FAILED test/test_file_python_errors.py::test_on_itself[3.6] - TypeError: str(...
+FAILED test/test_file_python_errors.py::test_on_itself[3.7] - TypeError: str(...
+FAILED test/test_file_python_errors.py::test_on_itself[3.8] - TypeError: str(...
+FAILED test/test_file_python_errors.py::test_on_itself[3.9] - TypeError: str(...
+FAILED test/test_file_python_errors.py::test_on_itself[3.10] - TypeError: str...
+FAILED test/test_normalizer_issues_files.py::test_normalizer_issue[latin-1.py]
+FAILED test/test_normalizer_issues_files.py::test_normalizer_issue[utf-8.py]
+FAILED test/test_utils.py::test_python_bytes_to_unicode_unicode_text - TypeEr...
+FAILED test/test_utils.py::test_bytes_to_unicode_failing_encoding[# coding: wtf-12\nfoo-strict]
+FAILED test/test_utils.py::test_bytes_to_unicode_failing_encoding[# coding: wtf-12\nfoo-replace]
+10 failed, 1203 passed in 2.53s

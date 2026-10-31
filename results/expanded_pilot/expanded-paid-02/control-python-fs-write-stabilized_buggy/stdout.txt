@@ -1,0 +1,25 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________________ test_write_honors_requested_encoding _____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_write_honors_requested_en0')
+
+    def test_write_honors_requested_encoding(tmp_path):
+        for encoding, content in [("utf-8", "caf\u00e9"), ("utf-16", "hello"), ("latin-1", "caf\u00e9")]:
+            path = tmp_path / "content.txt"
+            fs.write(str(path), content, encoding=encoding)
+>           assert path.read_bytes() == content.encode(encoding)
+E           AssertionError: assert b'hello' == b'\xff\xfeh\x...x00l\x00o\x00'
+E             At index 0 diff: b'h' != b'\xff'
+E             Full diff:
+E             - b'\xff\xfeh\x00e\x00l\x00l\x00o\x00'
+E             + b'hello'
+
+rr_regression_test.py:7: AssertionError
+------------------- generated xml file: /evidence/issue.xml --------------------
+=========================== short test summary info ============================
+FAILED rr_regression_test.py::test_write_honors_requested_encoding - Assertio...
+1 failed in 0.03s
+................................                                         [100%]
+------------------- generated xml file: /evidence/tests.xml --------------------
+32 passed in 0.07s

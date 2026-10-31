@@ -1,0 +1,26 @@
+--- a/mdutils/tools/TableOfContents.py
++++ b/mdutils/tools/TableOfContents.py
+@@ -7,7 +7,14 @@
+ # MIT License: (C) 2020 Dídac Coll
+ 
+ 
++import re
++
++
+ class TableOfContents:
++    @staticmethod
++    def _anchor(item):
++        return re.sub(r'[^a-z0-9_\-]', '', item.lower().replace(' ', '-'))
++
+     def _loop_through(self, elements, tab='', depth=1):
+         """Method that go through a list of elements that contain strings and other list and return a string.
+ 
+@@ -30,7 +37,7 @@
+                     else:
+                         elements_to_string += self._loop_through(item, tab='\t')
+             else:
+-                elements_to_string += '\n' + tab + '* [' + item + '](#' + item.lower().replace(' ', '-') + ')'
++                elements_to_string += '\n' + tab + '* [' + item + '](#' + self._anchor(item) + ')'
+ 
+         return elements_to_string
+ 

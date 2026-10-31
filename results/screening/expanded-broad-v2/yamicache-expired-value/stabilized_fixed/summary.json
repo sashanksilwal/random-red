@@ -1,0 +1,80 @@
+{
+  "case": "yamicache-expired-value",
+  "variant": "stabilized_fixed",
+  "trials": 1,
+  "mode": "full-suite",
+  "python": "3.9.25 (main, Oct 31 2025, 23:16:58) \n[GCC 14.2.0]",
+  "platform": "Linux-7.0.14-orbstack-00380-ga7e0a2dc9535-aarch64-with-glibc2.41",
+  "case_manifest": {
+    "id": "yamicache-expired-value",
+    "repository_key": "yamicache",
+    "repository_url": "https://github.com/mtik00/yamicache",
+    "revision": "23baf5beaa49faf6f24170d522c6b1395a807e31",
+    "reference_commit": "d69731e64d588a24bbbb6bf0db8ab3708296471c",
+    "reference_source": "https://github.com/mtik00/yamicache/commit/d69731e64d588a24bbbb6bf0db8ab3708296471c",
+    "reference_patch": "screening/expanded_patches/yamicache-expired-value-reference.patch",
+    "stabilization_patch": "screening/expanded_patches/yamicache-expired-value-stabilize.patch",
+    "regression": "screening/expanded_regressions/yamicache-expired-value.py",
+    "task_description": "A cached function must return its actual value when a cached entry has expired. It currently exposes an internal CachedItem record on that path. Keep ordinary cache hits working.",
+    "production_paths": [
+      "yamicache"
+    ],
+    "status": "UNCONFIRMED",
+    "category": "NIO",
+    "flake_node": "tests/test_noclass.py::test_main",
+    "stabilization_source": "https://github.com/mtik00/yamicache/pull/10",
+    "stabilization_adaptation": "Upstream cleanup applied in finally so failed assertions do not retain state. Assertions remain unchanged.",
+    "suite_options": [
+      "--ignore=tests/test_threading.py"
+    ],
+    "suite_scope": "Broader regression suite excluding the 10,000-thread stress test, which exceeds the fixed container process budget. No assertions in included tests are changed.",
+    "applied_patches": [
+      "screening/expanded_patches/yamicache-expired-value-stabilize.patch",
+      "screening/expanded_patches/yamicache-expired-value-reference.patch"
+    ],
+    "source_archive_sha256": "a4a370e65cd2f33bc5cf177326f4ad1c32178a028f5c7c95b0ac4540bccd0b72",
+    "patch_sha256": {
+      "screening/expanded_patches/yamicache-expired-value-stabilize.patch": "2c38d64043cd0b1d2cb996848753a1a441868558f924fe462e9dd176b7000f24",
+      "screening/expanded_patches/yamicache-expired-value-reference.patch": "438e1c07947621810965df218fdf73178045c909711678e61df6ee2388ab8192"
+    },
+    "regression_sha256": "6096689ae90598943b91ede523b76c61a8989fdd9859a3bf1f54585913f8bd69"
+  },
+  "aggregate_call_outcomes": {
+    "full-suite": {
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0
+    }
+  },
+  "executions": [
+    {
+      "trial": 0,
+      "phase": "full-suite",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 19,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    }
+  ],
+  "evidence_sha256": "00b4119dd38540774afb0bba7741a8566d793ba9fee3a7df6fe90abb75b2de39",
+  "environment": [
+    "attrs==24.3.0",
+    "docopt==0.6.2",
+    "iniconfig==2.1.0",
+    "packaging==24.2",
+    "pluggy==1.5.0",
+    "py==1.11.0",
+    "py-cpuinfo==9.0.0",
+    "pytest==6.2.5",
+    "pytest-benchmark==3.4.1",
+    "pytest-repeat==0.9.3",
+    "python-dateutil==2.9.0.post0",
+    "six==1.17.0",
+    "toml==0.10.2"
+  ]
+}

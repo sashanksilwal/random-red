@@ -29,3 +29,12 @@ Raw automated findings are retained in `results/figure_qa.json`. The workflow ha
 ## Pilot table (paper)
 
 All eight paid trajectories are reported: two tasks × two test conditions × two repetitions. Resolution means passing the evaluator's restored suite and hidden issue check. Action counts include the initial test and any completion action. There is one project and one shared mechanism. No confidence interval or significance test is reported. These runs are separate from the two shorter local-model trajectories. See `docs/perplexity_pilot.md` and its offline verifier.
+
+
+## Final expanded midpoint PDF
+
+The first workflow vector figure is restored at the user's request. The second visual remains a native ACM test-order table; expanded task outcomes are also a table. The restored workflow still shows the original, identified ljson pilot example, not a claim about every expanded task.
+
+The final report builds to seven pages in the unchanged ACM sigconf template. All seven pages were rendered and visually inspected. The engfmt code expression was rewritten into prose to remove the reported column overlap. The final build has no overfull boxes or unresolved-reference warnings. Workflow labels, captions, result rows and references fit their columns. Earlier superseded builds remain only in ignored temporary rendering files.
+
+Evidence checks pass for the original screening, order experiment, local pilot, original paid pilot, expanded screening and expanded paid pilot. The latter reconciles 474 requests with $6.23181, checks forty pre-inference controls and the subsequent nested-test grading audit, and retains sixteen complete task pairs separately from eight budget-censored scheduled runs. The local unit/integration suite has 24 passing checks.

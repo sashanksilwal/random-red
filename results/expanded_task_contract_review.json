@@ -1,0 +1,28 @@
+{
+  "review_type": "Agent artifact inspection; not independent team annotation",
+  "case": "engfmt-float-integer",
+  "task_description": "Allow float(Quantity(integer)) to return a float for integer input values, including zero and negative values, rather than raising because __float__ returns an int.",
+  "finding": "The issue prompt requests float(Quantity(integer)); the hidden check additionally requires Quantity.to_float() itself to return a float. Both candidates cast the __float__ result and pass that requested behavior, but fail the extra getter assertion. The upstream reference fix changes the getter, so controls did not detect this contract mismatch.",
+  "primary_result_policy": "Preserve the frozen independent test grades unchanged. Report an explicitly labeled sensitivity analysis excluding this one task pair.",
+  "future_action": "Clarify the intended API contract in the prompt and review the issue check before any new evaluation; do not rerun this paid pair under a changed protocol as part of the current frozen batch.",
+  "records": [
+    {
+      "condition": "stabilized_buggy",
+      "frozen_independent_tests_resolved": false,
+      "failing_requirement": "isinstance(quantity.to_float(), float)",
+      "requested_float_conversion_repaired_by_inspection": true,
+      "candidate_file": "results/expanded_pilot/expanded-paid-02/engfmt-float-integer-stabilized_buggy/candidate/engfmt.py",
+      "candidate_sha256": "9cb86aa18b2734234579877d29b09a33e92d362c5b0bee63661d94b61f68ff96",
+      "issue_xml": "results/expanded_pilot/expanded-paid-02/engfmt-float-integer-stabilized_buggy/grading/issue.xml"
+    },
+    {
+      "condition": "natural_buggy",
+      "frozen_independent_tests_resolved": false,
+      "failing_requirement": "isinstance(quantity.to_float(), float)",
+      "requested_float_conversion_repaired_by_inspection": true,
+      "candidate_file": "results/expanded_pilot/expanded-paid-02/engfmt-float-integer-natural_buggy/candidate/engfmt.py",
+      "candidate_sha256": "9cb86aa18b2734234579877d29b09a33e92d362c5b0bee63661d94b61f68ff96",
+      "issue_xml": "results/expanded_pilot/expanded-paid-02/engfmt-float-integer-natural_buggy/grading/issue.xml"
+    }
+  ]
+}

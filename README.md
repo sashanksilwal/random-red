@@ -2,9 +2,9 @@
 
 CS593 project: how coding agents respond to flaky test feedback while repairing a separate deterministic defect.
 
-**Current status (October 30, 2026):** four published natural flaky failures reproduced, six historical bug/flake pairings across three repositories validated over 30 trials per patch combination, and broader suites passing on the stabilized reference-fixed variants. The midpoint report and reproducible evidence are included. Two local-model engineering runs and a separately budgeted paid pilot are recorded; the main comparison remains incomplete.
+**Current status (October 30, 2026):** twenty historical bug/flake pairings across seven repositories pass thirty-trial patch-separation checks (5,280 pytest commands). Six tasks overlap the original cohort and are counted once. The expanded paid pilot has a separate $7 authorization and a $6.50 operational ceiling. It cost $6.23181 and completed sixteen task pairs (32 runs); four other runs were interrupted and four received no model calls. Its results and task-contract limitations are recorded separately from the earlier local and eight-run paid pilots. Warning, rerun, and synthetic-injection comparisons remain unfinished.
 
-The current report presents the workflow and test-order results as native ACM tables. Earlier figure sources and vector files remain in `midpoint/figures/` for later use.
+The current report retains the first workflow figure and presents the test-order results as a native ACM table. Figure sources and vector files remain in `midpoint/figures/`.
 
 ## Report and project documents
 
@@ -15,6 +15,7 @@ The current report presents the workflow and test-order results as native ACM ta
 - [Screening results, protocols, and reproduction commands](docs/screening.md)
 - [Claim-to-evidence map](docs/claim_evidence_map.md)
 - [Local-model pilot](docs/local_pilot.md) and [paid pilot](docs/perplexity_pilot.md)
+- [Expanded cohort and $7 pilot protocol](docs/expanded_pilot.md)
 - [Figure design notes](docs/figure_design.md)
 - [Proposed experiment configuration](configs/study.json)
 - [Repository agent guidance](AGENTS.md) and [reusable workflow skill](SKILL.md)
@@ -33,7 +34,7 @@ python3 -m venv .venv
 .venv/bin/python -m pytest tests -q --junitxml=results/local_tests.xml
 ```
 
-For the current complete local suite, save JUnit output as `results/local_tests.xml`. It contains 22 checks: 14 injection integration checks, four evidence-validation checks, and four pilot spending-boundary checks. The original 14-check artifact is retained separately.
+For the current complete local suite, save JUnit output as `results/local_tests.xml`. It contains 24 checks: 14 injection integration checks, four evidence-validation checks, four original pilot spending-boundary checks, and two expanded-budget checks. The original 14-check artifact is retained separately.
 
 The audit works offline on the checked-in snapshot and verifies SHA-256 hashes before processing. It counts records, projects, categories, and statuses, and emits a deterministic twelve-project shortlist. `results/candidate_screening.csv` is **not** a runnable benchmark: its rows are explicitly unconfirmed. Rerunning the audit regenerates this screening queue; preserve completed manual screening in a separate file before regeneration.
 
@@ -47,9 +48,28 @@ Results:
 - Six historical bug tasks across Parso, ljson, and python-fs pass targeted separation checks for all four patch combinations, with 30 trials per combination.
 - Broader stabilized reference-fixed suites pass: Parso 1,321 tests per task (including configured doctests); ljson 32 and 34 (benchmark bodies executed once); python-fs 31 and 33.
 
-Run `python3 scripts/summarize_screening.py` to verify evidence hashes, patch selection, trial completeness, outcome order, and the reported results without running Docker. See `results/cohort_screening.json`. Earlier failed ljson checks are retained; selected evidence paths are explicit in `screening/evidence_selection.json`. The screening establishes task feasibility. The separate pilot covers only the ljson order tasks; the main multi-project experiment remains pending.
+Run `python3 scripts/summarize_screening.py` to verify evidence hashes, patch selection, trial completeness, outcome order, and the reported results without running Docker. See `results/cohort_screening.json`. Earlier failed ljson checks are retained; selected evidence paths are explicit in `screening/evidence_selection.json`. These original screening artifacts establish six-task feasibility. The expanded artifacts below recheck those tasks and add fourteen; the initial paid pilot covers only ljson.
 
 The additional ordinary-command experiment swaps two distinct existing tests in Observed and both historical ljson task revisions. Thirty trials per order and variant pass all declared checks, including separation from the two ljson production bugs. Run `python3 scripts/summarize_orders.py`; see `results/test_order_screening.json`. Its 840 commands are separate from the original 1,680 targeted commands. These are alternate protocols for existing bugs, not extra bug tasks. The measured figure is built with `.venv/bin/python scripts/plot_order_results.py` after installing `requirements-figures.txt`. Current coverage includes repeated-execution and inter-test order effects, while timing/concurrency failures remain untested.
+
+
+## Expanded cohort and paid pilot
+
+The expanded manifest is frozen at its pre-admission candidate labels; actual admission is established by `results/expanded_screening_summary.json`, not those labels. Verify the twenty-task evidence offline:
+
+```sh
+.venv/bin/python scripts/summarize_expanded_screening.py
+.venv/bin/python scripts/review_expanded_collection.py
+.venv/bin/python scripts/summarize_expanded_pilot.py
+```
+
+`results/expanded_collection_review.json` records actual issue-file collection in each broad profile. Twelve repository profiles omit the root-level issue file under their own collection settings; each task's separate regression phase and the expanded agent grader run it explicitly. The frozen screening summary's default scope string is qualified by this review. yamicache's declared broader profile excludes a 10,000-thread stress file. Expected failures and platform skips remain in the evidence.
+
+The cohort includes eleven Parso tasks, two each from ljson, python-fs and mdutils, and one each from yamicache, engfmt and Freezegun. Four tasks use two distinct tests in order; sixteen repeat a test within one process. Coverage concerns retained state and order. It does not establish timing/concurrency behavior.
+
+The paid run is `results/expanded_pilot/expanded-paid-02/`. An earlier no-cost attempt stopped during evaluator controls and remains archived. The new request ledger is `results/expanded_budget.json`; the original $1.40085 ledger is unchanged. The expanded verifier distinguishes model-started runs, budget censoring, complete task pairs, and test-validated outcomes. No paid failure is automatically retried.
+
+`results/expanded_task_contract_review.json` documents an engfmt prompt/grading mismatch. Both candidates fix the requested float conversion, but fail an additional hidden getter-type assertion. Frozen grades remain unchanged; the paper includes an analysis excluding that pair. This artifact inspection is not independent team annotation. A separate python-fs grading audit restores nested tests outside candidate authority; all four regraded outcomes are unchanged. Original and corrected evidence are preserved in `results/expanded_grading_audit/`.
 
 ## Injection prototype
 

@@ -47,7 +47,7 @@ def main():
                 else:
                     # Honor the project's own suite options, including Parso doctests.
                     command = [sys.executable, "-m", "pytest", "-p", "record_outcomes", "-q"]
-                    command += ["--maxfail=20"]
+                    command += ["--maxfail=20"] + case.get("suite_options", [])
                     if args.benchmark:
                         command += ["-p", "pytest_benchmark.plugin", "--benchmark-disable"]
                 env = dict(os.environ, RR_SCREENING_EVENTS=str(event_path),

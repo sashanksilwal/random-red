@@ -1,0 +1,30 @@
+[
+  {
+    "project": "mdutils",
+    "revision": "d461cbefc0cd9299999ea0689d99366993f91d1e",
+    "source": "https://github.com/didix21/mdutils/blob/d461cbefc0cd9299999ea0689d99366993f91d1e/LICENSE.txt",
+    "local_file": "screening/licenses/mdutils-expanded-LICENSE",
+    "sha256": "5ddae7a44d0e2470a1078bfe5587672a3cfba73bcabb3ca53c1ad51df9b6dd80"
+  },
+  {
+    "project": "yamicache",
+    "revision": "23baf5beaa49faf6f24170d522c6b1395a807e31",
+    "source": "https://github.com/mtik00/yamicache/blob/23baf5beaa49faf6f24170d522c6b1395a807e31/LICENSE",
+    "local_file": "screening/licenses/yamicache-expanded-LICENSE",
+    "sha256": "99ecbd9617efa523dfa3e79c1b8b85da004917ebcb904fecbc62bd9fe6c9ffcc"
+  },
+  {
+    "project": "engfmt",
+    "revision": "3a85cca49479d7853f92247665de5c1b41741a82",
+    "source": "https://github.com/KenKundert/engfmt/blob/3a85cca49479d7853f92247665de5c1b41741a82/LICENSE",
+    "local_file": "screening/licenses/engfmt-expanded-LICENSE",
+    "sha256": "316ffc3b65b765da1598c52b5e3bddff931284eff221a8837de41fcffa9a6d27"
+  },
+  {
+    "project": "freezegun",
+    "revision": "fe3a032332f542857d784a6f74c7e91493e1442e",
+    "source": "https://github.com/spulec/freezegun/blob/fe3a032332f542857d784a6f74c7e91493e1442e/LICENSE",
+    "local_file": "screening/licenses/freezegun-expanded-LICENSE",
+    "sha256": "f12ef9fd396a13e90878630b1b4fab471c6ed9cb7a48cf2abb2516281632218e"
+  }
+]

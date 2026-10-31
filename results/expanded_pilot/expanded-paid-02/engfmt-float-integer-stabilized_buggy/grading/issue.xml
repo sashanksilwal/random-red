@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.026" timestamp="2026-10-31T00:06:06.268988" hostname="b120a95fba59"><testcase classname="rr_regression_test" name="test_issue" time="0.007"><failure message="assert False&#10; +  where False = isinstance(0, float)&#10; +    where 0 = &lt;bound method Quantity.to_float of &lt;engfmt.Quantity object at 0xffff95bbfac0&gt;&gt;()&#10; +      where &lt;bound method Quantity.to_float of &lt;engfmt.Quantity object at 0xffff95bbfac0&gt;&gt; = &lt;engfmt.Quantity object at 0xffff95bbfac0&gt;.to_float">def test_issue():
+        from engfmt import Quantity
+        for value in [0, 1, -2]:
+            quantity = Quantity(value)
+            assert float(quantity) == float(value)
+&gt;           assert isinstance(quantity.to_float(), float)
+E           assert False
+E            +  where False = isinstance(0, float)
+E            +    where 0 = &lt;bound method Quantity.to_float of &lt;engfmt.Quantity object at 0xffff95bbfac0&gt;&gt;()
+E            +      where &lt;bound method Quantity.to_float of &lt;engfmt.Quantity object at 0xffff95bbfac0&gt;&gt; = &lt;engfmt.Quantity object at 0xffff95bbfac0&gt;.to_float
+
+rr_regression_test.py:6: AssertionError</failure></testcase></testsuite></testsuites>

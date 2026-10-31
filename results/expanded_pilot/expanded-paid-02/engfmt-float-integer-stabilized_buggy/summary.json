@@ -1,0 +1,61 @@
+{
+  "case": "engfmt-float-integer",
+  "repository": "engfmt",
+  "condition": "stabilized_buggy",
+  "name": "engfmt-float-integer-stabilized_buggy",
+  "termination": "model_finish",
+  "finish_message": "Fixed Quantity.__float__ in engfmt.py so it returns float(self.to_float()) instead of the raw value, which could be an int. Checked with a script: float(Quantity(v)) returns a float for 0, 5, -3, 2.5, '10' and '1k'. test_quantity.py passes (1 test).",
+  "actions_including_initial_test": 9,
+  "initial_test_returncode": 0,
+  "seconds": 26.191094167006668,
+  "changed_production_files": [
+    "engfmt.py"
+  ],
+  "grade": {
+    "returncode": 1,
+    "timed_out": false,
+    "metrics": {
+      "tests": 7,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_identities": [
+      [
+        "rr_regression_test",
+        "test_issue"
+      ],
+      [
+        "test_constants",
+        "test_constants"
+      ],
+      [
+        "test_format",
+        "test_format"
+      ],
+      [
+        "test_misc",
+        "test_misc"
+      ],
+      [
+        "test_namespace",
+        "test_namespace"
+      ],
+      [
+        "test_quantity",
+        "test_number_recognition"
+      ],
+      [
+        "test_text_processing",
+        "test_text_processing"
+      ]
+    ],
+    "independent_tests_resolved": false,
+    "issue_checks_passed": false,
+    "trusted_tests_restored": true,
+    "production_hashes": {
+      "engfmt.py": "9cb86aa18b2734234579877d29b09a33e92d362c5b0bee63661d94b61f68ff96"
+    },
+    "image_id": "sha256:39d95480c9d03a5c277c7da655435230a4e2d81f59db41232ce7d9fa75aa84b9"
+  }
+}

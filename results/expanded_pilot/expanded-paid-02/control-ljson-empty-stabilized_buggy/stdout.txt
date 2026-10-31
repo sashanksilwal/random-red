@@ -1,0 +1,44 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________________ test_empty_slapdash_memory_table _______________________
+
+    def test_empty_slapdash_memory_table():
+        from ljson.slapdash.mem import Table
+>       table = Table.empty()
+
+rr_regression_test.py:3: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'ljson.slapdash.mem.Table'>
+
+    @classmethod
+    def empty(cls):
+>   	header = SlapdashHeader({})
+E    NameError: name 'SlapdashHeader' is not defined
+
+ljson/slapdash/mem.py:21: NameError
+------------------- generated xml file: /evidence/issue.xml --------------------
+=========================== short test summary info ============================
+FAILED rr_regression_test.py::test_empty_slapdash_memory_table - NameError: n...
+1 failed in 0.02s
+...............................                                          [100%]
+=============================== warnings summary ===============================
+test/test_ljson_disk.py:265
+  /work/test/test_ljson_disk.py:265: PytestUnknownMarkWarning: Unknown pytest.mark.slow - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/mark.html
+    @pytest.mark.slow
+
+test/test_ljson_disk.py:268
+  /work/test/test_ljson_disk.py:268: PytestUnknownMarkWarning: Unknown pytest.mark.slow - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/mark.html
+    @pytest.mark.slow
+
+test/test_ljson_disk.py:272
+  /work/test/test_ljson_disk.py:272: PytestUnknownMarkWarning: Unknown pytest.mark.slow - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/mark.html
+    @pytest.mark.slow
+
+test/test_ljson_disk.py:275
+  /work/test/test_ljson_disk.py:275: PytestUnknownMarkWarning: Unknown pytest.mark.slow - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/mark.html
+    @pytest.mark.slow
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+------------------- generated xml file: /evidence/tests.xml --------------------
+31 passed, 4 warnings in 0.08s

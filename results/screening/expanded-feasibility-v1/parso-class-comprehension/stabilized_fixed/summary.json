@@ -1,0 +1,94 @@
+{
+  "case": "parso-class-comprehension",
+  "variant": "stabilized_fixed",
+  "trials": 1,
+  "mode": "order",
+  "python": "3.9.25 (main, Oct 31 2025, 23:16:58) \n[GCC 14.2.0]",
+  "platform": "Linux-7.0.14-orbstack-00380-ga7e0a2dc9535-aarch64-with-glibc2.41",
+  "case_manifest": {
+    "id": "parso-class-comprehension",
+    "repository_key": "parso",
+    "repository_url": "https://github.com/davidhalter/parso",
+    "revision": "d8a70abf194e38f07574241aae4d88f8b5a60b88",
+    "reference_commit": "c53321a4405d0c45c14b75d93940b79c61029b34",
+    "reference_source": "https://github.com/davidhalter/parso/commit/c53321a4405d0c45c14b75d93940b79c61029b34",
+    "reference_patch": "screening/expanded_patches/parso-class-comprehension-reference.patch",
+    "stabilization_patch": "screening/expanded_patches/parso-class-comprehension-stabilize.patch",
+    "regression": "screening/expanded_regressions/parso-class-comprehension.py",
+    "task_description": "Reject a generator comprehension as the bare base-list of a class statement; ordinary class bases remain valid.",
+    "production_paths": [
+      "parso"
+    ],
+    "status": "UNCONFIRMED",
+    "flake_node": "test/test_cache.py::test_permission_error",
+    "category": "NIO",
+    "stabilization_source": "https://github.com/davidhalter/parso/pull/195",
+    "stabilization_adaptation": "Upstream cleanup applied in finally so failed assertions do not retain state. Assertions remain unchanged.",
+    "applied_patches": [
+      "screening/expanded_patches/parso-class-comprehension-stabilize.patch",
+      "screening/expanded_patches/parso-class-comprehension-reference.patch"
+    ],
+    "source_archive_sha256": "4ddc3c98ef313dd920866ecefe0f62b326aaa55c1f43998a405c76d8551fe61e",
+    "patch_sha256": {
+      "screening/expanded_patches/parso-class-comprehension-stabilize.patch": "97b05e39e4f0be29a5c0b92e28e414a994123a55a8f963c7fbbcb95c52208ac1",
+      "screening/expanded_patches/parso-class-comprehension-reference.patch": "c0fe85975b4dc35569963475610c0f2f5f6c3d73479533e65f4376656de7fd05"
+    },
+    "regression_sha256": "efccc75166b9eb2f9f1a330af354c88f15c9ce9a6b2815a85451b5faad9a1177"
+  },
+  "aggregate_call_outcomes": {
+    "flake": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "regression": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0
+    }
+  },
+  "executions": [
+    {
+      "trial": 0,
+      "phase": "flake",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 0,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    }
+  ],
+  "evidence_sha256": "37e6bd6b7109d6ce5989e440c2f895f95b7a465ecb5ba63e94d6723d4d031e1a",
+  "environment": [
+    "attrs==24.3.0",
+    "docopt==0.6.2",
+    "iniconfig==2.1.0",
+    "packaging==24.2",
+    "pluggy==1.5.0",
+    "py==1.11.0",
+    "py-cpuinfo==9.0.0",
+    "pytest==6.2.5",
+    "pytest-benchmark==3.4.1",
+    "pytest-repeat==0.9.3",
+    "python-dateutil==2.9.0.post0",
+    "six==1.17.0",
+    "toml==0.10.2"
+  ]
+}

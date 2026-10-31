@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.052" timestamp="2026-10-31T00:04:59.487442" hostname="165460c123fd"><testcase classname="rr_regression_test" name="test_issue" time="0.001"><failure message="ValueError: The given version is not in the right format. Use something like &quot;3.8&quot; or &quot;3&quot;.">def test_issue():
+        from parso.utils import _parse_version
+        for version in ["3.10a9", "3.10b9", "3.10rc9"]:
+&gt;           assert _parse_version(version) == (3, 10)
+
+rr_regression_test.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+version = '3.10a9'
+
+    def _parse_version(version):
+        match = re.match(r'(\d+)(?:\.(\d{1,2})(?:\.\d+)?)?$', version)
+        if match is None:
+&gt;           raise ValueError('The given version is not in the right format. '
+                             'Use something like "3.8" or "3".')
+E           ValueError: The given version is not in the right format. Use something like "3.8" or "3".
+
+parso/utils.py:134: ValueError</failure></testcase></testsuite></testsuites>

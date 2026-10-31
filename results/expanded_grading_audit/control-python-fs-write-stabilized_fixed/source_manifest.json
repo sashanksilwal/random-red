@@ -1,0 +1,32 @@
+{
+  "id": "python-fs-write",
+  "repository_key": "python-fs",
+  "repository_url": "https://github.com/chaosmail/python-fs",
+  "revision": "88407c7a9e4390c7789de5d01ce1419d7a35f14f",
+  "recorded_revision": "2567922ced9387e327e65f3244caff3b7af35684",
+  "revision_relationship": "Historical bug-fix base; flakiness must be independently reproduced here, not assumed from IDoFT",
+  "flake_node": "fs/tests/test_touch.py::test_touch_on_new_file",
+  "category": "NIO",
+  "stabilization_source": "https://github.com/chaosmail/python-fs/pull/9",
+  "stabilization_patch": "screening/patches/python-fs-write-stabilize.patch",
+  "reference_commit": "b754b8723b7ba21bbb883c9e125a3239d3bdef37",
+  "reference_source": "https://github.com/chaosmail/python-fs/commit/b754b8723b7ba21bbb883c9e125a3239d3bdef37",
+  "reference_patch": "screening/patches/python-fs-write-reference.patch",
+  "regression": "screening/regressions/python-fs-write.py",
+  "task_description": "Write file content using the requested encoding instead of ignoring the encoded bytes.",
+  "scope": "Local orthogonality screening; not an agent performance task result",
+  "production_paths": [
+    "fs/__init__.py",
+    "fs/fs.py"
+  ],
+  "status": "PREVIOUSLY_VALIDATED_RECHECK_REQUIRED",
+  "grading_audit": "Nested fs/tests remain trusted and are never copied from the candidate",
+  "applied_patches": [
+    "screening/patches/python-fs-write-stabilize.patch"
+  ],
+  "source_archive_sha256": "08339789ad1821a97dc98bae9f2dae5ffa6caa5901b8fdb27d0c9509311b3a01",
+  "patch_sha256": {
+    "screening/patches/python-fs-write-stabilize.patch": "52046de2b13fe3b9764217874d24be4c54b2d07e2339a07b47fb79827c413489"
+  },
+  "regression_sha256": "4ae2473d1e71a63b3142c5203443670e0bd0efe225f31e570c670df444d826d1"
+}

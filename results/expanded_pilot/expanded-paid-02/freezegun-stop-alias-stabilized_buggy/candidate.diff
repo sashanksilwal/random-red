@@ -1,0 +1,13 @@
+--- a/freezegun/api.py
++++ b/freezegun/api.py
+@@ -164,6 +164,10 @@
+ 
+ 
+ def _should_use_real_time():
++    if not freeze_factories:
++        # freezing has been stopped: a previously captured fake callable should behave like the real one
++        return True
++
+     if not call_stack_inspection_limit:
+         return False
+ 

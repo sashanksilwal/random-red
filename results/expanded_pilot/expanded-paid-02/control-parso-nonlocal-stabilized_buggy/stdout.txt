@@ -1,0 +1,43 @@
+F.                                                                       [100%]
+=================================== FAILURES ===================================
+___________________ test_nonlocal_binding_to_outer_parameter ___________________
+
+    def test_nonlocal_binding_to_outer_parameter():
+        grammar = parso.load_grammar(version="3.9")
+        cases = ["def f(a):\n    def g():\n        nonlocal a\n", "def f(a, b):\n    def g():\n        nonlocal b\n        nonlocal a\n", "def f(a):\n    def g():\n        def h():\n            nonlocal a\n"]
+        for code in cases:
+            compile(code, "<regression>", "exec")
+>           assert not list(grammar.iter_errors(grammar.parse(code)))
+E           AssertionError: assert not [<Issue: 901>]
+E            +  where [<Issue: 901>] = list([<Issue: 901>])
+E            +    where [<Issue: 901>] = <bound method Grammar.iter_errors of <PythonGrammar:single_input file_input eval_input ...>>(<Module: @1-4>)
+E            +      where <bound method Grammar.iter_errors of <PythonGrammar:single_input file_input eval_input ...>> = <PythonGrammar:single_input file_input eval_input ...>.iter_errors
+E            +      and   <Module: @1-4> = <bound method Grammar.parse of <PythonGrammar:single_input file_input eval_input ...>>('def f(a):\n    def g():\n        nonlocal a\n')
+E            +        where <bound method Grammar.parse of <PythonGrammar:single_input file_input eval_input ...>> = <PythonGrammar:single_input file_input eval_input ...>.parse
+
+rr_regression_test.py:8: AssertionError
+------------------- generated xml file: /evidence/issue.xml --------------------
+=========================== short test summary info ============================
+FAILED rr_regression_test.py::test_nonlocal_binding_to_outer_parameter - Asse...
+1 failed, 1 passed in 0.07s
+........................................................................ [  5%]
+........................................................................ [ 10%]
+........................................................................ [ 16%]
+........................................................................ [ 21%]
+........................................................................ [ 27%]
+........................................................................ [ 32%]
+........................................................................ [ 38%]
+........................................................................ [ 43%]
+........................................................................ [ 49%]
+........................................................................ [ 54%]
+........................................................................ [ 59%]
+........................................................................ [ 65%]
+........................................................................ [ 70%]
+........................................................................ [ 76%]
+........................................................................ [ 81%]
+........................................................................ [ 87%]
+........................................................................ [ 92%]
+........................................................................ [ 98%]
+.........................                                                [100%]
+------------------- generated xml file: /evidence/tests.xml --------------------
+1321 passed in 4.41s

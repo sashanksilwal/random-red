@@ -1,0 +1,28 @@
+{
+  "id": "parso-line-endings",
+  "repository_key": "parso",
+  "repository_url": "https://github.com/davidhalter/parso",
+  "revision": "86f3f1096b1126df8b8c914a54a4951a30e67eaa",
+  "reference_commit": "7000dd24d7abcaf472cf324d1875744e53ab8dcf",
+  "reference_source": "https://github.com/davidhalter/parso/commit/7000dd24d7abcaf472cf324d1875744e53ab8dcf",
+  "reference_patch": "screening/expanded_patches/parso-line-endings-reference.patch",
+  "stabilization_patch": "screening/expanded_patches/parso-line-endings-stabilize.patch",
+  "regression": "screening/expanded_regressions/parso-line-endings.py",
+  "task_description": "Treat CRLF and CR as valid final line endings; do not report a missing-final-newline style issue for a file ending with either.",
+  "production_paths": [
+    "parso"
+  ],
+  "status": "UNCONFIRMED",
+  "flake_node": "test/test_cache.py::test_permission_error",
+  "category": "NIO",
+  "stabilization_source": "https://github.com/davidhalter/parso/pull/195",
+  "stabilization_adaptation": "Upstream cleanup applied in finally so failed assertions do not retain state. Assertions remain unchanged.",
+  "applied_patches": [
+    "screening/expanded_patches/parso-line-endings-stabilize.patch"
+  ],
+  "source_archive_sha256": "983652cac9121c96b18e63e30552b2efcc15eb797dfc7480da3e9f8661637e9c",
+  "patch_sha256": {
+    "screening/expanded_patches/parso-line-endings-stabilize.patch": "f70bc6f651e892c1ba60ee006edd1a2403ae75367f5aaa95caae72916aecaf8f"
+  },
+  "regression_sha256": "e795a334a62ba23e7108cad58f6f79c77676c458330d3d312953e6ccf50b25a4"
+}

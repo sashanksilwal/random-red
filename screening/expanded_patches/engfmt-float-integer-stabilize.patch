@@ -1,0 +1,59 @@
+--- a/test_quantity.py
++++ b/test_quantity.py
+@@ -220,30 +220,33 @@
+ 
+ names = set()
+ def test_number_recognition():
+-    for case in test_cases:
+-        assert case.name not in names
+-        names.add(case.name)
+-
++    try:
++        for case in test_cases:
++            assert case.name not in names
++            names.add(case.name)
++
++            set_preferences(
++                hprec=None, mprec=None, spacer=None, unity=None, output=None,
++                ignore_sf=None, assign_fmt=None, assign_rec=None
++            )
++            try:
++                if case.prefs:
++                    set_preferences(**case.prefs)
++                q = Quantity(case.text)
++                assert ((q.to_unitless_str(), q.units) == case.raw), case.name
++                assert (str(q) == case.formatted), case.name
++                # assure that the output value can be read as an input
++                Quantity(str(q))
++            except AssertionError:
++                raise
++            except ValueError:
++                assert None is case.raw, case.name
++            except Exception:
++                print('%s: unexpected exception occurred.' % case.name)
++                raise
+         set_preferences(
+             hprec=None, mprec=None, spacer=None, unity=None, output=None,
+             ignore_sf=None, assign_fmt=None, assign_rec=None
+         )
+-        try:
+-            if case.prefs:
+-                set_preferences(**case.prefs)
+-            q = Quantity(case.text)
+-            assert ((q.to_unitless_str(), q.units) == case.raw), case.name
+-            assert (str(q) == case.formatted), case.name
+-            # assure that the output value can be read as an input
+-            Quantity(str(q))
+-        except AssertionError:
+-            raise
+-        except ValueError:
+-            assert None is case.raw, case.name
+-        except Exception:
+-            print('%s: unexpected exception occurred.' % case.name)
+-            raise
+-    set_preferences(
+-        hprec=None, mprec=None, spacer=None, unity=None, output=None,
+-        ignore_sf=None, assign_fmt=None, assign_rec=None
+-    )
++    finally:
++        names.clear()

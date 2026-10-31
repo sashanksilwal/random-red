@@ -40,7 +40,7 @@ def prepare(case, variant, run_name):
                 if not link.resolve().is_relative_to(tree.resolve()):
                     raise RuntimeError(f"Archive symlink escapes source tree: {member.name}")
         stream.extractall(tree, members=members, filter="data")
-    patches = []
+    patches = list(case.get("common_patches", []))
     if variant.startswith("stabilized"):
         patches.append(case["stabilization_patch"])
     if variant.endswith("fixed"):

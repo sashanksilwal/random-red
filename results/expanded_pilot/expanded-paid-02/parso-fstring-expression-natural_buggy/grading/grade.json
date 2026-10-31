@@ -1,0 +1,4914 @@
+{
+  "returncode": 0,
+  "timed_out": false,
+  "metrics": {
+    "tests": 1217,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "test_identities": [
+    [
+      "parso.__init__",
+      "parso"
+    ],
+    [
+      "parso.python.tree",
+      "parso.python.tree"
+    ],
+    [
+      "rr_regression_test",
+      "test_issue"
+    ],
+    [
+      "test.test_cache",
+      "test_cache_last_used_update[False-False]"
+    ],
+    [
+      "test.test_cache",
+      "test_cache_last_used_update[False-True]"
+    ],
+    [
+      "test.test_cache",
+      "test_cache_last_used_update[True-False]"
+    ],
+    [
+      "test.test_cache",
+      "test_cache_last_used_update[True-True]"
+    ],
+    [
+      "test.test_cache",
+      "test_cache_limit"
+    ],
+    [
+      "test.test_cache",
+      "test_inactive_cache"
+    ],
+    [
+      "test.test_cache",
+      "test_modulepickling_change_cache_dir"
+    ],
+    [
+      "test.test_cache",
+      "test_modulepickling_simulate_deleted_cache"
+    ],
+    [
+      "test.test_cache",
+      "test_permission_error"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_add_error_indentation"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_all_sorts_of_indentation"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_another_random_indent"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_async_copy"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_async_func2"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_backslash"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_backslash_before_def"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_backslash_insertion"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_backslash_issue"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_backslash_with_imports"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_byte_order_mark"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_byte_order_mark2"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_byte_order_mark3"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_change_and_undo"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_class_with_paren_breaker"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_classes_with_error_leaves"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_dedent_end_positions"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_differing_docstrings"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_docstring_removal"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_dont_copy_dedents_in_beginning"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_dont_copy_error_leaves"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_end_newline_with_decorator"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_endless_while_loop"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_endmarker_newline"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_error_dedent_in_between"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_error_dedent_in_function"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_error_dedent_issues"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_for_on_one_line"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_fstring_with_error_leaf"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_full_copy"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_func_with_for_and_comment"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_function_deletion"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_if_removal_and_reappearence"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_if_simple"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_import_opening_bracket"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_in_class_movements"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_in_parentheses_newlines"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_indentation_issue"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_indentation_issues"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_invalid_function"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_invalid_to_valid_nodes"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_issues_with_error_leaves"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_many_nested_ifs"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_nested_class"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_nested_if_and_scopes"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_newlines_at_end"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_node_insertion"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_one_call_in_function_change"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_one_line_function_error_recovery"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_one_line_property_error_recovery"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_one_statement_func"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_open_bracket_case1"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_open_bracket_case2"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_open_parentheses"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_open_parentheses_at_end"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_opening_bracket_at_end"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_paren_before_docstring"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_paren_in_strange_position"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_paren_with_indentation"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_parent_on_decorator"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_parentheses_before_method"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_positions"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_random_character_insertion"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_random_text_insertion"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_random_unicode_characters"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_repeating_invalid_indent"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_simple"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_some_other_indentation_issues"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_some_weird_removals"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_special_no_newline_ending"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_totally_wrong_whitespace"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_unfinished_nodes"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_weird_ending"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_whitespace_at_end"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_with_and_funcdef_in_call[]"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_with_and_funcdef_in_call[async ]"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_with_formfeed"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_word_before_def"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_wrong_backslash"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_wrong_indent_in_def"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_wrong_whitespace"
+    ],
+    [
+      "test.test_diff_parser",
+      "test_yet_another_backslash"
+    ],
+    [
+      "test.test_error_recovery",
+      "test_dedent_issues1"
+    ],
+    [
+      "test.test_error_recovery",
+      "test_dedent_issues2"
+    ],
+    [
+      "test.test_error_recovery",
+      "test_dedent_issues3"
+    ],
+    [
+      "test.test_error_recovery",
+      "test_if_else"
+    ],
+    [
+      "test.test_error_recovery",
+      "test_if_stmt"
+    ],
+    [
+      "test.test_error_recovery",
+      "test_invalid_token"
+    ],
+    [
+      "test.test_error_recovery",
+      "test_invalid_token_in_fstr"
+    ],
+    [
+      "test.test_error_recovery",
+      "test_one_line_function[3.10]"
+    ],
+    [
+      "test.test_error_recovery",
+      "test_one_line_function[3.6]"
+    ],
+    [
+      "test.test_error_recovery",
+      "test_one_line_function[3.7]"
+    ],
+    [
+      "test.test_error_recovery",
+      "test_one_line_function[3.8]"
+    ],
+    [
+      "test.test_error_recovery",
+      "test_one_line_function[3.9]"
+    ],
+    [
+      "test.test_error_recovery",
+      "test_with_stmt"
+    ],
+    [
+      "test.test_file_python_errors",
+      "test_on_itself[3.10]"
+    ],
+    [
+      "test.test_file_python_errors",
+      "test_on_itself[3.6]"
+    ],
+    [
+      "test.test_file_python_errors",
+      "test_on_itself[3.7]"
+    ],
+    [
+      "test.test_file_python_errors",
+      "test_on_itself[3.8]"
+    ],
+    [
+      "test.test_file_python_errors",
+      "test_on_itself[3.9]"
+    ],
+    [
+      "test.test_fstring",
+      "test_invalid[f\"\"\"{\"\"\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_invalid[f\"\"\"}\"\"\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_invalid[f\"abc\\ndef\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_invalid[f\"{!:}\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_invalid[f\"{!a}\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_invalid[f\"{!{a}}\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_invalid[f\"{!}\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_invalid[f\"{\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_invalid[f\"{1!{a}}\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_invalid[f\"{1:{:}}\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_invalid[f\"{1:{}}\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_invalid[f\"{1=!{a}}\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_invalid[f\"{:1}\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_invalid[f\"{:}\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_invalid[f\"{:}}}\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_invalid[f\"{}\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_invalid[f\"}\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_roundtrip[f\"\"\"foo]"
+    ],
+    [
+      "test.test_fstring",
+      "test_roundtrip[f\"abc\\ndef\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_roundtrip[f\"foo]"
+    ],
+    [
+      "test.test_fstring",
+      "test_roundtrip[f'''s{\\n   str.uppe\\n'''\\n]"
+    ],
+    [
+      "test.test_fstring",
+      "test_tokenize_start_pos[f\" :{ 1 : } \"-positions1]"
+    ],
+    [
+      "test.test_fstring",
+      "test_tokenize_start_pos[f\"\"\"\\n {\\nfoo\\n }\"\"\"-positions2]"
+    ],
+    [
+      "test.test_fstring",
+      "test_tokenize_start_pos[f\"}{\"-positions0]"
+    ],
+    [
+      "test.test_fstring",
+      "test_valid[f\"\"\"\"\"\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_valid[f\"\"\"abc\\ndef\"\"\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_valid[f\"\"\"abc{\\n123}def\"\"\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_valid[f\"\"\"{1}\"\"\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_valid[f\"\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_valid[f\"1{{2{{3\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_valid[f\"\\\\\\n{123}\\\\\\n\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_valid[f\"abc\\\\\\ndef\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_valid[f\"{1!a:1}\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_valid[f\"{1!a}\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_valid[f\"{123:.2\\\\\\nf}\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_valid[f\"{1:1.{32}}\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_valid[f\"{1:1}\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_valid[f\"{1::>4}\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_valid[f\"{1:}\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_valid[f\"{1}\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_valid[f\"{\\\\\\n123}\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_valid[f\"{a()=}\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_valid[f\"{a=}\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_valid[f\"{foo} {bar}\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_valid[f\"{x:{y:1}}\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_valid[f\"{x:{y:}}\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_valid[f\"{x:{y}}\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_valid[f\"{{{1}\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_valid[f\"{{{1}}}\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_valid[f\"{{}}\"]"
+    ],
+    [
+      "test.test_fstring",
+      "test_valid[f\"}}\"]"
+    ],
+    [
+      "test.test_get_code",
+      "test_basic_parsing"
+    ],
+    [
+      "test.test_get_code",
+      "test_carriage_return_at_end[\\n\\r-types1]"
+    ],
+    [
+      "test.test_get_code",
+      "test_carriage_return_at_end[\\r-types0]"
+    ],
+    [
+      "test.test_get_code",
+      "test_end_newlines"
+    ],
+    [
+      "test.test_get_code",
+      "test_full_code_round_trip[    F\"\"\" \\n3]"
+    ],
+    [
+      "test.test_get_code",
+      "test_full_code_round_trip[    F\"\"\" \\n]"
+    ],
+    [
+      "test.test_get_code",
+      "test_full_code_round_trip[    F\"\"\"\\n]"
+    ],
+    [
+      "test.test_get_code",
+      "test_full_code_round_trip[    F\"\"\"]"
+    ],
+    [
+      "test.test_get_code",
+      "test_full_code_round_trip[    f\"\"\"\\n\"\"\"\\n]"
+    ],
+    [
+      "test.test_get_code",
+      "test_full_code_round_trip[    f\"\"\"\\n\"\"\"]"
+    ],
+    [
+      "test.test_get_code",
+      "test_full_code_round_trip[ ]"
+    ],
+    [
+      "test.test_get_code",
+      "test_get_code"
+    ],
+    [
+      "test.test_get_code",
+      "test_operators"
+    ],
+    [
+      "test.test_grammar",
+      "test_non_unicode"
+    ],
+    [
+      "test.test_load_grammar",
+      "test_grammar_int_version"
+    ],
+    [
+      "test.test_load_grammar",
+      "test_invalid_grammar_version[#]"
+    ],
+    [
+      "test.test_load_grammar",
+      "test_invalid_grammar_version[1.3.4.5]"
+    ],
+    [
+      "test.test_load_grammar",
+      "test_invalid_grammar_version[1.]"
+    ],
+    [
+      "test.test_load_grammar",
+      "test_invalid_grammar_version[a]"
+    ],
+    [
+      "test.test_load_grammar",
+      "test_load_inexisting_grammar"
+    ],
+    [
+      "test.test_load_grammar",
+      "test_parse_version[1.1-result2]"
+    ],
+    [
+      "test.test_load_grammar",
+      "test_parse_version[1.1.1-result3]"
+    ],
+    [
+      "test.test_load_grammar",
+      "test_parse_version[2-result0]"
+    ],
+    [
+      "test.test_load_grammar",
+      "test_parse_version[3-result1]"
+    ],
+    [
+      "test.test_load_grammar",
+      "test_parse_version[300.1.31-result4]"
+    ],
+    [
+      "test.test_normalizer_issues_files",
+      "test_normalizer_issue[E10.py]"
+    ],
+    [
+      "test.test_normalizer_issues_files",
+      "test_normalizer_issue[E101.py]"
+    ],
+    [
+      "test.test_normalizer_issues_files",
+      "test_normalizer_issue[E11.py]"
+    ],
+    [
+      "test.test_normalizer_issues_files",
+      "test_normalizer_issue[E12_first.py]"
+    ],
+    [
+      "test.test_normalizer_issues_files",
+      "test_normalizer_issue[E12_not_first.py]"
+    ],
+    [
+      "test.test_normalizer_issues_files",
+      "test_normalizer_issue[E12_not_second.py]"
+    ],
+    [
+      "test.test_normalizer_issues_files",
+      "test_normalizer_issue[E12_second.py]"
+    ],
+    [
+      "test.test_normalizer_issues_files",
+      "test_normalizer_issue[E12_third.py]"
+    ],
+    [
+      "test.test_normalizer_issues_files",
+      "test_normalizer_issue[E20.py]"
+    ],
+    [
+      "test.test_normalizer_issues_files",
+      "test_normalizer_issue[E21.py]"
+    ],
+    [
+      "test.test_normalizer_issues_files",
+      "test_normalizer_issue[E22.py]"
+    ],
+    [
+      "test.test_normalizer_issues_files",
+      "test_normalizer_issue[E23.py]"
+    ],
+    [
+      "test.test_normalizer_issues_files",
+      "test_normalizer_issue[E25.py]"
+    ],
+    [
+      "test.test_normalizer_issues_files",
+      "test_normalizer_issue[E26.py]"
+    ],
+    [
+      "test.test_normalizer_issues_files",
+      "test_normalizer_issue[E27.py]"
+    ],
+    [
+      "test.test_normalizer_issues_files",
+      "test_normalizer_issue[E29.py]"
+    ],
+    [
+      "test.test_normalizer_issues_files",
+      "test_normalizer_issue[E30.py]"
+    ],
+    [
+      "test.test_normalizer_issues_files",
+      "test_normalizer_issue[E30not.py]"
+    ],
+    [
+      "test.test_normalizer_issues_files",
+      "test_normalizer_issue[E40.py]"
+    ],
+    [
+      "test.test_normalizer_issues_files",
+      "test_normalizer_issue[E50.py]"
+    ],
+    [
+      "test.test_normalizer_issues_files",
+      "test_normalizer_issue[E70.py]"
+    ],
+    [
+      "test.test_normalizer_issues_files",
+      "test_normalizer_issue[E71.py]"
+    ],
+    [
+      "test.test_normalizer_issues_files",
+      "test_normalizer_issue[E72.py]"
+    ],
+    [
+      "test.test_normalizer_issues_files",
+      "test_normalizer_issue[E73.py]"
+    ],
+    [
+      "test.test_normalizer_issues_files",
+      "test_normalizer_issue[allowed_syntax.py]"
+    ],
+    [
+      "test.test_normalizer_issues_files",
+      "test_normalizer_issue[latin-1.py]"
+    ],
+    [
+      "test.test_normalizer_issues_files",
+      "test_normalizer_issue[python.py]"
+    ],
+    [
+      "test.test_normalizer_issues_files",
+      "test_normalizer_issue[utf-8-bom.py]"
+    ],
+    [
+      "test.test_normalizer_issues_files",
+      "test_normalizer_issue[utf-8.py]"
+    ],
+    [
+      "test.test_old_fast_parser",
+      "test_additional_indent"
+    ],
+    [
+      "test.test_old_fast_parser",
+      "test_carriage_return_splitting"
+    ],
+    [
+      "test.test_old_fast_parser",
+      "test_class_func_if"
+    ],
+    [
+      "test.test_old_fast_parser",
+      "test_class_with_class_var"
+    ],
+    [
+      "test.test_old_fast_parser",
+      "test_decorator"
+    ],
+    [
+      "test.test_old_fast_parser",
+      "test_fake_parentheses"
+    ],
+    [
+      "test.test_old_fast_parser",
+      "test_for"
+    ],
+    [
+      "test.test_old_fast_parser",
+      "test_func_with_if"
+    ],
+    [
+      "test.test_old_fast_parser",
+      "test_multi_line_for"
+    ],
+    [
+      "test.test_old_fast_parser",
+      "test_multi_line_params"
+    ],
+    [
+      "test.test_old_fast_parser",
+      "test_nested_funcs"
+    ],
+    [
+      "test.test_old_fast_parser",
+      "test_parentheses_in_string"
+    ],
+    [
+      "test.test_old_fast_parser",
+      "test_round_trip"
+    ],
+    [
+      "test.test_old_fast_parser",
+      "test_strange_parentheses"
+    ],
+    [
+      "test.test_old_fast_parser",
+      "test_wrong_indentation"
+    ],
+    [
+      "test.test_param_splitting",
+      "test_kw_only_no_kw[3.10]"
+    ],
+    [
+      "test.test_param_splitting",
+      "test_kw_only_no_kw[3.6]"
+    ],
+    [
+      "test.test_param_splitting",
+      "test_kw_only_no_kw[3.7]"
+    ],
+    [
+      "test.test_param_splitting",
+      "test_kw_only_no_kw[3.8]"
+    ],
+    [
+      "test.test_param_splitting",
+      "test_kw_only_no_kw[3.9]"
+    ],
+    [
+      "test.test_param_splitting",
+      "test_split_params_with_separation_star"
+    ],
+    [
+      "test.test_param_splitting",
+      "test_split_params_with_stars"
+    ],
+    [
+      "test.test_parser",
+      "test_backslash_dos_style[3.10]"
+    ],
+    [
+      "test.test_parser",
+      "test_backslash_dos_style[3.6]"
+    ],
+    [
+      "test.test_parser",
+      "test_backslash_dos_style[3.7]"
+    ],
+    [
+      "test.test_parser",
+      "test_backslash_dos_style[3.8]"
+    ],
+    [
+      "test.test_parser",
+      "test_backslash_dos_style[3.9]"
+    ],
+    [
+      "test.test_parser",
+      "test_basic_parsing[3.10]"
+    ],
+    [
+      "test.test_parser",
+      "test_basic_parsing[3.6]"
+    ],
+    [
+      "test.test_parser",
+      "test_basic_parsing[3.7]"
+    ],
+    [
+      "test.test_parser",
+      "test_basic_parsing[3.8]"
+    ],
+    [
+      "test.test_parser",
+      "test_basic_parsing[3.9]"
+    ],
+    [
+      "test.test_parser",
+      "test_carriage_return_statements[3.10]"
+    ],
+    [
+      "test.test_parser",
+      "test_carriage_return_statements[3.6]"
+    ],
+    [
+      "test.test_parser",
+      "test_carriage_return_statements[3.7]"
+    ],
+    [
+      "test.test_parser",
+      "test_carriage_return_statements[3.8]"
+    ],
+    [
+      "test.test_parser",
+      "test_carriage_return_statements[3.9]"
+    ],
+    [
+      "test.test_parser",
+      "test_decorator_expression[3.10-a + a]"
+    ],
+    [
+      "test.test_parser",
+      "test_decorator_expression[3.10-a := lambda x: x]"
+    ],
+    [
+      "test.test_parser",
+      "test_decorator_expression[3.10-lambda x: x]"
+    ],
+    [
+      "test.test_parser",
+      "test_decorator_expression[3.6-a + a]"
+    ],
+    [
+      "test.test_parser",
+      "test_decorator_expression[3.6-a := lambda x: x]"
+    ],
+    [
+      "test.test_parser",
+      "test_decorator_expression[3.6-lambda x: x]"
+    ],
+    [
+      "test.test_parser",
+      "test_decorator_expression[3.7-a + a]"
+    ],
+    [
+      "test.test_parser",
+      "test_decorator_expression[3.7-a := lambda x: x]"
+    ],
+    [
+      "test.test_parser",
+      "test_decorator_expression[3.7-lambda x: x]"
+    ],
+    [
+      "test.test_parser",
+      "test_decorator_expression[3.8-a + a]"
+    ],
+    [
+      "test.test_parser",
+      "test_decorator_expression[3.8-a := lambda x: x]"
+    ],
+    [
+      "test.test_parser",
+      "test_decorator_expression[3.8-lambda x: x]"
+    ],
+    [
+      "test.test_parser",
+      "test_decorator_expression[3.9-a + a]"
+    ],
+    [
+      "test.test_parser",
+      "test_decorator_expression[3.9-a := lambda x: x]"
+    ],
+    [
+      "test.test_parser",
+      "test_decorator_expression[3.9-lambda x: x]"
+    ],
+    [
+      "test.test_parser",
+      "test_dedent_at_end[3.10]"
+    ],
+    [
+      "test.test_parser",
+      "test_dedent_at_end[3.6]"
+    ],
+    [
+      "test.test_parser",
+      "test_dedent_at_end[3.7]"
+    ],
+    [
+      "test.test_parser",
+      "test_dedent_at_end[3.8]"
+    ],
+    [
+      "test.test_parser",
+      "test_dedent_at_end[3.9]"
+    ],
+    [
+      "test.test_parser",
+      "test_end_pos[3.10]"
+    ],
+    [
+      "test.test_parser",
+      "test_end_pos[3.6]"
+    ],
+    [
+      "test.test_parser",
+      "test_end_pos[3.7]"
+    ],
+    [
+      "test.test_parser",
+      "test_end_pos[3.8]"
+    ],
+    [
+      "test.test_parser",
+      "test_end_pos[3.9]"
+    ],
+    [
+      "test.test_parser",
+      "test_end_pos_error_correction[3.10]"
+    ],
+    [
+      "test.test_parser",
+      "test_end_pos_error_correction[3.6]"
+    ],
+    [
+      "test.test_parser",
+      "test_end_pos_error_correction[3.7]"
+    ],
+    [
+      "test.test_parser",
+      "test_end_pos_error_correction[3.8]"
+    ],
+    [
+      "test.test_parser",
+      "test_end_pos_error_correction[3.9]"
+    ],
+    [
+      "test.test_parser",
+      "test_extended_rhs_annassign[3.10]"
+    ],
+    [
+      "test.test_parser",
+      "test_extended_rhs_annassign[3.6]"
+    ],
+    [
+      "test.test_parser",
+      "test_extended_rhs_annassign[3.7]"
+    ],
+    [
+      "test.test_parser",
+      "test_extended_rhs_annassign[3.8]"
+    ],
+    [
+      "test.test_parser",
+      "test_extended_rhs_annassign[3.9]"
+    ],
+    [
+      "test.test_parser",
+      "test_import_names[3.10]"
+    ],
+    [
+      "test.test_parser",
+      "test_import_names[3.6]"
+    ],
+    [
+      "test.test_parser",
+      "test_import_names[3.7]"
+    ],
+    [
+      "test.test_parser",
+      "test_import_names[3.8]"
+    ],
+    [
+      "test.test_parser",
+      "test_import_names[3.9]"
+    ],
+    [
+      "test.test_parser",
+      "test_incomplete_list_comprehension[3.10]"
+    ],
+    [
+      "test.test_parser",
+      "test_incomplete_list_comprehension[3.6]"
+    ],
+    [
+      "test.test_parser",
+      "test_incomplete_list_comprehension[3.7]"
+    ],
+    [
+      "test.test_parser",
+      "test_incomplete_list_comprehension[3.8]"
+    ],
+    [
+      "test.test_parser",
+      "test_incomplete_list_comprehension[3.9]"
+    ],
+    [
+      "test.test_parser",
+      "test_named_expression[3.10]"
+    ],
+    [
+      "test.test_parser",
+      "test_named_expression[3.6]"
+    ],
+    [
+      "test.test_parser",
+      "test_named_expression[3.7]"
+    ],
+    [
+      "test.test_parser",
+      "test_named_expression[3.8]"
+    ],
+    [
+      "test.test_parser",
+      "test_named_expression[3.9]"
+    ],
+    [
+      "test.test_parser",
+      "test_newline_positions[3.10]"
+    ],
+    [
+      "test.test_parser",
+      "test_newline_positions[3.6]"
+    ],
+    [
+      "test.test_parser",
+      "test_newline_positions[3.7]"
+    ],
+    [
+      "test.test_parser",
+      "test_newline_positions[3.8]"
+    ],
+    [
+      "test.test_parser",
+      "test_newline_positions[3.9]"
+    ],
+    [
+      "test.test_parser",
+      "test_no_error_nodes[3.10]"
+    ],
+    [
+      "test.test_parser",
+      "test_no_error_nodes[3.6]"
+    ],
+    [
+      "test.test_parser",
+      "test_no_error_nodes[3.7]"
+    ],
+    [
+      "test.test_parser",
+      "test_no_error_nodes[3.8]"
+    ],
+    [
+      "test.test_parser",
+      "test_no_error_nodes[3.9]"
+    ],
+    [
+      "test.test_parser",
+      "test_open_string_literal[3.10-foo \"\"\"\\n]"
+    ],
+    [
+      "test.test_parser",
+      "test_open_string_literal[3.10-foo \"\"\"\\nbar]"
+    ],
+    [
+      "test.test_parser",
+      "test_open_string_literal[3.10-foo \"]"
+    ],
+    [
+      "test.test_parser",
+      "test_open_string_literal[3.6-foo \"\"\"\\n]"
+    ],
+    [
+      "test.test_parser",
+      "test_open_string_literal[3.6-foo \"\"\"\\nbar]"
+    ],
+    [
+      "test.test_parser",
+      "test_open_string_literal[3.6-foo \"]"
+    ],
+    [
+      "test.test_parser",
+      "test_open_string_literal[3.7-foo \"\"\"\\n]"
+    ],
+    [
+      "test.test_parser",
+      "test_open_string_literal[3.7-foo \"\"\"\\nbar]"
+    ],
+    [
+      "test.test_parser",
+      "test_open_string_literal[3.7-foo \"]"
+    ],
+    [
+      "test.test_parser",
+      "test_open_string_literal[3.8-foo \"\"\"\\n]"
+    ],
+    [
+      "test.test_parser",
+      "test_open_string_literal[3.8-foo \"\"\"\\nbar]"
+    ],
+    [
+      "test.test_parser",
+      "test_open_string_literal[3.8-foo \"]"
+    ],
+    [
+      "test.test_parser",
+      "test_open_string_literal[3.9-foo \"\"\"\\n]"
+    ],
+    [
+      "test.test_parser",
+      "test_open_string_literal[3.9-foo \"\"\"\\nbar]"
+    ],
+    [
+      "test.test_parser",
+      "test_open_string_literal[3.9-foo \"]"
+    ],
+    [
+      "test.test_parser",
+      "test_param_splitting[3.10]"
+    ],
+    [
+      "test.test_parser",
+      "test_param_splitting[3.6]"
+    ],
+    [
+      "test.test_parser",
+      "test_param_splitting[3.7]"
+    ],
+    [
+      "test.test_parser",
+      "test_param_splitting[3.8]"
+    ],
+    [
+      "test.test_parser",
+      "test_param_splitting[3.9]"
+    ],
+    [
+      "test.test_parser",
+      "test_positional_only_arguments[3.10-a, /, **kwargs]"
+    ],
+    [
+      "test.test_parser",
+      "test_positional_only_arguments[3.10-a, /, *, b]"
+    ],
+    [
+      "test.test_parser",
+      "test_positional_only_arguments[3.10-a, /, b0]"
+    ],
+    [
+      "test.test_parser",
+      "test_positional_only_arguments[3.10-a, /, b1]"
+    ],
+    [
+      "test.test_parser",
+      "test_positional_only_arguments[3.10-a, /]"
+    ],
+    [
+      "test.test_parser",
+      "test_positional_only_arguments[3.10-a=1, /, b=3]"
+    ],
+    [
+      "test.test_parser",
+      "test_positional_only_arguments[3.10-a=1, /]"
+    ],
+    [
+      "test.test_parser",
+      "test_positional_only_arguments[3.6-a, /, **kwargs]"
+    ],
+    [
+      "test.test_parser",
+      "test_positional_only_arguments[3.6-a, /, *, b]"
+    ],
+    [
+      "test.test_parser",
+      "test_positional_only_arguments[3.6-a, /, b0]"
+    ],
+    [
+      "test.test_parser",
+      "test_positional_only_arguments[3.6-a, /, b1]"
+    ],
+    [
+      "test.test_parser",
+      "test_positional_only_arguments[3.6-a, /]"
+    ],
+    [
+      "test.test_parser",
+      "test_positional_only_arguments[3.6-a=1, /, b=3]"
+    ],
+    [
+      "test.test_parser",
+      "test_positional_only_arguments[3.6-a=1, /]"
+    ],
+    [
+      "test.test_parser",
+      "test_positional_only_arguments[3.7-a, /, **kwargs]"
+    ],
+    [
+      "test.test_parser",
+      "test_positional_only_arguments[3.7-a, /, *, b]"
+    ],
+    [
+      "test.test_parser",
+      "test_positional_only_arguments[3.7-a, /, b0]"
+    ],
+    [
+      "test.test_parser",
+      "test_positional_only_arguments[3.7-a, /, b1]"
+    ],
+    [
+      "test.test_parser",
+      "test_positional_only_arguments[3.7-a, /]"
+    ],
+    [
+      "test.test_parser",
+      "test_positional_only_arguments[3.7-a=1, /, b=3]"
+    ],
+    [
+      "test.test_parser",
+      "test_positional_only_arguments[3.7-a=1, /]"
+    ],
+    [
+      "test.test_parser",
+      "test_positional_only_arguments[3.8-a, /, **kwargs]"
+    ],
+    [
+      "test.test_parser",
+      "test_positional_only_arguments[3.8-a, /, *, b]"
+    ],
+    [
+      "test.test_parser",
+      "test_positional_only_arguments[3.8-a, /, b0]"
+    ],
+    [
+      "test.test_parser",
+      "test_positional_only_arguments[3.8-a, /, b1]"
+    ],
+    [
+      "test.test_parser",
+      "test_positional_only_arguments[3.8-a, /]"
+    ],
+    [
+      "test.test_parser",
+      "test_positional_only_arguments[3.8-a=1, /, b=3]"
+    ],
+    [
+      "test.test_parser",
+      "test_positional_only_arguments[3.8-a=1, /]"
+    ],
+    [
+      "test.test_parser",
+      "test_positional_only_arguments[3.9-a, /, **kwargs]"
+    ],
+    [
+      "test.test_parser",
+      "test_positional_only_arguments[3.9-a, /, *, b]"
+    ],
+    [
+      "test.test_parser",
+      "test_positional_only_arguments[3.9-a, /, b0]"
+    ],
+    [
+      "test.test_parser",
+      "test_positional_only_arguments[3.9-a, /, b1]"
+    ],
+    [
+      "test.test_parser",
+      "test_positional_only_arguments[3.9-a, /]"
+    ],
+    [
+      "test.test_parser",
+      "test_positional_only_arguments[3.9-a=1, /, b=3]"
+    ],
+    [
+      "test.test_parser",
+      "test_positional_only_arguments[3.9-a=1, /]"
+    ],
+    [
+      "test.test_parser",
+      "test_started_lambda_stmt[3.10]"
+    ],
+    [
+      "test.test_parser",
+      "test_started_lambda_stmt[3.6]"
+    ],
+    [
+      "test.test_parser",
+      "test_started_lambda_stmt[3.7]"
+    ],
+    [
+      "test.test_parser",
+      "test_started_lambda_stmt[3.8]"
+    ],
+    [
+      "test.test_parser",
+      "test_started_lambda_stmt[3.9]"
+    ],
+    [
+      "test.test_parser",
+      "test_subscope_names[3.10]"
+    ],
+    [
+      "test.test_parser",
+      "test_subscope_names[3.6]"
+    ],
+    [
+      "test.test_parser",
+      "test_subscope_names[3.7]"
+    ],
+    [
+      "test.test_parser",
+      "test_subscope_names[3.8]"
+    ],
+    [
+      "test.test_parser",
+      "test_subscope_names[3.9]"
+    ],
+    [
+      "test.test_parser",
+      "test_too_many_params"
+    ],
+    [
+      "test.test_parser",
+      "test_unicode_string"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_annotation_param[3.10]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_annotation_param[3.6]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_annotation_param[3.7]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_annotation_param[3.8]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_annotation_param[3.9]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_annotation_params[3.10]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_annotation_params[3.6]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_annotation_params[3.7]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_annotation_params[3.8]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_annotation_params[3.9]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_default_and_annotation_param[3.10]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_default_and_annotation_param[3.6]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_default_and_annotation_param[3.7]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_default_and_annotation_param[3.8]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_default_and_annotation_param[3.9]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_default_param[3.10]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_default_param[3.6]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_default_param[3.7]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_default_param[3.8]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_default_param[3.9]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_end_pos_line[3.10]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_end_pos_line[3.6]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_end_pos_line[3.7]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_end_pos_line[3.8]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_end_pos_line[3.9]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_is_definition[x = 3-0-True-False]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_is_definition[x, y = z-0-True-False]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_is_definition[x, y = z-1-True-False]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_is_definition[x, y = z-2-False-False0]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_is_definition[x, y = z-2-False-False1]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_is_definition[x.y = 3-0-False-False]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_is_definition[x.y = 3-1-True-False]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_is_definition[x.y = u.v = z-0-False-False]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_is_definition[x.y = u.v = z-1-True-False]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_is_definition[x.y = u.v = z-2-False-False]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_is_definition[x.y = u.v, w = z-3-True-False]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_is_definition[x.y = u.v, w = z-4-True-False]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_is_definition[x.y = u.v, w = z-5-False-False]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_is_definition[x: int = z-0-True-False]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_is_definition[x: int = z-1-False-False]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_is_definition[x: int = z-2-False-False]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_is_definition[x: int-0-True-False]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_is_definition[x: int-1-False-False]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_is_definition[x[0] = z-0-False-False]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_is_definition[x[0] = z-0-True-True]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_is_definition[x[0], y = z-0-False-False]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_is_definition[x[0], y = z-0-True-True]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_is_definition[x[0], y = z-2-False-False]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_is_definition[x[0], y = z-2-False-True]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_iter_funcdefs"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_raises"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_returns"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_with_stmt_get_test_node_from_name"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_yield_from"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_yields[3.10]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_yields[3.6]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_yields[3.7]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_yields[3.8]"
+    ],
+    [
+      "test.test_parser_tree",
+      "test_yields[3.9]"
+    ],
+    [
+      "test.test_parser_tree.TestsFunctionAndLambdaParsing",
+      "test_annotation[node0]"
+    ],
+    [
+      "test.test_parser_tree.TestsFunctionAndLambdaParsing",
+      "test_annotation[node1]"
+    ],
+    [
+      "test.test_parser_tree.TestsFunctionAndLambdaParsing",
+      "test_is_generator[node0]"
+    ],
+    [
+      "test.test_parser_tree.TestsFunctionAndLambdaParsing",
+      "test_is_generator[node1]"
+    ],
+    [
+      "test.test_parser_tree.TestsFunctionAndLambdaParsing",
+      "test_name[node0]"
+    ],
+    [
+      "test.test_parser_tree.TestsFunctionAndLambdaParsing",
+      "test_name[node1]"
+    ],
+    [
+      "test.test_parser_tree.TestsFunctionAndLambdaParsing",
+      "test_params[node0]"
+    ],
+    [
+      "test.test_parser_tree.TestsFunctionAndLambdaParsing",
+      "test_params[node1]"
+    ],
+    [
+      "test.test_parser_tree.TestsFunctionAndLambdaParsing",
+      "test_yields[node0]"
+    ],
+    [
+      "test.test_parser_tree.TestsFunctionAndLambdaParsing",
+      "test_yields[node1]"
+    ],
+    [
+      "test.test_pep8",
+      "test_eof_blankline"
+    ],
+    [
+      "test.test_pep8",
+      "test_eof_newline"
+    ],
+    [
+      "test.test_pep8",
+      "test_shebang"
+    ],
+    [
+      "test.test_pgen2",
+      "test_ambiguities[foo: bar | 'x'\\nbar: 'x'\\n-foo is ambiguous.*given a ReservedString\\\\(x\\\\).*bar or foo]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_ambiguities[foo: bar | baz\\nbar: 'x'\\nbaz: \"x\"\\n-foo is ambiguous.*given a ReservedString\\\\(x\\\\).*bar or baz]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_ambiguities[foo: bar | baz\\nbar: NAME\\nbaz: NAME\\n-foo is ambiguous.*given a PythonTokenTypes\\\\.NAME.*bar or baz]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_ambiguities[outer: \"a\" [inner] \"b\" \"c\"\\ninner: \"b\" \"c\" [inner]\\n-outer is ambiguous.*given a ReservedString\\\\(b\\\\).*inner or outer]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_ambiguities[outer: \"a\" [middle] \"b\" \"c\"\\nmiddle: inner\\ninner: \"b\" \"c\" [inner]\\n-outer is ambiguous.*given a ReservedString\\\\(b\\\\).*middle or outer]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_1[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_1[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_1[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_1[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_1[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_2[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_2[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_2[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_2[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_2[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_3[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_3[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_3[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_3[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_3[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_4[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_4[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_4[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_4[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_4[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_5[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_5[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_5[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_5[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_5[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_6[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_6[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_6[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_6[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_6[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_7[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_7[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_7[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_7[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_7[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_8[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_8[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_8[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_8[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_annotation_8[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_for[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_for[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_for[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_for[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_for[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_for_comprehension_newline[3.10-  [\\n    1 async for a in b\\n  ]]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_for_comprehension_newline[3.10-[1 async for a in b\\n    ]]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_for_comprehension_newline[3.10-[1 async\\n    for a in b\\n    ]]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_for_comprehension_newline[3.10-[\\n    1\\n    async for a in b\\n    ]]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_for_comprehension_newline[3.10-[\\n    1\\n    async for a\\n    in b\\n    ]]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_for_comprehension_newline[3.10-[\\n    1\\n    async\\n    for\\n    a\\n    in\\n    b\\n    ]]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_for_comprehension_newline[3.6-  [\\n    1 async for a in b\\n  ]]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_for_comprehension_newline[3.6-[1 async for a in b\\n    ]]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_for_comprehension_newline[3.6-[1 async\\n    for a in b\\n    ]]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_for_comprehension_newline[3.6-[\\n    1\\n    async for a in b\\n    ]]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_for_comprehension_newline[3.6-[\\n    1\\n    async for a\\n    in b\\n    ]]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_for_comprehension_newline[3.6-[\\n    1\\n    async\\n    for\\n    a\\n    in\\n    b\\n    ]]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_for_comprehension_newline[3.7-  [\\n    1 async for a in b\\n  ]]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_for_comprehension_newline[3.7-[1 async for a in b\\n    ]]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_for_comprehension_newline[3.7-[1 async\\n    for a in b\\n    ]]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_for_comprehension_newline[3.7-[\\n    1\\n    async for a in b\\n    ]]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_for_comprehension_newline[3.7-[\\n    1\\n    async for a\\n    in b\\n    ]]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_for_comprehension_newline[3.7-[\\n    1\\n    async\\n    for\\n    a\\n    in\\n    b\\n    ]]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_for_comprehension_newline[3.8-  [\\n    1 async for a in b\\n  ]]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_for_comprehension_newline[3.8-[1 async for a in b\\n    ]]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_for_comprehension_newline[3.8-[1 async\\n    for a in b\\n    ]]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_for_comprehension_newline[3.8-[\\n    1\\n    async for a in b\\n    ]]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_for_comprehension_newline[3.8-[\\n    1\\n    async for a\\n    in b\\n    ]]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_for_comprehension_newline[3.8-[\\n    1\\n    async\\n    for\\n    a\\n    in\\n    b\\n    ]]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_for_comprehension_newline[3.9-  [\\n    1 async for a in b\\n  ]]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_for_comprehension_newline[3.9-[1 async for a in b\\n    ]]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_for_comprehension_newline[3.9-[1 async\\n    for a in b\\n    ]]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_for_comprehension_newline[3.9-[\\n    1\\n    async for a in b\\n    ]]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_for_comprehension_newline[3.9-[\\n    1\\n    async for a\\n    in b\\n    ]]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_for_comprehension_newline[3.9-[\\n    1\\n    async\\n    for\\n    a\\n    in\\n    b\\n    ]]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_var[3.10-async = 1]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_var[3.10-await = 1]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_var[3.10-def async(): pass]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_var[3.6-async = 1]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_var[3.6-await = 1]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_var[3.6-def async(): pass]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_var[3.7-async = 1]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_var[3.7-await = 1]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_var[3.7-def async(): pass]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_var[3.8-async = 1]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_var[3.8-await = 1]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_var[3.8-def async(): pass]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_var[3.9-async = 1]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_var[3.9-await = 1]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_var[3.9-def async(): pass]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_with[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_with[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_with[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_with[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_with[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_with_invalid[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_with_invalid[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_with_invalid[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_with_invalid[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_async_with_invalid[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_await_expr[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_await_expr[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_await_expr[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_await_expr[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_await_expr[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_class_new_syntax[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_class_new_syntax[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_class_new_syntax[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_class_new_syntax[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_class_new_syntax[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_dict_unpacking[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_dict_unpacking[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_dict_unpacking[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_dict_unpacking[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_dict_unpacking[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_ellipsis[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_ellipsis[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_ellipsis[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_ellipsis[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_ellipsis[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_except_new[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_except_new[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_except_new[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_except_new[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_except_new[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_except_old[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_except_old[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_except_old[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_except_old[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_except_old[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_formfeed[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_formfeed[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_formfeed[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_formfeed[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_formfeed[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_left_recursion"
+    ],
+    [
+      "test.test_pgen2",
+      "test_long_notation[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_long_notation[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_long_notation[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_long_notation[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_long_notation[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_matrix_multiplication_operator[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_matrix_multiplication_operator[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_matrix_multiplication_operator[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_matrix_multiplication_operator[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_matrix_multiplication_operator[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_multiline_bytes_literals[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_multiline_bytes_literals[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_multiline_bytes_literals[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_multiline_bytes_literals[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_multiline_bytes_literals[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_multiline_bytes_tripquote_literals[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_multiline_bytes_tripquote_literals[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_multiline_bytes_tripquote_literals[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_multiline_bytes_tripquote_literals[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_multiline_bytes_tripquote_literals[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_multiline_str_literals[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_multiline_str_literals[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_multiline_str_literals[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_multiline_str_literals[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_multiline_str_literals[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_new_binary_notation[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_new_binary_notation[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_new_binary_notation[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_new_binary_notation[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_new_binary_notation[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_new_octal_notation[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_new_octal_notation[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_new_octal_notation[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_new_octal_notation[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_new_octal_notation[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_old_octal_notation[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_old_octal_notation[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_old_octal_notation[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_old_octal_notation[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_old_octal_notation[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_parser_idempotency_extended_unpacking[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_parser_idempotency_extended_unpacking[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_parser_idempotency_extended_unpacking[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_parser_idempotency_extended_unpacking[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_parser_idempotency_extended_unpacking[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_py2_backticks[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_py2_backticks[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_py2_backticks[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_py2_backticks[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_py2_backticks[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_py2_string_prefixes[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_py2_string_prefixes[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_py2_string_prefixes[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_py2_string_prefixes[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_py2_string_prefixes[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_py3_rb[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_py3_rb[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_py3_rb[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_py3_rb[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_py3_rb[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_2x_style_2[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_2x_style_2[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_2x_style_2[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_2x_style_2[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_2x_style_2[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_2x_style_3[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_2x_style_3[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_2x_style_3[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_2x_style_3[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_2x_style_3[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_2x_style_invalid_1[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_2x_style_invalid_1[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_2x_style_invalid_1[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_2x_style_invalid_1[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_2x_style_invalid_1[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_3x_style[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_3x_style[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_3x_style[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_3x_style[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_3x_style[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_3x_style_1[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_3x_style_1[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_3x_style_1[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_3x_style_1[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_3x_style_1[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_3x_style_invalid_1[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_3x_style_invalid_1[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_3x_style_invalid_1[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_3x_style_invalid_1[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_3x_style_invalid_1[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_3x_style_invalid_2[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_3x_style_invalid_2[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_3x_style_invalid_2[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_3x_style_invalid_2[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_3x_style_invalid_2[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_3x_style_invalid_3[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_3x_style_invalid_3[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_3x_style_invalid_3[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_3x_style_invalid_3[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_3x_style_invalid_3[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_3x_style_invalid_4[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_3x_style_invalid_4[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_3x_style_invalid_4[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_3x_style_invalid_4[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_raise_3x_style_invalid_4[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_set_literal_1[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_set_literal_1[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_set_literal_1[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_set_literal_1[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_set_literal_1[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_set_literal_2[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_set_literal_2[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_set_literal_2[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_set_literal_2[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_set_literal_2[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_set_literal_3[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_set_literal_3[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_set_literal_3[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_set_literal_3[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_set_literal_3[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_set_literal_4[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_set_literal_4[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_set_literal_4[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_set_literal_4[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_set_literal_4[3.9]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_yield_from[3.10]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_yield_from[3.6]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_yield_from[3.7]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_yield_from[3.8]"
+    ],
+    [
+      "test.test_pgen2",
+      "test_yield_from[3.9]"
+    ],
+    [
+      "test.test_prefix",
+      "test_prefix_splitting_types[ \\t -types5]"
+    ],
+    [
+      "test.test_prefix",
+      "test_prefix_splitting_types[ \\t-types4]"
+    ],
+    [
+      "test.test_prefix",
+      "test_prefix_splitting_types[# -types0]"
+    ],
+    [
+      "test.test_prefix",
+      "test_prefix_splitting_types[\\\\\\n-types3]"
+    ],
+    [
+      "test.test_prefix",
+      "test_prefix_splitting_types[\\r\\n-types1]"
+    ],
+    [
+      "test.test_prefix",
+      "test_prefix_splitting_types[\\ufeff # -types6]"
+    ],
+    [
+      "test.test_prefix",
+      "test_prefix_splitting_types[\\x0c-types2]"
+    ],
+    [
+      "test.test_prefix",
+      "test_simple_prefix_splitting[  \\n -tokens6]"
+    ],
+    [
+      "test.test_prefix",
+      "test_simple_prefix_splitting[  \\n-tokens5]"
+    ],
+    [
+      "test.test_prefix",
+      "test_simple_prefix_splitting[ # -tokens2]"
+    ],
+    [
+      "test.test_prefix",
+      "test_simple_prefix_splitting[ # \\n-tokens3]"
+    ],
+    [
+      "test.test_prefix",
+      "test_simple_prefix_splitting[ # \\x0c\\n-tokens4]"
+    ],
+    [
+      "test.test_prefix",
+      "test_simple_prefix_splitting[ \\r\\n-tokens9]"
+    ],
+    [
+      "test.test_prefix",
+      "test_simple_prefix_splitting[ \\x0c -tokens7]"
+    ],
+    [
+      "test.test_prefix",
+      "test_simple_prefix_splitting[ \\x0c -tokens8]"
+    ],
+    [
+      "test.test_prefix",
+      "test_simple_prefix_splitting[#-tokens1]"
+    ],
+    [
+      "test.test_prefix",
+      "test_simple_prefix_splitting[-tokens0]"
+    ],
+    [
+      "test.test_prefix",
+      "test_simple_prefix_splitting[\\\\\\n-tokens10]"
+    ],
+    [
+      "test.test_prefix",
+      "test_simple_prefix_splitting[\\\\\\r\\n-tokens11]"
+    ],
+    [
+      "test.test_prefix",
+      "test_simple_prefix_splitting[\\t\\t\\n\\t-tokens12]"
+    ],
+    [
+      "test.test_prefix",
+      "test_utf8_bom"
+    ],
+    [
+      "test.test_python_errors",
+      "test_continue_in_finally"
+    ],
+    [
+      "test.test_python_errors",
+      "test_default_except_error_postition"
+    ],
+    [
+      "test.test_python_errors",
+      "test_escape_decode_literals[3.10]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_escape_decode_literals[3.6]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_escape_decode_literals[3.7]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_escape_decode_literals[3.8]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_escape_decode_literals[3.9]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_forbidden_name[False-(a, *{target}), c = d]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_forbidden_name[False-a, b, *{target}, c = d]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_forbidden_name[False-a, b, {target}, c = d]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_forbidden_name[False-for (x, *{target}), q in y: pass]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_forbidden_name[False-for x, q, *{target} in y: pass]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_forbidden_name[False-for x, q, {target} in y: pass]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_forbidden_name[False-for x, {target} in y: pass]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_forbidden_name[None-(a, *{target}), c = d]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_forbidden_name[None-a, b, *{target}, c = d]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_forbidden_name[None-a, b, {target}, c = d]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_forbidden_name[None-for (x, *{target}), q in y: pass]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_forbidden_name[None-for x, q, *{target} in y: pass]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_forbidden_name[None-for x, q, {target} in y: pass]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_forbidden_name[None-for x, {target} in y: pass]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_forbidden_name[True-(a, *{target}), c = d]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_forbidden_name[True-a, b, *{target}, c = d]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_forbidden_name[True-a, b, {target}, c = d]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_forbidden_name[True-for (x, *{target}), q in y: pass]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_forbidden_name[True-for x, q, *{target} in y: pass]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_forbidden_name[True-for x, q, {target} in y: pass]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_forbidden_name[True-for x, {target} in y: pass]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_forbidden_name[__debug__-(a, *{target}), c = d]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_forbidden_name[__debug__-a, b, *{target}, c = d]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_forbidden_name[__debug__-a, b, {target}, c = d]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_forbidden_name[__debug__-for (x, *{target}), q in y: pass]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_forbidden_name[__debug__-for x, q, *{target} in y: pass]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_forbidden_name[__debug__-for x, q, {target} in y: pass]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_forbidden_name[__debug__-for x, {target} in y: pass]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_future_import_first"
+    ],
+    [
+      "test.test_python_errors",
+      "test_indentation_errors[ 1-positions0]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_indentation_errors[def x():\\n    1\\n 2-positions1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_indentation_errors[def x():\\n 1\\n  2-positions2]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_indentation_errors[def x():\\n1-positions3]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_invalid_fstrings[f\"\\\\\"-invalid syntax]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_invalid_fstrings[f'{1+}'-invalid syntax]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_invalid_fstrings[fr\"\\\\\"-invalid syntax]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_named_argument_issues[3.10]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_named_argument_issues[3.6]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_named_argument_issues[3.7]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_named_argument_issues[3.8]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_named_argument_issues[3.9]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_non_async_in_async"
+    ],
+    [
+      "test.test_python_errors",
+      "test_paren_kwarg"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[ foo]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[\"\" \"\" = 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[\"\" = 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[\"\"\"]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[\"]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[\"s\" b\"\" \"\"]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[\"s\" b\"\"]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[\"test\" += 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[''']"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[']"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[((())): int]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[(()): int]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[((a, b) := (1, 2))]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[((a[i]) := x)]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[((await a) := x)]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[((lambda: x) := 1)]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[(): int]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[(False := 1)]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[(None := 1)]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[(True := 1)]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[(True,) = x]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[([False], a) = x]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[([a, b] := [1, 2])]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[(__debug__ := 1)]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[(a + b := 1)]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[(a if a else a) = a]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[(a(i) := x)]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[(a, b) += 3]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[(a, b): int]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[(a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a, *d) = x]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[(a.b := c)]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[(a[i] := x)]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[(await a := x)]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[(lambda: x := 1)]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[(x for 1 in y)]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[(x for x in y) = 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[(x if x else y) += 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[(x, y if a else q) += 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[(x,) += 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[(yield from x) += 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[(yield) += 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[({a, b} := {1, 2})]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[({a: b} := {1: 2})]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[*a += 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[*a = 3]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[*a, *b = 3, 3]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[*star,: int]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[+a += 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[... += 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[... = 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[1 += 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[1 +]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[1 = 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[1 and 1 = 3]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[1 | 1 = 3]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[1**1 = 3]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[1.0 += 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[?]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[None += 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[None = 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[True: int]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[[(i.i:= 0) for ((i), j) in range(5)]]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[[(i:= 0) for ((i), j) in range(5)]]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[[(i:= 0) for ((i), j), in range(5)]]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[[(i:= 0) for ((i), j.i), in range(5)]]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[[*[] for a in [1]]]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[[1,2] += 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[[False and (i:= 0) for i, j in range(5)]]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[[[(i:= i) for j in range(5)] for i in range(5)]]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[[] += 10]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[[] += 11]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[[]: int]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[[a, 1] += 3]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[[a, b] += 3]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[[a, b]: int]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[[i for i, j in range(5) if True or (i:= 1)]]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[[i+1 for i in (i:= range(5))]]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[[i+1 for i in (j:= range(5))]]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[[i+1 for i in (lambda: (j:= range(5)))()]]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[[i:= 0 for i, j in range(5)]]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[[x for 1 in y]]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[[x for a, 3 in y]]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[[x for x in y] = 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[\\\\blub]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[\\ndef glob():\\n    global x\\n    x: foo = 3\\n]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[\\ndef glob():\\n    x = 3\\n    global x]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[\\ndef glob():\\n    x = 3\\n    nonlocal x]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[\\ndef glob():\\n    x = 3\\n    x.z\\n    global x]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[\\ndef glob():\\n    x = 3\\n    x.z\\n    nonlocal x]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[\\ndef glob():\\n    x.a: foo\\n    global x]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[\\ndef glob():\\n    x: foo = 5\\n    global x]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[\\ndef glob():\\n    x: foo = 5\\n    x\\n    global x]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[\\ndef glob():\\n    x: foo\\n    global x]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[\\ndef glob():\\n    x[0]: foo\\n    global x]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[\\ndef glob():\\n    x\\n    global x]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[\\ndef glob():\\n    x\\n    nonlocal x]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[\\ndef glob(x):\\n    global x\\n]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[\\ndef glob(x):\\n    nonlocal x\\n]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[\\ndef x():\\n    a = 4\\n    def y():\\n        global a\\n        nonlocal a\\n]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[\\ndef x():\\n    a = 4\\n    def y():\\n        global a\\n        print(a)\\n        def z():\\n            nonlocal a\\n]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[\\ndef x():\\n    a =3\\n    def z():\\n        nonlocal a\\n        a = 3\\n        nonlocal a\\n]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[\\ndef x():\\n    def y():\\n        nonlocal a\\n]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[\\ndef x():\\n    nonlocal a\\n]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[__debug__ = 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[a + b += 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[a == b = 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[a > 1 += 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[a and b += 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[a() += 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[a, 1 = x]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[a, b += 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[a, b += 3]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[a, b: int = 3]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[async def bla():\\n def x():  await bla()]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[async def foo(): await x = 3]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[async def foo(): yield from []]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[async def foo():\\n yield x\\n return 10]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[async def foo():\\n yield x\\n return 11]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[b\"\" \"\" b\"\" \"\"]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[b\"\" = 10]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[b\"\" = 11]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[b\"\\\\\"]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[b\"\\\\x\"]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[b\"\\xe4\"]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[b\"s\" f\"\"]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[break]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[class Example:\\n [(j := i) for i in range(5)]]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[class X(base for base in bases): pass]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[continue]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[def f():\\n  def f():\\n    def f():\\n      def f():\\n        def f():\\n          def f():\\n            def f():\\n              def f():\\n                def f():\\n                  def f():\\n                    def f():\\n                      def f():\\n                        def f():\\n                          def f():\\n                            def f():\\n                              def f():\\n                                def f():\\n                                  def f():\\n                                    def f():\\n                                      def f():\\n                                        def f():\\n                                          def f():\\n                                            def f():\\n                                              def f():\\n                                                def f():\\n                                                  def f():\\n                                                    def f():\\n                                                      def f():\\n                                                        def f():\\n                                                          def f():\\n                                                            def f():\\n                                                              def f():\\n                                                                def f():\\n                                                                  def f():\\n                                                                    def f():\\n                                                                      def f():\\n                                                                        def f():\\n                                                                          def f():\\n                                                                            def f():\\n                                                                              def f():\\n                                                                                def f():\\n                                                                                  def f():\\n                                                                                    def f():\\n                                                                                      def f():\\n                                                                                        def f():\\n                                                                                          def f():\\n                                                                                            def f():\\n                                                                                              def f():\\n                                                                                                def f():\\n                                                                                                  def f():\\n                                                                                                    def f():\\n                                                                                                      def f():\\n                                                                                                        def f():\\n                                                                                                          def f():\\n                                                                                                            def f():\\n                                                                                                              def f():\\n                                                                                                                def f():\\n                                                                                                                  def f():\\n                                                                                                                    def f():\\n                                                                                                                      def f():\\n                                                                                                                        def f():\\n                                                                                                                          def f():\\n                                                                                                                            def f():\\n                                                                                                                              def f():\\n                                                                                                                                def f():\\n                                                                                                                                  def f():\\n                                                                                                                                    def f():\\n                                                                                                                                      def f():\\n                                                                                                                                        def f():\\n                                                                                                                                          def f():\\n                                                                                                                                            def f():\\n                                                                                                                                              def f():\\n                                                                                                                                                def f():\\n                                                                                                                                                  def f():\\n                                                                                                                                                    def f():\\n                                                                                                                                                      def f():\\n                                                                                                                                                        def f():\\n                                                                                                                                                          def f():\\n                                                                                                                                                            def f():\\n                                                                                                                                                              def f():\\n                                                                                                                                                                def f():\\n                                                                                                                                                                  def f():\\n                                                                                                                                                                    def f():\\n                                                                                                                                                                      def f():\\n                                                                                                                                                                        def f():\\n                                                                                                                                                                          def f():\\n                                                                                                                                                                            def f():\\n                                                                                                                                                                              def f():\\n                                                                                                                                                                                def f():\\n                                                                                                                                                                                  def f():\\n                                                                                                                                                                                    def f():\\n                                                                                                                                                                                      def f():\\n                                                                                                                                                                                        def f():\\n                                                                                                                                                                                          def f():\\n                                                                                                                                                                                            def f():\\n                                                                                                                                                                                              def f():\\n                                                                                                                                                                                                def f():\\n                                                                                                                                                                                                  def f():\\n                                                                                                                                                                                                    def f():\\n                                                                                                                                                                                                      def f():\\n                                                                                                                                                                                                        pass]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[def f(x, x): pass]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[def f(x=3, y): pass]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[def foo(): (yield 1) = 3]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[def foo(): x = yield 1 = 3]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[def x(): from math import *]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[def x():\\n    1\\n 2]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[def x():\\n 1\\n  2]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[def x(*): pass]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[del *a, b]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[del None]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[del bar, 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[f\"s\" b\"\"]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[f\"xxx\" += 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[f\"{#}\"]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[f\"{'\\\\'}\"]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[f\"{'\\\\n'}\"]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[f\"{\\\\}\"]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[f\"{}\"]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[f'{\"}'0]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[f'{\"}'1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[f'{'0]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[f'{'1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[f'{1!b}']"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[f'{1:{5:{3}}}']"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[f'{1;1}']"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[f'{1=!b}']"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[f'{a;}']"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[f'{b\"\" \"\"}']"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[f'{continue}']"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[f'}']"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[f() += 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[f(**x, *y)]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[f(**x, y)]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[f(**x, y=3, z)]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[f(lambda: 1=1)]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[f(x for x in bar, 1)]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[f(x=1, x=2)]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[f(x=2, y)]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[foo() = 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[foo(+a=3)]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[for (not 1) in []: pass]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[for x, 1 in []: pass]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[from .__future__ import whatever]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[from __future__ import braces]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[from __future__ import whatever]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[from foo import a,]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[if 1: blubb\\nif 1:\\npass\\nTrue and False]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[if 1:\\nfoo]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[lambda a: 1 = 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[lambda x:None+=1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[lambda x=3, y: x]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[nonlocal a]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[not 1 = 3]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[return]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[u\"\"\"\\\\U\"\"\"]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[u\"\\\\\"]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[u\"\\\\Uffffffff\"]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[u\"\\\\u\"]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[u\"\\\\x\"]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[u'''\\\\N{}''']"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[u'\\\\N{foo}']"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[with x as foo(): pass]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[with x() as __debug__: pass]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[yield from []]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[yield]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[{**{} for a in [1]}]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[{*x} += 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[{1} += 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[{a, b} = 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[{a: b} = 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[{a:b} += 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[{x for 1 in y}]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[{x for x in y} = 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[{x:x for 1 in y}]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[{x:x for x in y} = 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[{} += 1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[{}: int]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_python_exception_matches[~ 1 = 3]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_repeated_kwarg"
+    ],
+    [
+      "test.test_python_errors",
+      "test_starred_expr[((*z)) = 1-False]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_starred_expr[(*y) = 1-False]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_starred_expr[*x = 2-False]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_starred_expr[[*(1,2,3), *(4,5,6)]-True]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_starred_expr[[*(1,2,3),]-True]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_starred_expr[[*(1,2,3)]-True]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_starred_expr[[0, *(1,2,3)]-True]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_starred_expr[a, ((*b)), c = 1-True]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_starred_expr[a, (*b), c = 1-True]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_starred_expr[a, (*b, c), d = 1-True]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_starred_expr[a, *b = 1-True]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_starred_expr[a, *b, c = 1-True]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_starred_expr[{*(1,2,3), *(4,5,6)}-True]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_starred_expr[{*(1,2,3),}-True]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_starred_expr[{*(1,2,3)}-True]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_starred_expr[{0, *(4,5,6)}-True]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_statically_nested_blocks"
+    ],
+    [
+      "test.test_python_errors",
+      "test_syntax_errors[1 + * * 2-positions13]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_syntax_errors[1 +-positions0]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_syntax_errors[1 +\\n-positions1]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_syntax_errors[1 +\\n2 +-positions2]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_syntax_errors[1+?-positions7]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_syntax_errors[? * ?-positions12]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_syntax_errors[? ?-positions10]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_syntax_errors[?-positions8]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_syntax_errors[??-positions9]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_syntax_errors[?\\n1\\n?-positions14]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_syntax_errors[?\\n?-positions11]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_syntax_errors[[\\n-positions4]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_syntax_errors[[\\ndef x(): pass-positions5]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_syntax_errors[[\\nif 1: pass-positions6]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_syntax_errors[x + 2-positions3]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_too_many_levels_of_indentation"
+    ],
+    [
+      "test.test_python_errors",
+      "test_trailing_comma[from foo import (\\nbar,\\n rab,\\n)]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_trailing_comma[from foo import (bar, rab, )]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_unparenthesized_genexp[a((a for a in b), c)-True]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_unparenthesized_genexp[a(a for a in b)-True]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_unparenthesized_genexp[a(a for a in b, a)-False]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_unparenthesized_genexp[a(a for a in b,)-False]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_unparenthesized_genexp[a(a, a for a in b)-False]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_unparenthesized_genexp[a(a, b, (a for a in b), c, d)-True]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_unparenthesized_genexp[a(a, b, a for a in b, c, d)-False]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_unparenthesized_genexp[a(c, (a for a in b))-True]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_valid_fstrings[f\"\\\\\"\"]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_valid_fstrings[f\"\\\\\\\\\\\\\"\"]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_valid_fstrings[f'{*args,}']"
+    ],
+    [
+      "test.test_python_errors",
+      "test_valid_fstrings[fr\"\\\\\"\"]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_valid_fstrings[fr\"\\\\\\\\\\\\\"\"]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_valid_fstrings[print(f'Some {x:.2f} and some {y}')]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_valid_namedexpr[[total := total + v for v in range(10)]]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_valid_namedexpr[[x4 := x ** 5 for x in range(7)]]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_valid_namedexpr[a = (b := 1)]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_valid_namedexpr[numbers = [y := math.factorial(x), y**2, y**3]]"
+    ],
+    [
+      "test.test_python_errors",
+      "test_valid_namedexpr[while chunk := file.read(2):\\n pass]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_backslash"
+    ],
+    [
+      "test.test_tokenize",
+      "test_brackets_no_indentation"
+    ],
+    [
+      "test.test_tokenize",
+      "test_carriage_return"
+    ],
+    [
+      "test.test_tokenize",
+      "test_end_pos_multi_line"
+    ],
+    [
+      "test.test_tokenize",
+      "test_end_pos_one_line"
+    ],
+    [
+      "test.test_tokenize",
+      "test_endmarker_end_pos"
+    ],
+    [
+      "test.test_tokenize",
+      "test_error_literal"
+    ],
+    [
+      "test.test_tokenize",
+      "test_error_string"
+    ],
+    [
+      "test.test_tokenize",
+      "test_error_token_after_dedent"
+    ],
+    [
+      "test.test_tokenize",
+      "test_form_feed"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_assignment_expression[3.10-f\"{(x:=10)}\"-types1]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_assignment_expression[3.10-f\"{x:=10}\"-types0]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_assignment_expression[3.8-f\"{(x:=10)}\"-types1]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_assignment_expression[3.8-f\"{x:=10}\"-types0]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_assignment_expression[3.9-f\"{(x:=10)}\"-types1]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_assignment_expression[3.9-f\"{x:=10}\"-types0]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_end_error_pos[3.10]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_end_error_pos[3.8]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_end_error_pos[3.9]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.10-f\" \"{}-types3]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.10-f\" {}\"-types2]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.10-f\"\"\"abc\\ndef\"\"\"-types7]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.10-f\"\"\"abc{\\n123}def\"\"\"-types8]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.10-f\"\"-types1]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.10-f\"-types0]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.10-f\"Some {x:.2f}{y}\"-types6]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.10-f\"\\\\\"\"-types4]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.10-f\"\\\\\"\"-types5]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.10-f\"\\\\\\n{123}\\\\\\n\"-types10]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.10-f\"abc\\\\\\ndef\"-types9]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.10-f\"abc\\ndef\"-types13]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.10-f\"{ \"\"}\"-types15]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.10-f\"{ f\"\"}\"-types16]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.10-f\"{123:.2\\\\\\nf}\"-types12]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.10-f\"{\\\\\\n123}\"-types11]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.10-print(f\"Some {x:.2f}a{y}\")-types14]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.6-f\" \"{}-types3]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.6-f\" {}\"-types2]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.6-f\"\"\"abc\\ndef\"\"\"-types7]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.6-f\"\"\"abc{\\n123}def\"\"\"-types8]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.6-f\"\"-types1]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.6-f\"-types0]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.6-f\"Some {x:.2f}{y}\"-types6]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.6-f\"\\\\\"\"-types4]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.6-f\"\\\\\"\"-types5]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.6-f\"\\\\\\n{123}\\\\\\n\"-types10]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.6-f\"abc\\\\\\ndef\"-types9]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.6-f\"abc\\ndef\"-types13]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.6-f\"{ \"\"}\"-types15]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.6-f\"{ f\"\"}\"-types16]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.6-f\"{123:.2\\\\\\nf}\"-types12]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.6-f\"{\\\\\\n123}\"-types11]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.6-print(f\"Some {x:.2f}a{y}\")-types14]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.7-f\" \"{}-types3]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.7-f\" {}\"-types2]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.7-f\"\"\"abc\\ndef\"\"\"-types7]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.7-f\"\"\"abc{\\n123}def\"\"\"-types8]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.7-f\"\"-types1]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.7-f\"-types0]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.7-f\"Some {x:.2f}{y}\"-types6]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.7-f\"\\\\\"\"-types4]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.7-f\"\\\\\"\"-types5]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.7-f\"\\\\\\n{123}\\\\\\n\"-types10]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.7-f\"abc\\\\\\ndef\"-types9]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.7-f\"abc\\ndef\"-types13]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.7-f\"{ \"\"}\"-types15]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.7-f\"{ f\"\"}\"-types16]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.7-f\"{123:.2\\\\\\nf}\"-types12]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.7-f\"{\\\\\\n123}\"-types11]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.7-print(f\"Some {x:.2f}a{y}\")-types14]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.8-f\" \"{}-types3]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.8-f\" {}\"-types2]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.8-f\"\"\"abc\\ndef\"\"\"-types7]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.8-f\"\"\"abc{\\n123}def\"\"\"-types8]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.8-f\"\"-types1]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.8-f\"-types0]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.8-f\"Some {x:.2f}{y}\"-types6]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.8-f\"\\\\\"\"-types4]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.8-f\"\\\\\"\"-types5]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.8-f\"\\\\\\n{123}\\\\\\n\"-types10]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.8-f\"abc\\\\\\ndef\"-types9]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.8-f\"abc\\ndef\"-types13]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.8-f\"{ \"\"}\"-types15]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.8-f\"{ f\"\"}\"-types16]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.8-f\"{123:.2\\\\\\nf}\"-types12]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.8-f\"{\\\\\\n123}\"-types11]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.8-print(f\"Some {x:.2f}a{y}\")-types14]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.9-f\" \"{}-types3]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.9-f\" {}\"-types2]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.9-f\"\"\"abc\\ndef\"\"\"-types7]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.9-f\"\"\"abc{\\n123}def\"\"\"-types8]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.9-f\"\"-types1]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.9-f\"-types0]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.9-f\"Some {x:.2f}{y}\"-types6]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.9-f\"\\\\\"\"-types4]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.9-f\"\\\\\"\"-types5]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.9-f\"\\\\\\n{123}\\\\\\n\"-types10]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.9-f\"abc\\\\\\ndef\"-types9]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.9-f\"abc\\ndef\"-types13]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.9-f\"{ \"\"}\"-types15]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.9-f\"{ f\"\"}\"-types16]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.9-f\"{123:.2\\\\\\nf}\"-types12]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.9-f\"{\\\\\\n123}\"-types11]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_fstring_token_types[3.9-print(f\"Some {x:.2f}a{y}\")-types14]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_function_whitespace"
+    ],
+    [
+      "test.test_tokenize",
+      "test_identifier_contains_unicode"
+    ],
+    [
+      "test.test_tokenize",
+      "test_indent_error_recovery"
+    ],
+    [
+      "test.test_tokenize",
+      "test_quoted_strings"
+    ],
+    [
+      "test.test_tokenize",
+      "test_simple_no_whitespace"
+    ],
+    [
+      "test.test_tokenize",
+      "test_simple_with_whitespace"
+    ],
+    [
+      "test.test_tokenize",
+      "test_token_types[  )\\n foo-types11]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_token_types[  foo\\n bar \\n baz-types2]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_token_types[  foo\\n bar-types1]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_token_types[ 1 \\\\\\ndef-types13]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_token_types[ \\x00a-types9]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_token_types[ foo-types0]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_token_types[ foo\\nbar-types3]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_token_types[1foo1-types4]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_token_types[\\u0bae\\u0bc6\\u0bb2\\u0bcd\\u0bb2\\u0bbf\\u0ba9\\u0bae\\u0bcd-types5]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_token_types[\\xb2-types6]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_token_types[\\xe4\\xb2\\xf6-types7]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_token_types[\\xe4\\xe4\\xb2\\xb9\\xf6\\xf6-types8]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_token_types[a\\n b\\n  )\\n c-types12]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_token_types[class BaseCache:\\n        a\\n    def\\n        b\\n    def\\n        c\\n-types10]"
+    ],
+    [
+      "test.test_tokenize",
+      "test_tokenize_multiline_I"
+    ],
+    [
+      "test.test_tokenize",
+      "test_tokenize_multiline_II"
+    ],
+    [
+      "test.test_tokenize",
+      "test_tokenize_multiline_III"
+    ],
+    [
+      "test.test_tokenize",
+      "test_ur_literals"
+    ],
+    [
+      "test.test_utils",
+      "test_bytes_to_unicode_failing_encoding[# coding: wtf-12\\nfoo-replace]"
+    ],
+    [
+      "test.test_utils",
+      "test_bytes_to_unicode_failing_encoding[# coding: wtf-12\\nfoo-strict]"
+    ],
+    [
+      "test.test_utils",
+      "test_parse_version_string[3-version0]"
+    ],
+    [
+      "test.test_utils",
+      "test_parse_version_string[3.10-version3]"
+    ],
+    [
+      "test.test_utils",
+      "test_parse_version_string[3.10a9-version4]"
+    ],
+    [
+      "test.test_utils",
+      "test_parse_version_string[3.10b9-version5]"
+    ],
+    [
+      "test.test_utils",
+      "test_parse_version_string[3.10rc9-version6]"
+    ],
+    [
+      "test.test_utils",
+      "test_parse_version_string[3.6-version1]"
+    ],
+    [
+      "test.test_utils",
+      "test_parse_version_string[3.6.10-version2]"
+    ],
+    [
+      "test.test_utils",
+      "test_python_bytes_to_unicode_unicode_text"
+    ],
+    [
+      "test.test_utils",
+      "test_split_lines[-expected_result10-False]"
+    ],
+    [
+      "test.test_utils",
+      "test_split_lines[-expected_result11-True]"
+    ],
+    [
+      "test.test_utils",
+      "test_split_lines[\\n-expected_result12-False]"
+    ],
+    [
+      "test.test_utils",
+      "test_split_lines[\\n-expected_result13-True]"
+    ],
+    [
+      "test.test_utils",
+      "test_split_lines[\\r-expected_result14-False]"
+    ],
+    [
+      "test.test_utils",
+      "test_split_lines[\\r-expected_result15-True]"
+    ],
+    [
+      "test.test_utils",
+      "test_split_lines[\\x0casd\\r\\n-expected_result8-False]"
+    ],
+    [
+      "test.test_utils",
+      "test_split_lines[\\x0casd\\r\\n-expected_result9-True]"
+    ],
+    [
+      "test.test_utils",
+      "test_split_lines[\\x1c-expected_result18-False]"
+    ],
+    [
+      "test.test_utils",
+      "test_split_lines[\\x1c-expected_result19-True]"
+    ],
+    [
+      "test.test_utils",
+      "test_split_lines[a\\x0bb-expected_result16-False]"
+    ],
+    [
+      "test.test_utils",
+      "test_split_lines[a\\x0bb-expected_result17-True]"
+    ],
+    [
+      "test.test_utils",
+      "test_split_lines[asd\\n-expected_result4-False]"
+    ],
+    [
+      "test.test_utils",
+      "test_split_lines[asd\\n-expected_result5-True]"
+    ],
+    [
+      "test.test_utils",
+      "test_split_lines[asd\\r-expected_result2-False]"
+    ],
+    [
+      "test.test_utils",
+      "test_split_lines[asd\\r-expected_result3-True]"
+    ],
+    [
+      "test.test_utils",
+      "test_split_lines[asd\\r\\n-expected_result0-False]"
+    ],
+    [
+      "test.test_utils",
+      "test_split_lines[asd\\r\\n-expected_result1-True]"
+    ],
+    [
+      "test.test_utils",
+      "test_split_lines[asd\\r\\n\\x0c-expected_result6-False]"
+    ],
+    [
+      "test.test_utils",
+      "test_split_lines[asd\\r\\n\\x0c-expected_result7-True]"
+    ],
+    [
+      "test.test_utils",
+      "test_utf8_bom"
+    ]
+  ],
+  "independent_tests_resolved": true,
+  "issue_checks_passed": true,
+  "trusted_tests_restored": true,
+  "production_hashes": {
+    "parso/__init__.py": "54ed0931cae2ce4b348f53ddb83d05088420ccca4a1684a5dc40112e2aef24b6",
+    "parso/_compatibility.py": "cbe7c04c9d5dc9aa15af2d7be42303040d3cf08193c4286408a0f6754027b2b5",
+    "parso/cache.py": "37e08d663e1565f28e087014c0797809aa70408ecd056846252ad212976058d9",
+    "parso/file_io.py": "d926d742e3298c0690d0e62fc595ce825fa853de39f82ac87a2dde11a9965a69",
+    "parso/grammar.py": "83df2eb1724e8dbdafbc40f2a21d4c5ad59b88e5f65cfd3088b99acadfccc6e8",
+    "parso/normalizer.py": "81e606f54650e99a5a7d373f0a25d0a01b7c54899d06c88dc3afc624b79219b8",
+    "parso/parser.py": "3c0219dc1f1322cc5eb4460c55d31c826261aa4a9e86b7690575b44bceb11529",
+    "parso/pgen2/__init__.py": "9057d166c49178ce3d57460827f706d3f4cc4dec36b7820c6c6f7928ed8123c1",
+    "parso/pgen2/generator.py": "e644b97818f3f6c0dd6af50cc0dcb0e85b433e1bfe3d55e2bb20d4342f0a88b4",
+    "parso/pgen2/grammar_parser.py": "927261ddae34fc9c5491bd0778f1bbf19668aa3a4f364dee67034ecf6124915e",
+    "parso/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "parso/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "parso/python/diff.py": "8f2aea5912a49723cf7b36512911f1a0a6e1932c22094a061ff2b51dc452c8c0",
+    "parso/python/errors.py": "554dc7de7856f709f7f539d1920f3ab7008a271932619aca4d9c99d44114f100",
+    "parso/python/grammar310.txt": "dbada61bf85a28c8c623258c790a98d4da11113cd424bb8520bc7c22d1a66ce4",
+    "parso/python/grammar36.txt": "f7a98839b1efe9095a8cdde6ad413e5bcc44da792aaf580a8d68dd39f5b1ba60",
+    "parso/python/grammar37.txt": "a51c51cb1c4228667c7f544317d32da60ed7f07cd64ce55a9e940ce02b7aa9a9",
+    "parso/python/grammar38.txt": "f209ad8619367e0faf7110e9cb7e6de9422fcdd12c643cbb528c758b8ce4a2cb",
+    "parso/python/grammar39.txt": "dbada61bf85a28c8c623258c790a98d4da11113cd424bb8520bc7c22d1a66ce4",
+    "parso/python/issue_list.txt": "d56e89bd170d2dcf3325bad0ba53aeae98fc82321b1773b1d230387935b29546",
+    "parso/python/parser.py": "d0237a4499acb8aec59a3428aa2d09e253a13b6908a752670461a697b791f226",
+    "parso/python/pep8.py": "2aef0c335e339fcdfe5fd3c46fc9855f76733e8db0dc059783f8c82ab8ffbd5a",
+    "parso/python/prefix.py": "57ea89bf0404c68f54c14c8aec1c28e795992c5c42df435698a8aef8a441fa2d",
+    "parso/python/token.py": "d1dce641fe8be7d6c425bf4c5d86eb0edab76c01cd753ba4f8f98e868c7cd46e",
+    "parso/python/tokenize.py": "4af5b29a5a4c1e300937af757589e02c72173ebafb0a57ba97dbf213097cba14",
+    "parso/python/tree.py": "43c0c034971087948f31bf0fe5a91972b4849ac5f1cf146fa292d367263cc5bf",
+    "parso/tree.py": "56038976eb5d4f0fe1f152263660c31acc8786b3ae7e5c5c12358ed0cf667f68",
+    "parso/utils.py": "e1f2b0442c30c32c7566d8986cd63513c52a5f84788e698e67d4373f029dc27d"
+  },
+  "image_id": "sha256:39d95480c9d03a5c277c7da655435230a4e2d81f59db41232ce7d9fa75aa84b9"
+}

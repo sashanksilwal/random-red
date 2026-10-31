@@ -1,0 +1,8 @@
+--- a/fs/tests/setup.py
++++ b/fs/tests/setup.py
+@@ -38,4 +38,5 @@
+     """ teardown any state that was previously setup with a setup_function
+     method.
+     """
+-    pass+    if (os.path.exists(TEST_DIR)):
++        shutil.rmtree(TEST_DIR)

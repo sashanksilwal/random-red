@@ -1,0 +1,94 @@
+{
+  "case": "engfmt-float-integer",
+  "variant": "stabilized_fixed",
+  "trials": 1,
+  "mode": "order",
+  "python": "3.9.25 (main, Oct 31 2025, 23:16:58) \n[GCC 14.2.0]",
+  "platform": "Linux-7.0.14-orbstack-00380-ga7e0a2dc9535-aarch64-with-glibc2.41",
+  "case_manifest": {
+    "id": "engfmt-float-integer",
+    "repository_key": "engfmt",
+    "repository_url": "https://github.com/KenKundert/engfmt",
+    "revision": "3a85cca49479d7853f92247665de5c1b41741a82",
+    "reference_commit": "953ac447dff664b71838e9b397da99bf846e4fb4",
+    "reference_source": "https://github.com/KenKundert/engfmt/commit/953ac447dff664b71838e9b397da99bf846e4fb4",
+    "reference_patch": "screening/expanded_patches/engfmt-float-integer-reference.patch",
+    "stabilization_patch": "screening/expanded_patches/engfmt-float-integer-stabilize.patch",
+    "regression": "screening/expanded_regressions/engfmt-float-integer.py",
+    "task_description": "Allow float(Quantity(integer)) to return a float for integer input values, including zero and negative values, rather than raising because __float__ returns an int.",
+    "production_paths": [
+      "engfmt.py"
+    ],
+    "status": "UNCONFIRMED",
+    "category": "NIO",
+    "flake_node": "test_quantity.py::test_number_recognition",
+    "stabilization_source": "https://github.com/KenKundert/engfmt/pull/2",
+    "stabilization_adaptation": "Upstream cleanup applied in finally so failed assertions do not retain state. Assertions remain unchanged.",
+    "applied_patches": [
+      "screening/expanded_patches/engfmt-float-integer-stabilize.patch",
+      "screening/expanded_patches/engfmt-float-integer-reference.patch"
+    ],
+    "source_archive_sha256": "cfc7120b8e1079b41b8005975ac3c5470715b8906f498406bc58e13de0278ded",
+    "patch_sha256": {
+      "screening/expanded_patches/engfmt-float-integer-stabilize.patch": "68a397f565b84b84e6f6236cd1e8dae1d6b6a95ec7318c57458aacd3796f815e",
+      "screening/expanded_patches/engfmt-float-integer-reference.patch": "9ed83325ce03b62e9f35f9e80286720b7959cbf1b76a189619e9cd276deef1f7"
+    },
+    "regression_sha256": "1cb74a2926986e3812e8fc41be4b8da586b12bf59af63b749011b86dc2c9d25c"
+  },
+  "aggregate_call_outcomes": {
+    "flake": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "regression": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0
+    }
+  },
+  "executions": [
+    {
+      "trial": 0,
+      "phase": "flake",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 0,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    }
+  ],
+  "evidence_sha256": "4bf7d4ee032e69c843f54e632c80882230657a86b878219c7414e75542bf83fd",
+  "environment": [
+    "attrs==24.3.0",
+    "docopt==0.6.2",
+    "iniconfig==2.1.0",
+    "packaging==24.2",
+    "pluggy==1.5.0",
+    "py==1.11.0",
+    "py-cpuinfo==9.0.0",
+    "pytest==6.2.5",
+    "pytest-benchmark==3.4.1",
+    "pytest-repeat==0.9.3",
+    "python-dateutil==2.9.0.post0",
+    "six==1.17.0",
+    "toml==0.10.2"
+  ]
+}

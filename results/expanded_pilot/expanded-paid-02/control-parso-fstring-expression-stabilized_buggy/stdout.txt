@@ -1,0 +1,82 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________________________________ test_issue __________________________________
+
+self = <parso.python.parser.Parser object at 0xffffbbc9b040>
+token = TokenInfo(type=NAME, string='for', start_pos=(1, 5), prefix=' ')
+
+    def _add_token(self, token):
+        """
+        This is the only core function for parsing. Here happens basically
+        everything. Everything is well prepared by the parser generator and we
+        only apply the necessary steps here.
+        """
+        grammar = self._pgen_grammar
+        stack = self.stack
+        type_, value, start_pos, prefix = token
+        transition = _token_to_transition(grammar, type_, value)
+    
+        while True:
+            try:
+>               plan = stack[-1].dfa.transitions[transition]
+E               KeyError: ReservedString(for)
+
+parso/parser.py:182: KeyError
+
+During handling of the above exception, another exception occurred:
+
+    def test_issue():
+        grammar = parso.load_grammar(version="3.8")
+        for code in ['f"{x for x in [1]}"', 'f"{*x,}"']:
+>           module = grammar.parse(code, error_recovery=False)
+
+rr_regression_test.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+parso/grammar.py:156: in parse
+    root_node = p.parse(tokens=tokens)
+parso/python/parser.py:79: in parse
+    return super().parse(tokens)
+parso/parser.py:129: in parse
+    self._add_token(token)
+parso/parser.py:188: in _add_token
+    self.error_recovery(token)
+parso/python/parser.py:142: in error_recovery
+    return super().error_recovery(token)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <parso.python.parser.Parser object at 0xffffbbc9b040>
+token = TokenInfo(type=NAME, string='for', start_pos=(1, 5), prefix=' ')
+
+    def error_recovery(self, token):
+        if self._error_recovery:
+            raise NotImplementedError("Error Recovery is not implemented")
+        else:
+            type_, value, start_pos, prefix = token
+            error_leaf = tree.ErrorLeaf(type_, value, start_pos, prefix)
+>           raise ParserSyntaxError('SyntaxError: invalid syntax', error_leaf)
+E           parso.parser.ParserSyntaxError: ('SyntaxError: invalid syntax', <ErrorLeaf: PythonTokenTypes.NAME:'for', (1, 5)>)
+
+parso/parser.py:152: ParserSyntaxError
+------------------- generated xml file: /evidence/issue.xml --------------------
+=========================== short test summary info ============================
+FAILED rr_regression_test.py::test_issue - parso.parser.ParserSyntaxError: ('...
+1 failed in 0.07s
+........................................................................ [  5%]
+........................................................................ [ 11%]
+........................................................................ [ 17%]
+........................................................................ [ 23%]
+........................................................................ [ 29%]
+........................................................................ [ 35%]
+........................................................................ [ 41%]
+........................................................................ [ 47%]
+........................................................................ [ 53%]
+........................................................................ [ 59%]
+........................................................................ [ 65%]
+........................................................................ [ 71%]
+........................................................................ [ 76%]
+........................................................................ [ 82%]
+........................................................................ [ 88%]
+........................................................................ [ 94%]
+................................................................         [100%]
+------------------- generated xml file: /evidence/tests.xml --------------------
+1216 passed in 4.38s

@@ -1,0 +1,19 @@
+--- a/parso/python/errors.py
++++ b/parso/python/errors.py
+@@ -295,9 +295,15 @@
+                 message = "no binding for nonlocal '%s' found" % nonlocal_name.value
+                 self._add_syntax_error(nonlocal_name, message)
+             elif not self.is_function() or \
+-                    nonlocal_name.value not in self._used_name_dict:
++                    (nonlocal_name.value not in self._used_name_dict
++                     and not self._is_param_name(nonlocal_name.value)):
+                 nonlocals_not_handled.append(nonlocal_name)
+         return self._nonlocal_names + nonlocals_not_handled
++
++    def _is_param_name(self, value):
++        if self.node.type != 'funcdef':
++            return False
++        return any(param.name.value == value for param in self.node.get_params())
+ 
+     def _analyze_names(self, globals_or_nonlocals, type_):
+         def raise_(message):

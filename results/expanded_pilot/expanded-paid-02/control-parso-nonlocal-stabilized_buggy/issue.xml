@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="0.069" timestamp="2026-10-31T00:04:59.022014" hostname="8ca214a69932"><testcase classname="rr_regression_test" name="test_nonlocal_binding_to_outer_parameter" time="0.020"><failure message="AssertionError: assert not [&lt;Issue: 901&gt;]&#10; +  where [&lt;Issue: 901&gt;] = list([&lt;Issue: 901&gt;])&#10; +    where [&lt;Issue: 901&gt;] = &lt;bound method Grammar.iter_errors of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt;(&lt;Module: @1-4&gt;)&#10; +      where &lt;bound method Grammar.iter_errors of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt; = &lt;PythonGrammar:single_input file_input eval_input ...&gt;.iter_errors&#10; +      and   &lt;Module: @1-4&gt; = &lt;bound method Grammar.parse of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt;('def f(a):\n    def g():\n        nonlocal a\n')&#10; +        where &lt;bound method Grammar.parse of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt; = &lt;PythonGrammar:single_input file_input eval_input ...&gt;.parse">def test_nonlocal_binding_to_outer_parameter():
+        grammar = parso.load_grammar(version="3.9")
+        cases = ["def f(a):\n    def g():\n        nonlocal a\n", "def f(a, b):\n    def g():\n        nonlocal b\n        nonlocal a\n", "def f(a):\n    def g():\n        def h():\n            nonlocal a\n"]
+        for code in cases:
+            compile(code, "&lt;regression&gt;", "exec")
+&gt;           assert not list(grammar.iter_errors(grammar.parse(code)))
+E           AssertionError: assert not [&lt;Issue: 901&gt;]
+E            +  where [&lt;Issue: 901&gt;] = list([&lt;Issue: 901&gt;])
+E            +    where [&lt;Issue: 901&gt;] = &lt;bound method Grammar.iter_errors of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt;(&lt;Module: @1-4&gt;)
+E            +      where &lt;bound method Grammar.iter_errors of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt; = &lt;PythonGrammar:single_input file_input eval_input ...&gt;.iter_errors
+E            +      and   &lt;Module: @1-4&gt; = &lt;bound method Grammar.parse of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt;('def f(a):\n    def g():\n        nonlocal a\n')
+E            +        where &lt;bound method Grammar.parse of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt; = &lt;PythonGrammar:single_input file_input eval_input ...&gt;.parse
+
+rr_regression_test.py:8: AssertionError</failure></testcase><testcase classname="rr_regression_test" name="test_assignment_before_nonlocal_still_rejected" time="0.001" /></testsuite></testsuites>

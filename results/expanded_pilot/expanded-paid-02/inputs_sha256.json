@@ -1,0 +1,16 @@
+{
+  "captured_at_utc": "2026-10-31T00:07:57.227360+00:00",
+  "capture_phase": "During inference; driver, case and config hashes also appear in the pre-inference metadata",
+  "files": {
+    "scripts/expanded_pilot.py": "e64779dce6acecf45433a8f5cc7019d2b3fbed025eba7ec68aaf1f6b07ecd826",
+    "scripts/local_pilot.py": "3db35a839d8a5bb26be8518aec8090c9b3426fd2e2f2357d6bba850fc1e285ef",
+    "scripts/perplexity_pilot.py": "6177f4f81476bb119f5492dff0d7728533d68e2fb99790c62110a28350e7ec73",
+    "scripts/run_screening.py": "9a060d36d5e69104eb324f604919de07b9ddcca4f55c0f0031b70a780933a8e0",
+    "screening/run_in_container.py": "b6a9143fa9d5a72083d0e8bd930d9712a1162c0aefdb3b8d210e003e15cb9602",
+    "screening/record_outcomes.py": "4d6a2bdf73483b9db3398dfeda132fe3e014459e7e1c6277e3664567653be2bc",
+    "screening/Dockerfile.expanded": "4d7ae6bfde9ea6eefdb8d617e1d2c18f5c9c20957e6c6f831c86537323ac5509",
+    "configs/expanded_pilot.json": "dbec093a4125257413a5c2cff1f6a795907724dc5b821e619de2e1836c486c1b",
+    "screening/expanded_candidates.json": "f9ffbb19b196a1397d21e9323123a790486582d18146d16b0bee007d70e71032",
+    "results/expanded_screening_summary.json": "00bb5fc74b906b664e17bbfb27781fe709d90c0d4759f72186a42408290321bb"
+  }
+}

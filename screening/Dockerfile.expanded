@@ -1,0 +1,3 @@
+# Parent image ID is recorded alongside every execution; existing benchmark profile.
+FROM random-red-screening:py39-benchmark
+RUN python -m pip install --no-cache-dir six==1.17.0 python-dateutil==2.9.0.post0

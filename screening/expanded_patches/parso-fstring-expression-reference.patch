@@ -1,0 +1,55 @@
+diff --git a/parso/python/grammar310.txt b/parso/python/grammar310.txt
+index 3c39bb5..11697ea 100644
+--- a/parso/python/grammar310.txt
++++ b/parso/python/grammar310.txt
+@@ -167,5 +167,5 @@ strings: (STRING | fstring)+
+ fstring: FSTRING_START fstring_content* FSTRING_END
+ fstring_content: FSTRING_STRING | fstring_expr
+ fstring_conversion: '!' NAME
+-fstring_expr: '{' testlist ['='] [ fstring_conversion ] [ fstring_format_spec ] '}'
++fstring_expr: '{' (testlist_comp | yield_expr) ['='] [ fstring_conversion ] [ fstring_format_spec ] '}'
+ fstring_format_spec: ':' fstring_content*
+diff --git a/parso/python/grammar36.txt b/parso/python/grammar36.txt
+index 2fec1f9..e796206 100644
+--- a/parso/python/grammar36.txt
++++ b/parso/python/grammar36.txt
+@@ -154,5 +154,5 @@ strings: (STRING | fstring)+
+ fstring: FSTRING_START fstring_content* FSTRING_END
+ fstring_content: FSTRING_STRING | fstring_expr
+ fstring_conversion: '!' NAME
+-fstring_expr: '{' testlist_comp [ fstring_conversion ] [ fstring_format_spec ] '}'
++fstring_expr: '{' (testlist_comp | yield_expr) [ fstring_conversion ] [ fstring_format_spec ] '}'
+ fstring_format_spec: ':' fstring_content*
+diff --git a/parso/python/grammar37.txt b/parso/python/grammar37.txt
+index 8799b84..f4a929f 100644
+--- a/parso/python/grammar37.txt
++++ b/parso/python/grammar37.txt
+@@ -152,5 +152,5 @@ strings: (STRING | fstring)+
+ fstring: FSTRING_START fstring_content* FSTRING_END
+ fstring_content: FSTRING_STRING | fstring_expr
+ fstring_conversion: '!' NAME
+-fstring_expr: '{' testlist [ fstring_conversion ] [ fstring_format_spec ] '}'
++fstring_expr: '{' (testlist_comp | yield_expr) [ fstring_conversion ] [ fstring_format_spec ] '}'
+ fstring_format_spec: ':' fstring_content*
+diff --git a/parso/python/grammar38.txt b/parso/python/grammar38.txt
+index 3e94309..7288d55 100644
+--- a/parso/python/grammar38.txt
++++ b/parso/python/grammar38.txt
+@@ -167,5 +167,5 @@ strings: (STRING | fstring)+
+ fstring: FSTRING_START fstring_content* FSTRING_END
+ fstring_content: FSTRING_STRING | fstring_expr
+ fstring_conversion: '!' NAME
+-fstring_expr: '{' testlist ['='] [ fstring_conversion ] [ fstring_format_spec ] '}'
++fstring_expr: '{' (testlist_comp | yield_expr) ['='] [ fstring_conversion ] [ fstring_format_spec ] '}'
+ fstring_format_spec: ':' fstring_content*
+diff --git a/parso/python/grammar39.txt b/parso/python/grammar39.txt
+index 3c39bb5..11697ea 100644
+--- a/parso/python/grammar39.txt
++++ b/parso/python/grammar39.txt
+@@ -167,5 +167,5 @@ strings: (STRING | fstring)+
+ fstring: FSTRING_START fstring_content* FSTRING_END
+ fstring_content: FSTRING_STRING | fstring_expr
+ fstring_conversion: '!' NAME
+-fstring_expr: '{' testlist ['='] [ fstring_conversion ] [ fstring_format_spec ] '}'
++fstring_expr: '{' (testlist_comp | yield_expr) ['='] [ fstring_conversion ] [ fstring_format_spec ] '}'
+ fstring_format_spec: ':' fstring_content*

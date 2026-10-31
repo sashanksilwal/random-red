@@ -1,0 +1,24 @@
+{
+  "id": "parso-prerelease-version",
+  "repository_key": "parso",
+  "repository_url": "https://github.com/davidhalter/parso",
+  "revision": "c88a2675b0d609f2a63785933f4a940ce82aaabe",
+  "reference_commit": "40e78ff7e05815698e3bdcebf945c1df56c0d255",
+  "reference_source": "https://github.com/davidhalter/parso/commit/40e78ff7e05815698e3bdcebf945c1df56c0d255",
+  "reference_patch": "screening/expanded_patches/parso-prerelease-version-reference.patch",
+  "stabilization_patch": "screening/expanded_patches/parso-prerelease-version-stabilize.patch",
+  "regression": "screening/expanded_regressions/parso-prerelease-version.py",
+  "task_description": "Accept alpha, beta, and release-candidate version strings in version parsing, such as 3.10a9, 3.10b9 and 3.10rc9, yielding major/minor (3, 10).",
+  "production_paths": [
+    "parso"
+  ],
+  "status": "UNCONFIRMED",
+  "flake_node": "test/test_cache.py::test_permission_error",
+  "category": "NIO",
+  "stabilization_source": "https://github.com/davidhalter/parso/pull/195",
+  "stabilization_adaptation": "Upstream cleanup applied in finally so failed assertions do not retain state. Assertions remain unchanged.",
+  "applied_patches": [],
+  "source_archive_sha256": "471a13856a832cee94e8ce84d431d2f4bef92dbb23a7351ee2208354adc6c84a",
+  "patch_sha256": {},
+  "regression_sha256": "5d91fefdc22430e335ac200cf86ce4240772a7dc1a147989b792e5ac721ba989"
+}

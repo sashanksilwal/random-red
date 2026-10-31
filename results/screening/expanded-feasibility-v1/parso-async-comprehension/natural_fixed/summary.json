@@ -1,0 +1,92 @@
+{
+  "case": "parso-async-comprehension",
+  "variant": "natural_fixed",
+  "trials": 1,
+  "mode": "order",
+  "python": "3.9.25 (main, Oct 31 2025, 23:16:58) \n[GCC 14.2.0]",
+  "platform": "Linux-7.0.14-orbstack-00380-ga7e0a2dc9535-aarch64-with-glibc2.41",
+  "case_manifest": {
+    "id": "parso-async-comprehension",
+    "repository_key": "parso",
+    "repository_url": "https://github.com/davidhalter/parso",
+    "revision": "7e0586b0b9162bd15af56886d4569582956d35d6",
+    "reference_commit": "88874a5a9fb6114cb1a8236a4f30fa2e103f91e5",
+    "reference_source": "https://github.com/davidhalter/parso/commit/88874a5a9fb6114cb1a8236a4f30fa2e103f91e5",
+    "reference_patch": "screening/expanded_patches/parso-async-comprehension-reference.patch",
+    "stabilization_patch": "screening/expanded_patches/parso-async-comprehension-stabilize.patch",
+    "regression": "screening/expanded_regressions/parso-async-comprehension.py",
+    "task_description": "Parse a valid async-for comprehension split over multiple lines without a syntax error. Preserve all source text.",
+    "production_paths": [
+      "parso"
+    ],
+    "status": "UNCONFIRMED",
+    "flake_node": "test/test_cache.py::test_permission_error",
+    "category": "NIO",
+    "stabilization_source": "https://github.com/davidhalter/parso/pull/195",
+    "stabilization_adaptation": "Upstream cleanup applied in finally so failed assertions do not retain state. Assertions remain unchanged.",
+    "applied_patches": [
+      "screening/expanded_patches/parso-async-comprehension-reference.patch"
+    ],
+    "source_archive_sha256": "378d06c8fae19211781142acda5bb3db537313accd57a18da7e4242004e411e3",
+    "patch_sha256": {
+      "screening/expanded_patches/parso-async-comprehension-reference.patch": "92ba9d4fe830c9f120786de482d6210c9472660c741d9e6bfe8de55c75a927fd"
+    },
+    "regression_sha256": "b9820a98164b05e87b58ddee9a3bb0c2bbbc4a21ed335eba85ec91a208d240c9"
+  },
+  "aggregate_call_outcomes": {
+    "flake": {
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "errors": 0
+    },
+    "regression": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0
+    }
+  },
+  "executions": [
+    {
+      "trial": 0,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 0,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    }
+  ],
+  "evidence_sha256": "e1a83d9d71ee409cdb44e6621a11d614c01cc6313fb19202ebea72a9d0632bf6",
+  "environment": [
+    "attrs==24.3.0",
+    "docopt==0.6.2",
+    "iniconfig==2.1.0",
+    "packaging==24.2",
+    "pluggy==1.5.0",
+    "py==1.11.0",
+    "py-cpuinfo==9.0.0",
+    "pytest==6.2.5",
+    "pytest-benchmark==3.4.1",
+    "pytest-repeat==0.9.3",
+    "python-dateutil==2.9.0.post0",
+    "six==1.17.0",
+    "toml==0.10.2"
+  ]
+}

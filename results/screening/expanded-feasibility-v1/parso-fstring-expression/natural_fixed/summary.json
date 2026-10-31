@@ -1,0 +1,92 @@
+{
+  "case": "parso-fstring-expression",
+  "variant": "natural_fixed",
+  "trials": 1,
+  "mode": "order",
+  "python": "3.9.25 (main, Oct 31 2025, 23:16:58) \n[GCC 14.2.0]",
+  "platform": "Linux-7.0.14-orbstack-00380-ga7e0a2dc9535-aarch64-with-glibc2.41",
+  "case_manifest": {
+    "id": "parso-fstring-expression",
+    "repository_key": "parso",
+    "repository_url": "https://github.com/davidhalter/parso",
+    "revision": "034a9e89443261e7f434fcb1fbb807b14991b766",
+    "reference_commit": "b08b61b578a0077f00481cd9f635ba2a3e54bddc",
+    "reference_source": "https://github.com/davidhalter/parso/commit/b08b61b578a0077f00481cd9f635ba2a3e54bddc",
+    "reference_patch": "screening/expanded_patches/parso-fstring-expression-reference.patch",
+    "stabilization_patch": "screening/expanded_patches/parso-fstring-expression-stabilize.patch",
+    "regression": "screening/expanded_regressions/parso-fstring-expression.py",
+    "task_description": "Accept valid unparenthesized generator and starred-tuple expressions in f-string replacement fields, including f\"{x for x in [1]}\" and f\"{*x,}\".",
+    "production_paths": [
+      "parso"
+    ],
+    "status": "UNCONFIRMED",
+    "flake_node": "test/test_cache.py::test_permission_error",
+    "category": "NIO",
+    "stabilization_source": "https://github.com/davidhalter/parso/pull/195",
+    "stabilization_adaptation": "Upstream cleanup applied in finally so failed assertions do not retain state. Assertions remain unchanged.",
+    "applied_patches": [
+      "screening/expanded_patches/parso-fstring-expression-reference.patch"
+    ],
+    "source_archive_sha256": "490742336b104ae43ffcf5e832cc2082239eb2ed133c7bd1149c18b300438a70",
+    "patch_sha256": {
+      "screening/expanded_patches/parso-fstring-expression-reference.patch": "4bd1336efc711a3d888b8567dc70e0b918eda6eebd9f6e12ebfba5de2c11da69"
+    },
+    "regression_sha256": "45fb18cb57009786bb92bd842a3144506b89baa199bc2423081ff4edd88caa0d"
+  },
+  "aggregate_call_outcomes": {
+    "flake": {
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "errors": 0
+    },
+    "regression": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0
+    }
+  },
+  "executions": [
+    {
+      "trial": 0,
+      "phase": "flake",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 0,
+      "phase": "regression",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    }
+  ],
+  "evidence_sha256": "c549e7558cd66fddbcab48991de09db16218b7fc3e450accec15aeaa6a70ec87",
+  "environment": [
+    "attrs==24.3.0",
+    "docopt==0.6.2",
+    "iniconfig==2.1.0",
+    "packaging==24.2",
+    "pluggy==1.5.0",
+    "py==1.11.0",
+    "py-cpuinfo==9.0.0",
+    "pytest==6.2.5",
+    "pytest-benchmark==3.4.1",
+    "pytest-repeat==0.9.3",
+    "python-dateutil==2.9.0.post0",
+    "six==1.17.0",
+    "toml==0.10.2"
+  ]
+}

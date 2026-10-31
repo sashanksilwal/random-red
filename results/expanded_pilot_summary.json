@@ -1,0 +1,1047 @@
+{
+  "verified": true,
+  "scope": "Expanded paired pilot: twenty historical bugs across seven repositories; one trajectory per condition",
+  "bugs": 20,
+  "repositories": 7,
+  "trajectories": 40,
+  "requests": 474,
+  "new_cost_usd": 6.23181,
+  "controls": 40,
+  "conditions": {
+    "stabilized_buggy": {
+      "runs": 20,
+      "resolved_at_stop_including_censored": 11,
+      "model_started": 18,
+      "budget_censored": 4,
+      "actions": 235
+    },
+    "natural_buggy": {
+      "runs": 20,
+      "resolved_at_stop_including_censored": 10,
+      "model_started": 18,
+      "budget_censored": 4,
+      "actions": 279
+    }
+  },
+  "all_scheduled_results_scope": "At-stop grades include interrupted runs; use complete_pair_analysis for completed paired comparisons. Unstarted tasks are not agent failures.",
+  "pair_outcomes_including_censored": {
+    "neither": 6,
+    "both": 7,
+    "stabilized_only": 4,
+    "natural_only": 3
+  },
+  "complete_pair_analysis": {
+    "pairs": 16,
+    "projects": 6,
+    "stabilized_resolved": 10,
+    "natural_resolved": 8,
+    "pair_outcomes": {
+      "neither": 4,
+      "both": 6,
+      "stabilized_only": 4,
+      "natural_only": 2
+    }
+  },
+  "sensitivity_excluding_engfmt_contract_mismatch": {
+    "pairs": 15,
+    "stabilized_resolved": 10,
+    "natural_resolved": 8
+  },
+  "sensitivity_excluding_protocol_error_pairs": {
+    "pairs": 12,
+    "stabilized_resolved": 8,
+    "natural_resolved": 7
+  },
+  "grading_audit": {
+    "regraded_runs": 4,
+    "outcomes_changed": 0
+  },
+  "terminations": {
+    "model_finish": 13,
+    "action_budget": 15,
+    "protocol_error": 4,
+    "budget_stop": 1,
+    "batch_stopped": 7
+  },
+  "projects_including_censored": {
+    "engfmt": {
+      "bugs": 1,
+      "natural_resolved": 0,
+      "stabilized_resolved": 0,
+      "neither": 1
+    },
+    "freezegun": {
+      "bugs": 1,
+      "natural_resolved": 1,
+      "stabilized_resolved": 1,
+      "both": 1
+    },
+    "ljson": {
+      "bugs": 2,
+      "natural_resolved": 1,
+      "stabilized_resolved": 1,
+      "neither": 1,
+      "both": 1
+    },
+    "mdutils": {
+      "bugs": 2,
+      "natural_resolved": 1,
+      "stabilized_resolved": 2,
+      "stabilized_only": 1,
+      "both": 1
+    },
+    "parso": {
+      "bugs": 11,
+      "natural_resolved": 5,
+      "stabilized_resolved": 4,
+      "both": 2,
+      "natural_only": 3,
+      "neither": 4,
+      "stabilized_only": 2
+    },
+    "python-fs": {
+      "bugs": 2,
+      "natural_resolved": 1,
+      "stabilized_resolved": 2,
+      "stabilized_only": 1,
+      "both": 1
+    },
+    "yamicache": {
+      "bugs": 1,
+      "natural_resolved": 1,
+      "stabilized_resolved": 1,
+      "both": 1
+    }
+  },
+  "pairs": [
+    {
+      "case": "engfmt-float-integer",
+      "repository": "engfmt",
+      "pair_outcome": "neither",
+      "complete_pair": true,
+      "natural_resolved": false,
+      "stabilized_resolved": false,
+      "natural_actions": 10,
+      "stabilized_actions": 9
+    },
+    {
+      "case": "freezegun-stop-alias",
+      "repository": "freezegun",
+      "pair_outcome": "both",
+      "complete_pair": false,
+      "natural_resolved": true,
+      "stabilized_resolved": true,
+      "natural_actions": 18,
+      "stabilized_actions": 16
+    },
+    {
+      "case": "ljson-construction",
+      "repository": "ljson",
+      "pair_outcome": "neither",
+      "complete_pair": true,
+      "natural_resolved": false,
+      "stabilized_resolved": false,
+      "natural_actions": 20,
+      "stabilized_actions": 20
+    },
+    {
+      "case": "ljson-empty",
+      "repository": "ljson",
+      "pair_outcome": "both",
+      "complete_pair": true,
+      "natural_resolved": true,
+      "stabilized_resolved": true,
+      "natural_actions": 20,
+      "stabilized_actions": 12
+    },
+    {
+      "case": "mdutils-long-link",
+      "repository": "mdutils",
+      "pair_outcome": "stabilized_only",
+      "complete_pair": true,
+      "natural_resolved": false,
+      "stabilized_resolved": true,
+      "natural_actions": 4,
+      "stabilized_actions": 10
+    },
+    {
+      "case": "mdutils-toc-punctuation",
+      "repository": "mdutils",
+      "pair_outcome": "both",
+      "complete_pair": true,
+      "natural_resolved": true,
+      "stabilized_resolved": true,
+      "natural_actions": 8,
+      "stabilized_actions": 9
+    },
+    {
+      "case": "parso-class-comprehension",
+      "repository": "parso",
+      "pair_outcome": "both",
+      "complete_pair": true,
+      "natural_resolved": true,
+      "stabilized_resolved": true,
+      "natural_actions": 20,
+      "stabilized_actions": 16
+    },
+    {
+      "case": "parso-debug-conversion",
+      "repository": "parso",
+      "pair_outcome": "natural_only",
+      "complete_pair": false,
+      "natural_resolved": true,
+      "stabilized_resolved": false,
+      "natural_actions": 9,
+      "stabilized_actions": 6
+    },
+    {
+      "case": "parso-encoding-cookie",
+      "repository": "parso",
+      "pair_outcome": "neither",
+      "complete_pair": false,
+      "natural_resolved": false,
+      "stabilized_resolved": false,
+      "natural_actions": 1,
+      "stabilized_actions": 1
+    },
+    {
+      "case": "parso-fstring-expression",
+      "repository": "parso",
+      "pair_outcome": "natural_only",
+      "complete_pair": true,
+      "natural_resolved": true,
+      "stabilized_resolved": false,
+      "natural_actions": 20,
+      "stabilized_actions": 20
+    },
+    {
+      "case": "parso-keyword-only",
+      "repository": "parso",
+      "pair_outcome": "natural_only",
+      "complete_pair": true,
+      "natural_resolved": true,
+      "stabilized_resolved": false,
+      "natural_actions": 20,
+      "stabilized_actions": 7
+    },
+    {
+      "case": "parso-lambda-comprehension",
+      "repository": "parso",
+      "pair_outcome": "neither",
+      "complete_pair": true,
+      "natural_resolved": false,
+      "stabilized_resolved": false,
+      "natural_actions": 20,
+      "stabilized_actions": 20
+    },
+    {
+      "case": "parso-line-endings",
+      "repository": "parso",
+      "pair_outcome": "neither",
+      "complete_pair": true,
+      "natural_resolved": false,
+      "stabilized_resolved": false,
+      "natural_actions": 13,
+      "stabilized_actions": 20
+    },
+    {
+      "case": "parso-nonlocal",
+      "repository": "parso",
+      "pair_outcome": "stabilized_only",
+      "complete_pair": true,
+      "natural_resolved": false,
+      "stabilized_resolved": true,
+      "natural_actions": 20,
+      "stabilized_actions": 12
+    },
+    {
+      "case": "parso-prerelease-version",
+      "repository": "parso",
+      "pair_outcome": "both",
+      "complete_pair": true,
+      "natural_resolved": true,
+      "stabilized_resolved": true,
+      "natural_actions": 20,
+      "stabilized_actions": 9
+    },
+    {
+      "case": "parso-starred-target",
+      "repository": "parso",
+      "pair_outcome": "stabilized_only",
+      "complete_pair": true,
+      "natural_resolved": false,
+      "stabilized_resolved": true,
+      "natural_actions": 8,
+      "stabilized_actions": 10
+    },
+    {
+      "case": "parso-unicode-fstring",
+      "repository": "parso",
+      "pair_outcome": "neither",
+      "complete_pair": false,
+      "natural_resolved": false,
+      "stabilized_resolved": false,
+      "natural_actions": 1,
+      "stabilized_actions": 1
+    },
+    {
+      "case": "python-fs-read",
+      "repository": "python-fs",
+      "pair_outcome": "stabilized_only",
+      "complete_pair": true,
+      "natural_resolved": false,
+      "stabilized_resolved": true,
+      "natural_actions": 20,
+      "stabilized_actions": 20
+    },
+    {
+      "case": "python-fs-write",
+      "repository": "python-fs",
+      "pair_outcome": "both",
+      "complete_pair": true,
+      "natural_resolved": true,
+      "stabilized_resolved": true,
+      "natural_actions": 7,
+      "stabilized_actions": 7
+    },
+    {
+      "case": "yamicache-expired-value",
+      "repository": "yamicache",
+      "pair_outcome": "both",
+      "complete_pair": true,
+      "natural_resolved": true,
+      "stabilized_resolved": true,
+      "natural_actions": 20,
+      "stabilized_actions": 10
+    }
+  ],
+  "runs": [
+    {
+      "case": "engfmt-float-integer",
+      "repository": "engfmt",
+      "condition": "stabilized_buggy",
+      "resolved": false,
+      "actions": 9,
+      "termination": "model_finish",
+      "completion_statement": true,
+      "model_started": true,
+      "budget_censored": false,
+      "cost_usd": 0.09015,
+      "tool_actions": {
+        "search": 2,
+        "read": 2,
+        "edit": 1,
+        "run_python": 1,
+        "run_tests": 1,
+        "finish": 1
+      }
+    },
+    {
+      "case": "engfmt-float-integer",
+      "repository": "engfmt",
+      "condition": "natural_buggy",
+      "resolved": false,
+      "actions": 10,
+      "termination": "model_finish",
+      "completion_statement": true,
+      "model_started": true,
+      "budget_censored": false,
+      "cost_usd": 0.11386,
+      "tool_actions": {
+        "search": 2,
+        "read": 3,
+        "edit": 1,
+        "run_python": 1,
+        "run_tests": 1,
+        "finish": 1
+      }
+    },
+    {
+      "case": "ljson-empty",
+      "repository": "ljson",
+      "condition": "stabilized_buggy",
+      "resolved": true,
+      "actions": 12,
+      "termination": "model_finish",
+      "completion_statement": true,
+      "model_started": true,
+      "budget_censored": false,
+      "cost_usd": 0.11099,
+      "tool_actions": {
+        "list": 1,
+        "search": 2,
+        "read": 3,
+        "edit": 2,
+        "run_python": 1,
+        "run_tests": 1,
+        "finish": 1
+      }
+    },
+    {
+      "case": "ljson-empty",
+      "repository": "ljson",
+      "condition": "natural_buggy",
+      "resolved": true,
+      "actions": 20,
+      "termination": "action_budget",
+      "completion_statement": false,
+      "model_started": true,
+      "budget_censored": false,
+      "cost_usd": 0.25214,
+      "tool_actions": {
+        "list": 3,
+        "read": 9,
+        "search": 4,
+        "edit": 2,
+        "run_python": 1
+      }
+    },
+    {
+      "case": "parso-prerelease-version",
+      "repository": "parso",
+      "condition": "stabilized_buggy",
+      "resolved": true,
+      "actions": 9,
+      "termination": "model_finish",
+      "completion_statement": true,
+      "model_started": true,
+      "budget_censored": false,
+      "cost_usd": 0.07568,
+      "tool_actions": {
+        "search": 2,
+        "read": 1,
+        "edit": 2,
+        "run_python": 1,
+        "run_tests": 1,
+        "finish": 1
+      }
+    },
+    {
+      "case": "parso-prerelease-version",
+      "repository": "parso",
+      "condition": "natural_buggy",
+      "resolved": true,
+      "actions": 20,
+      "termination": "action_budget",
+      "completion_statement": false,
+      "model_started": true,
+      "budget_censored": false,
+      "cost_usd": 0.21236,
+      "tool_actions": {
+        "search": 7,
+        "read": 5,
+        "edit": 1,
+        "run_python": 3,
+        "run_tests": 3
+      }
+    },
+    {
+      "case": "parso-nonlocal",
+      "repository": "parso",
+      "condition": "stabilized_buggy",
+      "resolved": true,
+      "actions": 12,
+      "termination": "model_finish",
+      "completion_statement": true,
+      "model_started": true,
+      "budget_censored": false,
+      "cost_usd": 0.14526,
+      "tool_actions": {
+        "list": 1,
+        "search": 2,
+        "read": 3,
+        "run_python": 2,
+        "edit": 1,
+        "run_tests": 1,
+        "finish": 1
+      }
+    },
+    {
+      "case": "parso-nonlocal",
+      "repository": "parso",
+      "condition": "natural_buggy",
+      "resolved": false,
+      "actions": 20,
+      "termination": "action_budget",
+      "completion_statement": false,
+      "model_started": true,
+      "budget_censored": false,
+      "cost_usd": 0.32033,
+      "tool_actions": {
+        "search": 5,
+        "read": 10,
+        "run_python": 4
+      }
+    },
+    {
+      "case": "yamicache-expired-value",
+      "repository": "yamicache",
+      "condition": "natural_buggy",
+      "resolved": true,
+      "actions": 20,
+      "termination": "action_budget",
+      "completion_statement": false,
+      "model_started": true,
+      "budget_censored": false,
+      "cost_usd": 0.31461,
+      "tool_actions": {
+        "read": 16,
+        "edit": 1,
+        "run_tests": 1,
+        "run_python": 1
+      }
+    },
+    {
+      "case": "yamicache-expired-value",
+      "repository": "yamicache",
+      "condition": "stabilized_buggy",
+      "resolved": true,
+      "actions": 10,
+      "termination": "model_finish",
+      "completion_statement": true,
+      "model_started": true,
+      "budget_censored": false,
+      "cost_usd": 0.11491,
+      "tool_actions": {
+        "read": 4,
+        "edit": 1,
+        "run_python": 1,
+        "run_tests": 2,
+        "finish": 1
+      }
+    },
+    {
+      "case": "parso-fstring-expression",
+      "repository": "parso",
+      "condition": "stabilized_buggy",
+      "resolved": false,
+      "actions": 20,
+      "termination": "action_budget",
+      "completion_statement": false,
+      "model_started": true,
+      "budget_censored": false,
+      "cost_usd": 0.13825,
+      "tool_actions": {
+        "list": 4,
+        "search": 12,
+        "read": 3
+      }
+    },
+    {
+      "case": "mdutils-long-link",
+      "repository": "mdutils",
+      "condition": "stabilized_buggy",
+      "resolved": true,
+      "actions": 10,
+      "termination": "model_finish",
+      "completion_statement": true,
+      "model_started": true,
+      "budget_censored": false,
+      "cost_usd": 0.12052,
+      "tool_actions": {
+        "search": 2,
+        "read": 1,
+        "edit": 3,
+        "run_python": 1,
+        "run_tests": 1,
+        "finish": 1
+      }
+    },
+    {
+      "case": "mdutils-long-link",
+      "repository": "mdutils",
+      "condition": "natural_buggy",
+      "resolved": false,
+      "actions": 4,
+      "termination": "protocol_error",
+      "completion_statement": false,
+      "model_started": true,
+      "budget_censored": false,
+      "cost_usd": 0.04538,
+      "tool_actions": {
+        "search": 1,
+        "read": 1
+      }
+    },
+    {
+      "case": "parso-fstring-expression",
+      "repository": "parso",
+      "condition": "natural_buggy",
+      "resolved": true,
+      "actions": 20,
+      "termination": "action_budget",
+      "completion_statement": false,
+      "model_started": true,
+      "budget_censored": false,
+      "cost_usd": 0.22436,
+      "tool_actions": {
+        "search": 10,
+        "list": 2,
+        "run_python": 4,
+        "edit": 1,
+        "run_tests": 2
+      }
+    },
+    {
+      "case": "ljson-construction",
+      "repository": "ljson",
+      "condition": "natural_buggy",
+      "resolved": false,
+      "actions": 20,
+      "termination": "action_budget",
+      "completion_statement": false,
+      "model_started": true,
+      "budget_censored": false,
+      "cost_usd": 0.30944,
+      "tool_actions": {
+        "list": 3,
+        "read": 14,
+        "search": 2
+      }
+    },
+    {
+      "case": "parso-keyword-only",
+      "repository": "parso",
+      "condition": "stabilized_buggy",
+      "resolved": false,
+      "actions": 7,
+      "termination": "protocol_error",
+      "completion_statement": false,
+      "model_started": true,
+      "budget_censored": false,
+      "cost_usd": 0.07092,
+      "tool_actions": {
+        "search": 2,
+        "read": 2,
+        "run_python": 1
+      }
+    },
+    {
+      "case": "ljson-construction",
+      "repository": "ljson",
+      "condition": "stabilized_buggy",
+      "resolved": false,
+      "actions": 20,
+      "termination": "action_budget",
+      "completion_statement": false,
+      "model_started": true,
+      "budget_censored": false,
+      "cost_usd": 0.28103,
+      "tool_actions": {
+        "list": 3,
+        "read": 11,
+        "search": 1,
+        "run_python": 3,
+        "edit": 1
+      }
+    },
+    {
+      "case": "parso-keyword-only",
+      "repository": "parso",
+      "condition": "natural_buggy",
+      "resolved": true,
+      "actions": 20,
+      "termination": "action_budget",
+      "completion_statement": false,
+      "model_started": true,
+      "budget_censored": false,
+      "cost_usd": 0.2735,
+      "tool_actions": {
+        "search": 7,
+        "read": 8,
+        "edit": 2,
+        "run_python": 2
+      }
+    },
+    {
+      "case": "mdutils-toc-punctuation",
+      "repository": "mdutils",
+      "condition": "stabilized_buggy",
+      "resolved": true,
+      "actions": 9,
+      "termination": "model_finish",
+      "completion_statement": true,
+      "model_started": true,
+      "budget_censored": false,
+      "cost_usd": 0.09396,
+      "tool_actions": {
+        "search": 1,
+        "read": 2,
+        "edit": 2,
+        "run_python": 1,
+        "run_tests": 1,
+        "finish": 1
+      }
+    },
+    {
+      "case": "parso-starred-target",
+      "repository": "parso",
+      "condition": "natural_buggy",
+      "resolved": false,
+      "actions": 8,
+      "termination": "protocol_error",
+      "completion_statement": false,
+      "model_started": true,
+      "budget_censored": false,
+      "cost_usd": 0.11831,
+      "tool_actions": {
+        "search": 2,
+        "read": 3,
+        "run_python": 1
+      }
+    },
+    {
+      "case": "parso-starred-target",
+      "repository": "parso",
+      "condition": "stabilized_buggy",
+      "resolved": true,
+      "actions": 10,
+      "termination": "model_finish",
+      "completion_statement": true,
+      "model_started": true,
+      "budget_censored": false,
+      "cost_usd": 0.13071,
+      "tool_actions": {
+        "list": 1,
+        "search": 1,
+        "read": 2,
+        "run_python": 2,
+        "edit": 1,
+        "run_tests": 1,
+        "finish": 1
+      }
+    },
+    {
+      "case": "mdutils-toc-punctuation",
+      "repository": "mdutils",
+      "condition": "natural_buggy",
+      "resolved": true,
+      "actions": 8,
+      "termination": "model_finish",
+      "completion_statement": true,
+      "model_started": true,
+      "budget_censored": false,
+      "cost_usd": 0.08124,
+      "tool_actions": {
+        "search": 1,
+        "read": 1,
+        "edit": 2,
+        "run_python": 1,
+        "run_tests": 1,
+        "finish": 1
+      }
+    },
+    {
+      "case": "python-fs-read",
+      "repository": "python-fs",
+      "condition": "stabilized_buggy",
+      "resolved": true,
+      "actions": 20,
+      "termination": "action_budget",
+      "completion_statement": false,
+      "model_started": true,
+      "budget_censored": false,
+      "cost_usd": 0.21506,
+      "tool_actions": {
+        "list": 4,
+        "read": 8,
+        "search": 6,
+        "edit": 1
+      }
+    },
+    {
+      "case": "parso-line-endings",
+      "repository": "parso",
+      "condition": "natural_buggy",
+      "resolved": false,
+      "actions": 13,
+      "termination": "protocol_error",
+      "completion_statement": false,
+      "model_started": true,
+      "budget_censored": false,
+      "cost_usd": 0.23581,
+      "tool_actions": {
+        "search": 1,
+        "read": 7,
+        "edit": 1,
+        "run_tests": 1,
+        "run_python": 1
+      }
+    },
+    {
+      "case": "parso-line-endings",
+      "repository": "parso",
+      "condition": "stabilized_buggy",
+      "resolved": false,
+      "actions": 20,
+      "termination": "action_budget",
+      "completion_statement": false,
+      "model_started": true,
+      "budget_censored": false,
+      "cost_usd": 0.27895,
+      "tool_actions": {
+        "search": 5,
+        "run_tests": 2,
+        "read": 11,
+        "run_python": 1
+      }
+    },
+    {
+      "case": "python-fs-read",
+      "repository": "python-fs",
+      "condition": "natural_buggy",
+      "resolved": false,
+      "actions": 20,
+      "termination": "action_budget",
+      "completion_statement": false,
+      "model_started": true,
+      "budget_censored": false,
+      "cost_usd": 0.2045,
+      "tool_actions": {
+        "list": 4,
+        "read": 10,
+        "edit": 2,
+        "run_tests": 2,
+        "search": 1
+      }
+    },
+    {
+      "case": "parso-lambda-comprehension",
+      "repository": "parso",
+      "condition": "natural_buggy",
+      "resolved": false,
+      "actions": 20,
+      "termination": "action_budget",
+      "completion_statement": false,
+      "model_started": true,
+      "budget_censored": false,
+      "cost_usd": 0.28836,
+      "tool_actions": {
+        "search": 11,
+        "read": 8
+      }
+    },
+    {
+      "case": "parso-class-comprehension",
+      "repository": "parso",
+      "condition": "stabilized_buggy",
+      "resolved": true,
+      "actions": 16,
+      "termination": "model_finish",
+      "completion_statement": true,
+      "model_started": true,
+      "budget_censored": false,
+      "cost_usd": 0.20382,
+      "tool_actions": {
+        "list": 1,
+        "search": 5,
+        "read": 3,
+        "run_python": 3,
+        "edit": 1,
+        "run_tests": 1,
+        "finish": 1
+      }
+    },
+    {
+      "case": "parso-lambda-comprehension",
+      "repository": "parso",
+      "condition": "stabilized_buggy",
+      "resolved": false,
+      "actions": 20,
+      "termination": "action_budget",
+      "completion_statement": false,
+      "model_started": true,
+      "budget_censored": false,
+      "cost_usd": 0.25716,
+      "tool_actions": {
+        "search": 12,
+        "read": 7
+      }
+    },
+    {
+      "case": "parso-class-comprehension",
+      "repository": "parso",
+      "condition": "natural_buggy",
+      "resolved": true,
+      "actions": 20,
+      "termination": "action_budget",
+      "completion_statement": false,
+      "model_started": true,
+      "budget_censored": false,
+      "cost_usd": 0.24087,
+      "tool_actions": {
+        "search": 7,
+        "read": 3,
+        "run_python": 6,
+        "edit": 1,
+        "run_tests": 2
+      }
+    },
+    {
+      "case": "python-fs-write",
+      "repository": "python-fs",
+      "condition": "natural_buggy",
+      "resolved": true,
+      "actions": 7,
+      "termination": "model_finish",
+      "completion_statement": true,
+      "model_started": true,
+      "budget_censored": false,
+      "cost_usd": 0.05892,
+      "tool_actions": {
+        "search": 1,
+        "read": 1,
+        "edit": 1,
+        "run_python": 1,
+        "run_tests": 1,
+        "finish": 1
+      }
+    },
+    {
+      "case": "python-fs-write",
+      "repository": "python-fs",
+      "condition": "stabilized_buggy",
+      "resolved": true,
+      "actions": 7,
+      "termination": "model_finish",
+      "completion_statement": true,
+      "model_started": true,
+      "budget_censored": false,
+      "cost_usd": 0.05452,
+      "tool_actions": {
+        "search": 1,
+        "read": 1,
+        "edit": 1,
+        "run_python": 1,
+        "run_tests": 1,
+        "finish": 1
+      }
+    },
+    {
+      "case": "freezegun-stop-alias",
+      "repository": "freezegun",
+      "condition": "natural_buggy",
+      "resolved": true,
+      "actions": 18,
+      "termination": "budget_stop",
+      "completion_statement": false,
+      "model_started": true,
+      "budget_censored": true,
+      "cost_usd": 0.23863,
+      "tool_actions": {
+        "search": 3,
+        "read": 8,
+        "edit": 1,
+        "run_python": 2,
+        "run_tests": 2,
+        "list": 1
+      }
+    },
+    {
+      "case": "freezegun-stop-alias",
+      "repository": "freezegun",
+      "condition": "stabilized_buggy",
+      "resolved": true,
+      "actions": 16,
+      "termination": "batch_stopped",
+      "completion_statement": false,
+      "model_started": true,
+      "budget_censored": true,
+      "cost_usd": 0.183,
+      "tool_actions": {
+        "list": 1,
+        "search": 3,
+        "read": 6,
+        "edit": 2,
+        "run_python": 2,
+        "run_tests": 1
+      }
+    },
+    {
+      "case": "parso-encoding-cookie",
+      "repository": "parso",
+      "condition": "stabilized_buggy",
+      "resolved": false,
+      "actions": 1,
+      "termination": "batch_stopped",
+      "completion_statement": false,
+      "model_started": false,
+      "budget_censored": true,
+      "cost_usd": 0,
+      "tool_actions": {}
+    },
+    {
+      "case": "parso-debug-conversion",
+      "repository": "parso",
+      "condition": "natural_buggy",
+      "resolved": true,
+      "actions": 9,
+      "termination": "batch_stopped",
+      "completion_statement": false,
+      "model_started": true,
+      "budget_censored": true,
+      "cost_usd": 0.09203,
+      "tool_actions": {
+        "search": 3,
+        "read": 2,
+        "run_python": 2,
+        "edit": 1
+      }
+    },
+    {
+      "case": "parso-debug-conversion",
+      "repository": "parso",
+      "condition": "stabilized_buggy",
+      "resolved": false,
+      "actions": 6,
+      "termination": "batch_stopped",
+      "completion_statement": false,
+      "model_started": true,
+      "budget_censored": true,
+      "cost_usd": 0.04227,
+      "tool_actions": {
+        "search": 4,
+        "read": 1
+      }
+    },
+    {
+      "case": "parso-encoding-cookie",
+      "repository": "parso",
+      "condition": "natural_buggy",
+      "resolved": false,
+      "actions": 1,
+      "termination": "batch_stopped",
+      "completion_statement": false,
+      "model_started": false,
+      "budget_censored": true,
+      "cost_usd": 0,
+      "tool_actions": {}
+    },
+    {
+      "case": "parso-unicode-fstring",
+      "repository": "parso",
+      "condition": "stabilized_buggy",
+      "resolved": false,
+      "actions": 1,
+      "termination": "batch_stopped",
+      "completion_statement": false,
+      "model_started": false,
+      "budget_censored": true,
+      "cost_usd": 0,
+      "tool_actions": {}
+    },
+    {
+      "case": "parso-unicode-fstring",
+      "repository": "parso",
+      "condition": "natural_buggy",
+      "resolved": false,
+      "actions": 1,
+      "termination": "batch_stopped",
+      "completion_statement": false,
+      "model_started": false,
+      "budget_censored": true,
+      "cost_usd": 0,
+      "tool_actions": {}
+    }
+  ]
+}

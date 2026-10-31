@@ -1,0 +1,11 @@
+--- a/ljson/slapdash/generic.py
++++ b/ljson/slapdash/generic.py
+@@ -162,7 +162,7 @@
+ 		Return a new empty slapdash table.
+ 		"""
+ 		pass
+-	@abstractclassmethod
++	@classmethod
+ 	def open(cls, filename):
+ 		"""
+ 		Equivalent to ``Table.from_file(open(filename, "r+"))``

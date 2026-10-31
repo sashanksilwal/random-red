@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="0.068" timestamp="2026-10-31T00:05:11.757676" hostname="43f476721b6c"><testcase classname="rr_regression_test" name="test_keyword_only_required_after_default" time="0.020"><failure message="AssertionError: *args, c=2, d&#10;assert not [&lt;Issue: 901&gt;]&#10; +  where [&lt;Issue: 901&gt;] = list([&lt;Issue: 901&gt;])&#10; +    where [&lt;Issue: 901&gt;] = &lt;bound method Grammar.iter_errors of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt;(&lt;Module: @1-3&gt;)&#10; +      where &lt;bound method Grammar.iter_errors of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt; = &lt;PythonGrammar:single_input file_input eval_input ...&gt;.iter_errors&#10; +      and   &lt;Module: @1-3&gt; = &lt;bound method Grammar.parse of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt;('def f(*args, c=2, d):\n    pass\n')&#10; +        where &lt;bound method Grammar.parse of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt; = &lt;PythonGrammar:single_input file_input eval_input ...&gt;.parse">def test_keyword_only_required_after_default():
+        grammar = parso.load_grammar(version="3.9")
+        for signature in ["*args, c=2, d", "*, c=2, d", "a, b=1, *args, c=2, d", "a, b=1, *, c=2, d"]:
+            code = "def f(" + signature + "):\n    pass\n"
+            compile(code, "&lt;regression&gt;", "exec")
+&gt;           assert not list(grammar.iter_errors(grammar.parse(code))), signature
+E           AssertionError: *args, c=2, d
+E           assert not [&lt;Issue: 901&gt;]
+E            +  where [&lt;Issue: 901&gt;] = list([&lt;Issue: 901&gt;])
+E            +    where [&lt;Issue: 901&gt;] = &lt;bound method Grammar.iter_errors of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt;(&lt;Module: @1-3&gt;)
+E            +      where &lt;bound method Grammar.iter_errors of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt; = &lt;PythonGrammar:single_input file_input eval_input ...&gt;.iter_errors
+E            +      and   &lt;Module: @1-3&gt; = &lt;bound method Grammar.parse of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt;('def f(*args, c=2, d):\n    pass\n')
+E            +        where &lt;bound method Grammar.parse of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt; = &lt;PythonGrammar:single_input file_input eval_input ...&gt;.parse
+
+rr_regression_test.py:8: AssertionError</failure></testcase><testcase classname="rr_regression_test" name="test_invalid_positional_parameter_still_rejected" time="0.001" /></testsuite></testsuites>

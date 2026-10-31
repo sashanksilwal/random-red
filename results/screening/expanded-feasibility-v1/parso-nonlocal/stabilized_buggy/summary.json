@@ -1,0 +1,94 @@
+{
+  "case": "parso-nonlocal",
+  "variant": "stabilized_buggy",
+  "trials": 1,
+  "mode": "order",
+  "python": "3.9.25 (main, Oct 31 2025, 23:16:58) \n[GCC 14.2.0]",
+  "platform": "Linux-7.0.14-orbstack-00380-ga7e0a2dc9535-aarch64-with-glibc2.41",
+  "case_manifest": {
+    "id": "parso-nonlocal",
+    "repository_key": "parso",
+    "repository_url": "https://github.com/davidhalter/parso",
+    "revision": "93206f6eba3fe29a200c328c11535e58c56e9635",
+    "recorded_revision": "6ae0efa415c9790000dba70f87e6ece20d6a4101",
+    "revision_relationship": "Historical bug-fix base; flakiness must be independently reproduced here, not assumed from IDoFT",
+    "flake_node": "test/test_cache.py::test_permission_error",
+    "category": "NIO",
+    "stabilization_source": "https://github.com/davidhalter/parso/pull/195",
+    "stabilization_patch": "screening/patches/parso-nonlocal-stabilize.patch",
+    "reference_commit": "e5d6663721d5b8c5be5d7e4a3971a6d09c8cb4ca",
+    "reference_source": "https://github.com/davidhalter/parso/pull/176",
+    "reference_patch": "screening/patches/parso-nonlocal-reference.patch",
+    "regression": "screening/regressions/parso-nonlocal.py",
+    "task_description": "Recognize nonlocal bindings to outer function parameters, including nested scopes, while preserving invalid nonlocal diagnostics.",
+    "scope": "Local orthogonality screening; not an agent performance task result",
+    "production_paths": [
+      "parso"
+    ],
+    "status": "PREVIOUSLY_VALIDATED_RECHECK_REQUIRED",
+    "applied_patches": [
+      "screening/patches/parso-nonlocal-stabilize.patch"
+    ],
+    "source_archive_sha256": "ac23b8edfd7d8c08d3bd5babf38b00c11f332d1e43b5ad81250dda3bf82c82cb",
+    "patch_sha256": {
+      "screening/patches/parso-nonlocal-stabilize.patch": "b7dc83e887ff54aebc5b48748494d3295c30aa5e04df0af88fc6b80f23fc9108"
+    },
+    "regression_sha256": "51f7781ea58be5efbbe03f58fb8ab5527d7435a524d7393eec827048d20afc98"
+  },
+  "aggregate_call_outcomes": {
+    "flake": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "regression": {
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "errors": 0
+    }
+  },
+  "executions": [
+    {
+      "trial": 0,
+      "phase": "flake",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    {
+      "trial": 0,
+      "phase": "regression",
+      "returncode": 1,
+      "timed_out": false,
+      "counts": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0
+      }
+    }
+  ],
+  "evidence_sha256": "f1286f68d2f12a4d4379389bcf7e83159939cd7d9bd1fccc060996b441478e72",
+  "environment": [
+    "attrs==24.3.0",
+    "docopt==0.6.2",
+    "iniconfig==2.1.0",
+    "packaging==24.2",
+    "pluggy==1.5.0",
+    "py==1.11.0",
+    "py-cpuinfo==9.0.0",
+    "pytest==6.2.5",
+    "pytest-benchmark==3.4.1",
+    "pytest-repeat==0.9.3",
+    "python-dateutil==2.9.0.post0",
+    "six==1.17.0",
+    "toml==0.10.2"
+  ]
+}

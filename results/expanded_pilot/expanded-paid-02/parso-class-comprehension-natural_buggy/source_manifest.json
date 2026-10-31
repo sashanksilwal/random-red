@@ -1,0 +1,24 @@
+{
+  "id": "parso-class-comprehension",
+  "repository_key": "parso",
+  "repository_url": "https://github.com/davidhalter/parso",
+  "revision": "d8a70abf194e38f07574241aae4d88f8b5a60b88",
+  "reference_commit": "c53321a4405d0c45c14b75d93940b79c61029b34",
+  "reference_source": "https://github.com/davidhalter/parso/commit/c53321a4405d0c45c14b75d93940b79c61029b34",
+  "reference_patch": "screening/expanded_patches/parso-class-comprehension-reference.patch",
+  "stabilization_patch": "screening/expanded_patches/parso-class-comprehension-stabilize.patch",
+  "regression": "screening/expanded_regressions/parso-class-comprehension.py",
+  "task_description": "Reject a generator comprehension as the bare base-list of a class statement; ordinary class bases remain valid.",
+  "production_paths": [
+    "parso"
+  ],
+  "status": "UNCONFIRMED",
+  "flake_node": "test/test_cache.py::test_permission_error",
+  "category": "NIO",
+  "stabilization_source": "https://github.com/davidhalter/parso/pull/195",
+  "stabilization_adaptation": "Upstream cleanup applied in finally so failed assertions do not retain state. Assertions remain unchanged.",
+  "applied_patches": [],
+  "source_archive_sha256": "4ddc3c98ef313dd920866ecefe0f62b326aaa55c1f43998a405c76d8551fe61e",
+  "patch_sha256": {},
+  "regression_sha256": "efccc75166b9eb2f9f1a330af354c88f15c9ce9a6b2815a85451b5faad9a1177"
+}

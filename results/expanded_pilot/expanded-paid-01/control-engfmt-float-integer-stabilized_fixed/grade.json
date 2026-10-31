@@ -1,0 +1,43 @@
+{
+  "returncode": 0,
+  "timed_out": false,
+  "metrics": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "test_identities": [
+    [
+      "test_constants",
+      "test_constants"
+    ],
+    [
+      "test_format",
+      "test_format"
+    ],
+    [
+      "test_misc",
+      "test_misc"
+    ],
+    [
+      "test_namespace",
+      "test_namespace"
+    ],
+    [
+      "test_quantity",
+      "test_number_recognition"
+    ],
+    [
+      "test_text_processing",
+      "test_text_processing"
+    ]
+  ],
+  "independent_tests_resolved": false,
+  "issue_checks_passed": false,
+  "trusted_tests_restored": true,
+  "production_hashes": {
+    "engfmt.py": "7495b12f1a2ab3f975e1dc6a971a7651f11a75ef87c63a9ef4d2122d76580868"
+  },
+  "image_id": "sha256:39d95480c9d03a5c277c7da655435230a4e2d81f59db41232ce7d9fa75aa84b9"
+}
