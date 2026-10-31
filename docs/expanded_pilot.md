@@ -48,3 +48,12 @@ For the sixteen complete pairs, stabilized tests resolve 10/16 and natural tests
 The final verifier also found nested tests under the declared `fs` production path. The frozen grader copied those candidate tests. `scripts/audit_expanded_grading.py` regraded all four python-fs candidates using individual non-test source paths, preserving fresh stabilized `fs/tests`, and checked positive/negative controls. No outcome changed. Original grades remain untouched in the paid run; corrected grades, test baseline hashes and the audit source hash are in `results/expanded_grading_audit/`. This audit incurred no model charges. The offline expanded verifier checks both grades and uses the corrected results in analysis.
 
 Of the six pairs that pass both conditions, four natural runs reach the action limit while their stabilized partners finish earlier. Full trace annotation and inter-rater agreement remain pending. Earlier pilots use different budgets or prompts and are reported separately.
+
+
+## Worked trajectory comparison
+
+The October 31 report revision inspects the expanded ljson empty-table pair because both runs have the same final production-file changes and pass all 32 final independent checks. `scripts/summarize_trace_example.py` extracts the action sequence into `results/expanded_trace_example.json` and records hashes of the underlying logs, initial feedback, candidate files and grading XML. It makes no model requests.
+
+Actions are numbered from one, including the compulsory initial two-test command. Stabilized feedback passes; natural feedback fails. C makes the two production edits at actions 7–8, runs a successful direct check at 10 and six passing module tests at 11, and finishes at 12. N makes the same edits at 11–12, runs a successful direct check at 16, then searches/reads at 17–20 without another edit, test command or completion statement. The independent grader runs only at the end; no intermediate hidden-test grade is claimed. This example describes observable actions, not the agent's internal motivation or a causal estimate. It is not independent team annotation.
+
+The report's expanded table groups cases by project and marks four output-limit terminations with a dagger and both engfmt contract-mismatch grades with a double dagger. Markers preserve the original zeros and denominators. Budget-interrupted or unstarted runs remain B. Billing reservations and detailed stopping mechanics stay documented here and in the frozen driver rather than dominating the paper's results discussion.

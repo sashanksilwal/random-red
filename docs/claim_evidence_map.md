@@ -34,3 +34,5 @@ Expanded tasks are clustered: eleven Parso tasks share the cache mechanism. Four
 | Costs and coverage | `results/expanded_budget.json`, frozen metadata and all forty scheduled records | 474 requests, $6.23181; 32 terminal protocol runs, four interrupted model-started runs, four with no model calls |
 | Task-contract review | `results/expanded_task_contract_review.json` | engfmt candidates satisfy the stated conversion but fail an additional getter assertion; exclusion sensitivity is 10/15 versus 8/15 |
 | Nested-test grading correction | `results/expanded_grading_audit/summary.json`, `scripts/audit_expanded_grading.py` | Four python-fs candidates regraded with trusted nested tests and separate positive/negative controls; no resolution outcome changes |
+
+| Worked expanded ljson comparison | `results/expanded_trace_example.json`, `scripts/summarize_trace_example.py` and hashed source paths | Identical final production patch, C finishes at action 12, N runs a successful direct check at 16 then reads/searches through 20; both final grades pass 32 checks; no causal or independent-annotation claim |

@@ -61,6 +61,7 @@ The expanded manifest is frozen at its pre-admission candidate labels; actual ad
 .venv/bin/python scripts/summarize_expanded_screening.py
 .venv/bin/python scripts/review_expanded_collection.py
 .venv/bin/python scripts/summarize_expanded_pilot.py
+.venv/bin/python scripts/summarize_trace_example.py
 ```
 
 `results/expanded_collection_review.json` records actual issue-file collection in each broad profile. Twelve repository profiles omit the root-level issue file under their own collection settings; each task's separate regression phase and the expanded agent grader run it explicitly. The frozen screening summary's default scope string is qualified by this review. yamicache's declared broader profile excludes a 10,000-thread stress file. Expected failures and platform skips remain in the evidence.

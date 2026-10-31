@@ -135,14 +135,14 @@ Rows with no category & 39 \\
 \end{tabular}
 \end{table}
 
-There are 32 more rows than unique project--revision--test combinations. Some repeated combinations have different category labels, so these rows are not necessarily exact duplicates. Category and status counts refer to rows, not distinct tests. The file has 804 OD-Vic, 322 OD-Brit, 54 OD, 235 NOD, and 160 NIO rows. Other or missing labels account for the rest. These counts describe this dataset, not the prevalence of each cause in software projects.
+The 32 excess rows can have different category labels; they are not necessarily exact duplicates. Categories count rows: 804 OD-Vic, 322 OD-Brit, 54 OD, 235 NOD, and 160 NIO, with other or missing labels accounting for the rest. These counts describe the snapshot, not population prevalence.
 
 Many rows are marked unmaintained (651) or archived (163). We therefore check whether a recorded case can actually run. The audit script generates twelve candidates from different projects, preferring accepted-fix records and available links. It leaves those generated rows \texttt{UNCONFIRMED}. We save manual screening results separately so rerunning the audit does not overwrite them.
 
 \subsection{Injection Prototype}
-The plugin passes fourteen local integration checks that launch separate pytest processes. They check the clean control, injection into selected passing tests, and preservation of genuine failures, skips, expected failures, unexpected passes, setup failures, and teardown errors. They also check that counts advance across processes, fresh state reproduces the sequence, invalid probabilities are rejected, unmatched tests are untouched, required options are enforced, and an existing run ID cannot use changed settings. The results are saved in \path{results/prototype_tests.xml}.
+The plugin passes fourteen integration checks using separate pytest processes. They verify selected-test injection, preservation of genuine failures and pytest outcome semantics, persistent counts, reproducible draws, and rejection of invalid or changed settings. The complete checks and results are retained in the artifact.
 
-These checks verify the plugin's behavior. The natural-task pilot now has model integration, isolated tools, and a fresh trusted grader. Synthetic injection, protected persistent injection state, and rerun mediation still need to be integrated. A separate offline container runner produced the natural-test screening below. The full October evaluation planned in the proposal was not completed; the remaining-work schedule reflects that delay.
+The natural-task runner now has model integration, isolated tools, and independent grading. Synthetic injection, protected injection state, and rerun mediation remain to be integrated. The full October evaluation planned in the proposal was not completed.
 
 \subsection{Real Failures and Paired Bug Tasks}
 \label{sec:feasibility}
@@ -212,7 +212,7 @@ We first ran Qwen2.5-Coder 7B Instruct locally with Q4\_K\_M quantization, tempe
 Both runs reached the action limit without a completion statement. Independent grading found 31 passing tests and one failing issue check in each. Repeated edits changed a type-check branch while direct reproductions still reported an undefined \texttt{SlapdashHeader}. Before inference, the grader rejected the bug and accepted its reference fix on all 32 checks. These two runs verify the local pipeline; they do not estimate a model or flakiness effect.
 
 \subsection{Budgeted Paid-Model Pilot}
-We then ran eight trajectories with Claude Sonnet 5.5 through Perplexity's Agent API: two historical ljson bugs, two test conditions, and two repetitions. Each run had twenty actions, including the initial polluter-then-victim command, and a ten-minute budget checked before each model step. Temperature was 0.2, output was limited to 1,024 tokens per request, and the issue plus the last four action/result exchanges remained in context. Condition order was fixed using seed 17; no decoding seed was available. We disabled web search and used one explicit model identifier, \texttt{anthropic/claude-sonnet-5-5}. The 131 requests cost \$1.40085 according to provider usage records, below the authorized \$5 budget. Full requests, costs, traces, candidate files, and grading results are retained in the artifact.
+We then ran eight trajectories with Claude Sonnet 5.5 through Perplexity's Agent API: two ljson bugs, two conditions, and two repetitions. Each had twenty actions including the initial two-test command, with a ten-minute limit checked before each model step. Temperature was 0.2, with at most 1,024 output tokens per request and the last four action/result exchanges retained alongside the issue. Condition order used seed 17; no decoding seed was available. The explicit model identifier was \texttt{anthropic/claude-sonnet-5-5}, with web search disabled. Provider records report \$1.40085 for 131 requests. Full configuration, traces, and costs are retained.
 
 \begin{table}[t]
 \caption{Paid engineering pilot. Resolution uses independent tests. Actions include the compulsory initial test and, when issued, the completion action. Each cell contains two trajectories.}
@@ -236,36 +236,42 @@ All four construction runs reached the action limit without a production edit. E
 
 
 \subsection{Expanded Multi-Project Pilot}
-We scheduled forty trajectories: twenty bugs, two test conditions, and one run per condition. The model, temperature, action/output limits, rolling context, and initial-feedback design follow the paid pilot above. The expanded prompt explicitly states the action budget. Dispatch order uses seed 41, with four concurrent workers. The new authorization is \$7, separate from the earlier pilot, with a \$6.50 operational ceiling. Each request reserves cost before transmission; uncertain charges would retain their reservation. No paid failures are automatically retried.
+We scheduled one C and one N trajectory for each of twenty bugs, using the paid model and limits above. The expanded prompt explicitly states the action budget. Dispatch order uses seed 41, with four concurrent workers. This pilot had a separate \$7 authorization and a \$6.50 operational ceiling; failed paid calls were not automatically retried.
 
-The run made 474 model requests and cost \$6.23181. Thirty-two trajectories ended under the assigned protocol, covering sixteen complete task pairs in six repositories. Four more trajectories began but stopped when the next reservation could not fit; four received no model calls. The cap can stop the batch below its ceiling because pending requests reserve more than their eventual charge. We retain all forty scheduled records and distinguish unstarted, interrupted, and completed runs. The four affected task pairs are Freezegun stopped-alias and Parso debug-conversion, encoding-cookie, and Unicode f-string. They do not enter the completed-pair comparison.
+The 474 requests cost \$6.23181. Thirty-two runs reached a protocol endpoint, covering sixteen complete pairs in six repositories. Four more runs started but were interrupted by the shared spending cap; four received no model calls. We retain all forty records and exclude budget-limited pairs from the completed-pair comparison. The four excluded tasks are Freezegun stopped-alias and Parso debug-conversion, encoding-cookie, and Unicode f-string. The artifact records request reservations and exact stopping rules.
 
 \begin{table}[t]
-\caption{Expanded pilot. C: stabilized tests; N: natural tests. 1/0 denotes passing/failing independent grading. B denotes budget censoring, regardless of the at-stop grade. Actions include the initial command and any completion action; -- means no model call. The artifact retains original grades and the disclosed grading audit.}
+\caption{Expanded pilot, grouped by project. C: stabilized tests; N: natural tests. 1/0 denotes passing/failing independent grading. $^\dagger$ marks output-limit termination; $^\ddagger$ marks the engfmt prompt/check mismatch. Marked zeros retain the frozen grades. B denotes interrupted or unstarted budget-limited runs, excluded from completed-pair counts. Actions include the initial command and any completion action; -- means no model call.}
 \label{tab:expanded}
 \begin{tabular}{lccr}
 \toprule
 Task & C & N & Actions C/N \\
 \midrule
-Parso: keyword-only & 0 & 1 & 7/20 \\
+Parso: keyword-only & $0^{\dagger}$ & 1 & 7/20 \\
 Parso: nonlocal & 1 & 0 & 12/20 \\
-ljson: empty table & 1 & 1 & 12/20 \\
-ljson: construction & 0 & 0 & 20/20 \\
-python-fs: read & 1 & 0 & 20/20 \\
-python-fs: write & 1 & 1 & 7/7 \\
-Parso: starred target & 1 & 0 & 10/8 \\
+Parso: starred target & 1 & $0^{\dagger}$ & 10/8 \\
 Parso: debug conversion & B & B & 6/9 \\
-Parso: line endings & 0 & 0 & 20/13 \\
+Parso: line endings & 0 & $0^{\dagger}$ & 20/13 \\
 Parso: comprehension lambda & 0 & 0 & 20/20 \\
 Parso: encoding cookie & B & B & --/-- \\
 Parso: class comprehension & 1 & 1 & 16/20 \\
 Parso: Unicode f-string & B & B & --/-- \\
 Parso: f-string expression & 0 & 1 & 20/20 \\
 Parso: prerelease version & 1 & 1 & 9/20 \\
+\addlinespace[2pt]
+ljson: empty table & 1 & 1 & 12/20 \\
+ljson: construction & 0 & 0 & 20/20 \\
+\addlinespace[2pt]
+python-fs: read & 1 & 0 & 20/20 \\
+python-fs: write & 1 & 1 & 7/7 \\
+\addlinespace[2pt]
 mdutils: TOC punctuation & 1 & 1 & 9/8 \\
-mdutils: long link & 1 & 0 & 10/4 \\
+mdutils: long link & 1 & $0^{\dagger}$ & 10/4 \\
+\addlinespace[2pt]
 yamicache: expired value & 1 & 1 & 10/20 \\
-engfmt: integer conversion & 0 & 0 & 9/10 \\
+\addlinespace[2pt]
+engfmt: integer conversion & $0^{\ddagger}$ & $0^{\ddagger}$ & 9/10 \\
+\addlinespace[2pt]
 Freezegun: stopped alias & B & B & 16/18 \\
 \bottomrule
 \end{tabular}
@@ -273,14 +279,17 @@ Freezegun: stopped alias & B & B & 16/18 \\
 
 Among the sixteen complete pairs, C resolves 10/16 and N resolves 8/16 (Table~\ref{tab:expanded}). Six tasks pass in both conditions, four only in C, two only in N, and four in neither. Results vary by task, with two pairs passing only under N. In four of the six pairs that pass both conditions---ljson empty-table, Parso prerelease-version, yamicache expired-value, and Parso class-comprehension---N reaches twenty actions while C issues a completion statement earlier. Final patch quality and the decision to stop are separate outcomes.
 
-Four completed runs end with an invalid or absent structured action when the provider reports its output-token limit: three in N and one in C. We retain their failed final grades in the primary completed-pair counts. Excluding every pair affected by this protocol failure leaves C at 8/12 and N at 7/12. This diagnostic analysis shows that the small difference depends partly on scaffold behavior. It is not an alternative estimate of a general flakiness effect.
+\paragraph{A paired trace.}
+We inspected the expanded ljson empty-table pair because both final patches pass grading and contain the same production-file changes. C adds the missing import and empty document list at actions 7--8. A direct check passes at action 10; six module tests pass at action 11; the agent declares completion at action 12. N makes the same two edits at actions 11--12. Its direct check successfully constructs the empty table at action 16, then actions 17--20 search or read code. There are no further edits or test commands, and no completion statement. Both final patches pass all 32 independent checks. The initial two-test command passes in C and fails in N. This sequence shows continued inspection after a working repair, but one pair cannot establish why the agent continued or attribute the action difference to flakiness alone.
+
+The four runs marked $^\dagger$ in Table~\ref{tab:expanded} end with an invalid or absent structured action at the output-token limit: three in N and one in C. We retain their failed final grades in the primary completed-pair counts. Excluding every pair affected by this protocol failure leaves C at 8/12 and N at 7/12. This diagnostic analysis shows that the small difference depends partly on scaffold behavior. It is not an alternative estimate of a general flakiness effect.
 
 \paragraph{Grading review.}
-The engfmt prompt asks for integer inputs to work with Python's \texttt{float()} conversion. Both agent patches satisfy that conversion by casting in \texttt{\_\_float\_\_}, but the hidden check also requires \texttt{to\_float()} itself to return a float. The upstream repair changes that getter. We retain the frozen grades and disclose the extra requirement; excluding this pair gives C 10/15 and N 8/15. Before a new study, the prompt and check need the same contract.
+The engfmt entries marked $^\ddagger$ fail an additional requirement beyond the prompt's requested \texttt{float()} conversion. Both agent patches satisfy that conversion by casting in \texttt{\_\_float\_\_}, but the hidden check also requires \texttt{to\_float()} itself to return a float. The upstream repair changes that getter. We retain the frozen grades and disclose the extra requirement; excluding this pair gives C 10/15 and N 8/15. Before a new study, the prompt and check need the same contract.
 
 A separate artifact audit found that python-fs stores tests inside its production package. The first grader copied that directory, including candidate test files. We regraded all four python-fs candidates using only non-test source paths and fresh trusted tests, with positive and negative controls. None of the resolution outcomes changed. Both the original and corrected grades remain in the artifact. This correction required no new model requests.
 
-This pilot establishes that the pipeline runs across projects and produces inspectable task pairs. One trajectory per condition gives no within-task estimate of model variability. The spending cutoff also leaves four tasks unpaired. We therefore report the observed counts and trace patterns without a significance claim, and keep this pilot separate from the earlier runs.
+The pilot supplies inspectable pairs across projects, but one run per condition cannot estimate model variability, and the budget leaves four tasks unpaired. We report descriptive counts and trace patterns separately from the earlier pilots.
 
 \section{Expected Findings and Remaining Work}
 \paragraph{Expected findings.}

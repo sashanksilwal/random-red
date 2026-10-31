@@ -38,3 +38,12 @@ The first workflow vector figure is restored at the user's request. The second v
 The final report builds to seven pages in the unchanged ACM sigconf template. All seven pages were rendered and visually inspected. The engfmt code expression was rewritten into prose to remove the reported column overlap. The final build has no overfull boxes or unresolved-reference warnings. Workflow labels, captions, result rows and references fit their columns. Earlier superseded builds remain only in ignored temporary rendering files.
 
 Evidence checks pass for the original screening, order experiment, local pilot, original paid pilot, expanded screening and expanded paid pilot. The latter reconciles 474 requests with $6.23181, checks forty pre-inference controls and the subsequent nested-test grading audit, and retains sixteen complete task pairs separately from eight budget-censored scheduled runs. The local unit/integration suite has 24 passing checks.
+
+
+## October 31 results-clarity revision
+
+The expanded result table groups all twenty tasks by project. Four output-limit terminations retain their zero grades with dagger markers; both engfmt contract-mismatch zeros carry double daggers. Budget-limited entries remain B, with interrupted/unstarted scope explained in the caption. The first workflow figure remains unchanged.
+
+The report adds a paired ljson trace comparison, checked by `scripts/summarize_trace_example.py` and recorded with source hashes in `results/expanded_trace_example.json`. No additional model calls or intermediate hidden-test grades were generated. The existing pilot and screening verifiers pass, and all 24 local tests pass. Supporting audit, billing and earlier-pilot descriptions were shortened to keep the report at seven pages without changing the ACM template, margins or font sizes.
+
+All seven final pages were rendered and inspected after the edits. The final build reports no overfull boxes or unresolved references. Table markers, grouped rows and the new trace paragraph are legible and remain inside their columns.

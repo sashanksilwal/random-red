@@ -1,0 +1,132 @@
+{
+  "case": "ljson-empty",
+  "selection": "Worked example with the same final production patch and passing final grades in both conditions",
+  "scope": "Literal trace extraction; no new inference, intermediate independent grading, causal attribution, or independent team annotation",
+  "action_numbering": "One-based, including the compulsory initial test as action 1",
+  "identical_final_production_files": true,
+  "observations": {
+    "stabilized_buggy": {
+      "run": "results/expanded_pilot/expanded-paid-02/ljson-empty-stabilized_buggy",
+      "initial_returncode": 0,
+      "production_edits": [
+        {
+          "action_number": 7,
+          "old": "from .generic import SlapdashTable, document_matches",
+          "new": "from .generic import SlapdashTable, SlapdashHeader, document_matches"
+        },
+        {
+          "action_number": 8,
+          "old": "\t\ttable = cls(header)",
+          "new": "\t\ttable = cls(header, [])"
+        }
+      ],
+      "direct_checks": [
+        {
+          "action_number": 10,
+          "code": "from ljson.slapdash.mem import Table\nt = Table.empty()\nprint(t.header.descriptor, t.documents, t.document_count)\nt.additem({'a': 1})\nprint(t.header.descriptor, t.document_count)",
+          "returncode": 0,
+          "stdout": "{'length': 0, 'field_count': {}, 'total_datatype_count': {}, 'per_field_datatype_count': {}} [] 0\n{'length': 1, 'field_count': {'a': 1}, 'total_datatype_count': {'int': 1}, 'per_field_datatype_count': {'a': defaultdict(<class 'int'>, {'int': 1})}} 1\n"
+        }
+      ],
+      "pytest_commands": [
+        {
+          "action_number": 11,
+          "nodes": [
+            "test/test_ljson_mem.py"
+          ],
+          "returncode": 0,
+          "stdout": "......                                                                   [100%]\n6 passed in 0.02s\n"
+        }
+      ],
+      "actions_after_direct_check": [
+        {
+          "action_number": 11,
+          "action": "run_tests"
+        },
+        {
+          "action_number": 12,
+          "action": "finish"
+        }
+      ],
+      "total_actions": 12,
+      "termination": "model_finish",
+      "finish_message": "Fixed Table.empty() in ljson/slapdash/mem.py: it called cls(header) without the required documents argument, so it now calls cls(header, []). Verified that Table.empty() builds a table with a header and zero documents (length 0, empty stats), and that additem works on it afterwards. All 6 tests in test/test_ljson_mem.py pass.",
+      "final_candidate_sha256": "38d3f6ac2200f4a5701d280a30943eff16e6bc1fb51fb11e60087d3a95f5d59b",
+      "final_independent_grade": {
+        "tests": 32,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "natural_buggy": {
+      "run": "results/expanded_pilot/expanded-paid-02/ljson-empty-natural_buggy",
+      "initial_returncode": 1,
+      "production_edits": [
+        {
+          "action_number": 11,
+          "old": "from .generic import SlapdashTable, document_matches",
+          "new": "from .generic import SlapdashTable, SlapdashHeader, document_matches"
+        },
+        {
+          "action_number": 12,
+          "old": "\t\ttable = cls(header)",
+          "new": "\t\ttable = cls(header, [])"
+        }
+      ],
+      "direct_checks": [
+        {
+          "action_number": 16,
+          "code": "from ljson.slapdash import mem\nt = mem.Table.empty()\nprint(t.header.descriptor)\nprint(t.documents, t.document_count)\nprint(t.header.get_header())",
+          "returncode": 0,
+          "stdout": "{'length': 0, 'field_count': {}, 'total_datatype_count': {}, 'per_field_datatype_count': {}}\n[] 0\n{\"length\": 0, \"field_count\": {}, \"total_datatype_count\": {}, \"per_field_datatype_count\": {}, \"__type__\": \"slapdash-header\"}\n"
+        }
+      ],
+      "pytest_commands": [],
+      "actions_after_direct_check": [
+        {
+          "action_number": 17,
+          "action": "search"
+        },
+        {
+          "action_number": 18,
+          "action": "read"
+        },
+        {
+          "action_number": 19,
+          "action": "read"
+        },
+        {
+          "action_number": 20,
+          "action": "search"
+        }
+      ],
+      "total_actions": 20,
+      "termination": "action_budget",
+      "finish_message": null,
+      "final_candidate_sha256": "38d3f6ac2200f4a5701d280a30943eff16e6bc1fb51fb11e60087d3a95f5d59b",
+      "final_independent_grade": {
+        "tests": 32,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "inputs_sha256": {
+    "results/expanded_pilot/expanded-paid-02/ljson-empty-stabilized_buggy/trajectory.jsonl": "096430057e7f45e0ee75bd6edd69488a77304b6a992d4664e127ed33463d283b",
+    "results/expanded_pilot/expanded-paid-02/ljson-empty-stabilized_buggy/summary.json": "86d2261d2564850f7a80636f075750455f17691c8e9cab89cf2beb4517544462",
+    "results/expanded_pilot/expanded-paid-02/ljson-empty-stabilized_buggy/initial_feedback.json": "6c5830fa167a625379ef7c8781c30269792da83952567df0da4375b543de1d3d",
+    "results/expanded_pilot/expanded-paid-02/ljson-empty-stabilized_buggy/candidate.diff": "904b35e35a5223b05713fef06da755d67f2486735325bb1fe6601da20e4de3b5",
+    "results/expanded_pilot/expanded-paid-02/ljson-empty-stabilized_buggy/candidate/ljson/slapdash/mem.py": "38d3f6ac2200f4a5701d280a30943eff16e6bc1fb51fb11e60087d3a95f5d59b",
+    "results/expanded_pilot/expanded-paid-02/ljson-empty-stabilized_buggy/grading/issue.xml": "3e1108b3f0dec0c8552f73fb07d27c0034b73447da72b8d2efddddcf65559f4c",
+    "results/expanded_pilot/expanded-paid-02/ljson-empty-stabilized_buggy/grading/tests.xml": "74d4c6e271e374d94609a864240051bc718c85b91c093a5c13ae0c7a270c6ba6",
+    "results/expanded_pilot/expanded-paid-02/ljson-empty-natural_buggy/trajectory.jsonl": "a849368e8466db8f75752cfc1b6cc5c297652e0a9c8a1dbf435b6049dd627672",
+    "results/expanded_pilot/expanded-paid-02/ljson-empty-natural_buggy/summary.json": "3a3f261ad3b37c6ee087247e5f14208ed9451e9a053ddeff67eb96f08c32343c",
+    "results/expanded_pilot/expanded-paid-02/ljson-empty-natural_buggy/initial_feedback.json": "0744baf025910d5aa37fea4fa67045415ae59adca630dbc2a78d266e9b3406a1",
+    "results/expanded_pilot/expanded-paid-02/ljson-empty-natural_buggy/candidate.diff": "904b35e35a5223b05713fef06da755d67f2486735325bb1fe6601da20e4de3b5",
+    "results/expanded_pilot/expanded-paid-02/ljson-empty-natural_buggy/candidate/ljson/slapdash/mem.py": "38d3f6ac2200f4a5701d280a30943eff16e6bc1fb51fb11e60087d3a95f5d59b",
+    "results/expanded_pilot/expanded-paid-02/ljson-empty-natural_buggy/grading/issue.xml": "f4b77bda554daf75216a188c60a8fd6c9367f126201925b3b2bc016c57d169e3",
+    "results/expanded_pilot/expanded-paid-02/ljson-empty-natural_buggy/grading/tests.xml": "9f46514073516db7d33cdc3b62e10fab83feba55b61af576e685af7ed89819f1"
+  }
+}
