@@ -2,14 +2,17 @@
 
 CS593 project: how coding agents respond to flaky test feedback while repairing a separate deterministic defect.
 
-**Current status (October 30, 2026):** twenty historical bug/flake pairings across seven repositories pass thirty-trial patch-separation checks (5,280 pytest commands). Six tasks overlap the original cohort and are counted once. The expanded paid pilot has a separate $7 authorization and a $6.50 operational ceiling. It cost $6.23181 and completed sixteen task pairs (32 runs); four other runs were interrupted and four received no model calls. Its results and task-contract limitations are recorded separately from the earlier local and eight-run paid pilots. Warning, rerun, and synthetic-injection comparisons remain unfinished.
+**Current status (November 25, 2026):** the final report draft adds an offline audit of the retained traces and a rerun replay; see `docs/trace_behavior.md`. No agent runs were added after October 30.
+
+**Agent-run status (October 30, 2026):** twenty historical bug/flake pairings across seven repositories pass thirty-trial patch-separation checks (5,280 pytest commands). Six tasks overlap the original cohort and are counted once. The expanded paid pilot has a separate $7 authorization and a $6.50 operational ceiling. It cost $6.23181 and completed sixteen task pairs (32 runs); four other runs were interrupted and four received no model calls. Its results and task-contract limitations are recorded separately from the earlier local and eight-run paid pilots. Warning, rerun, and synthetic-injection comparisons remain unfinished.
 
 The current report retains the first workflow figure and presents the test-order results as a native ACM table. Figure sources and vector files remain in `midpoint/figures/`.
 
 ## Report and project documents
 
-- [Midpoint report PDF](output/pdf/random_red_midpoint.pdf)
-- [Editable ACM LaTeX source](midpoint/random_red_midpoint.tex)
+- [Final report PDF](output/pdf/random_red_final.pdf) and [LaTeX source](midpoint/random_red_final.tex)
+- [Midpoint report PDF](output/pdf/random_red_midpoint.pdf) and [LaTeX source](midpoint/random_red_midpoint.tex)
+- [Trace behavior audit and rerun replay](docs/trace_behavior.md)
 - [Plan and response to proposal feedback](PLAN.md)
 - [Trajectory annotation codebook](docs/codebook.md)
 - [Screening results, protocols, and reproduction commands](docs/screening.md)
@@ -34,7 +37,7 @@ python3 -m venv .venv
 .venv/bin/python -m pytest tests -q --junitxml=results/local_tests.xml
 ```
 
-For the current complete local suite, save JUnit output as `results/local_tests.xml`. It contains 24 checks: 14 injection integration checks, four evidence-validation checks, four original pilot spending-boundary checks, and two expanded-budget checks. The original 14-check artifact is retained separately.
+For the current complete local suite, save JUnit output as `results/local_tests.xml`. It contains 32 checks: 14 injection integration checks, four evidence-validation checks, four original pilot spending-boundary checks, two expanded-budget checks, and eight trace-audit checks. The original 14-check artifact is retained separately.
 
 The audit works offline on the checked-in snapshot and verifies SHA-256 hashes before processing. It counts records, projects, categories, and statuses, and emits a deterministic twelve-project shortlist. `results/candidate_screening.csv` is **not** a runnable benchmark: its rows are explicitly unconfirmed. Rerunning the audit regenerates this screening queue; preserve completed manual screening in a separate file before regeneration.
 
@@ -62,6 +65,7 @@ The expanded manifest is frozen at its pre-admission candidate labels; actual ad
 .venv/bin/python scripts/review_expanded_collection.py
 .venv/bin/python scripts/summarize_expanded_pilot.py
 .venv/bin/python scripts/summarize_trace_example.py
+.venv/bin/python scripts/analyze_trace_behavior.py
 ```
 
 `results/expanded_collection_review.json` records actual issue-file collection in each broad profile. Twelve repository profiles omit the root-level issue file under their own collection settings; each task's separate regression phase and the expanded agent grader run it explicitly. The frozen screening summary's default scope string is qualified by this review. yamicache's declared broader profile excludes a 10,000-thread stress file. Expected failures and platform skips remain in the evidence.
@@ -96,7 +100,8 @@ The plugin converts selected successful call-phase reports to explicit synthetic
 Install [Tectonic](https://tectonic-typesetting.github.io/) or use an existing installation:
 
 ```sh
-python3 scripts/build_report.py
+python3 scripts/build_report.py          # midpoint report
+python3 scripts/build_report.py final    # final report
 ```
 
 The first build needs network access for the ACM template and fonts. Source uses the actual `acmart` class with `sigconf`, without custom margins or font substitutions. The build script checks successful output and the eight-page ceiling using `pdfinfo` when available. Render with `pdftoppm` and visually review each page after edits.

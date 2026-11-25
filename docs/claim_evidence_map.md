@@ -12,7 +12,7 @@ This map separates completed midpoint evidence from questions that still need ag
 | Both historical ljson bugs remain separate from the order failure | Natural/stabilized and buggy/fixed variants in `test-order30` | Alternate execution protocols for two existing tasks; not two additional independent bug tasks |
 | The order table uses observed counts | `scripts/plot_order_results.py`, `results/test_order_screening.json`, `midpoint/random_red_midpoint.tex` (current table); `midpoint/figures/test_order.pdf` (retained figure) | Observed and both historical ljson revisions, before the production repair; no synthetic measurements or confidence claims |
 | The injection plugin preserves declared outcomes | `results/prototype_tests.xml`, `tests/test_plugin.py` | Fourteen integration checks, not natural-mechanism realism |
-| Evidence verification rejects common invalid records | `tests/test_screening_evidence.py`, `results/local_tests.xml` | Four evidence checks; the complete suite also includes four spending-boundary checks, plus two expanded-budget checks, for twenty-four checks total |
+| Evidence verification rejects common invalid records | `tests/test_screening_evidence.py`, `results/local_tests.xml` | Four evidence checks; the complete suite also includes four spending-boundary checks, two expanded-budget checks, and eight trace-audit checks, for thirty-two checks total |
 | Local inference, tools, and independent grading execute | `results/local_pilot/local-smoke-01/`, `scripts/summarize_local_pilot.py` | Two budget-limited runs; neither solves the issue; evaluator controls distinguish buggy and fixed code |
 | A paid model can use the controlled ljson task pipeline | `results/perplexity_pilot/`, `results/perplexity_pilot_summary.json`, cost ledger | Small pilot across two bugs sharing one project/mechanism; descriptive paired outcomes only |
 | Flaky feedback changes coding-agent resolution or behavior in general | Main comparison incomplete | The pilots cannot estimate a general causal effect |
@@ -36,3 +36,12 @@ Expanded tasks are clustered: eleven Parso tasks share the cache mechanism. Four
 | Nested-test grading correction | `results/expanded_grading_audit/summary.json`, `scripts/audit_expanded_grading.py` | Four python-fs candidates regraded with trusted nested tests and separate positive/negative controls; no resolution outcome changes |
 
 | Worked expanded ljson comparison | `results/expanded_trace_example.json`, `scripts/summarize_trace_example.py` and hashed source paths | Identical final production patch, C finishes at action 12, N runs a successful direct check at 16 then reads/searches through 20; both final grades pass 32 checks; no causal or independent-annotation claim |
+
+## Final report additions
+
+| Claim | Evidence | What it establishes |
+| --- | --- | --- |
+| Agents declared completion in ten stabilized and three natural runs; nine natural runs ran the designated test again, three reproducing its failure | `results/trace_behavior.json`, `scripts/analyze_trace_behavior.py`, `docs/trace_behavior.md` | Rule-based counts over recorded actions in the sixteen complete pairs; not human labels and not a causal estimate |
+| Two natural runs changed only test code and left the bug unfixed | Same audit; `candidate.diff` for Parso line-endings and python-fs read | Final changed files are test paths only; both fail independent grading. Reading of the diffs is a single inspection |
+| Repeating the first command never passed in screening | `rerun_replay` in `results/trace_behavior.json`, from `results/screening/expanded-characterization30/` | Thirty fresh trials for each of twenty tasks; a replay of retained trials, not an agent run under a rerun policy |
+| Independent double-labeling and agreement | `results/trace_labeling_sheet.csv`, `scripts/label_agreement.py` | Tooling only; no filled sheets and no agreement figure exist |
