@@ -1,0 +1,44 @@
+F.                                                                       [100%]
+=================================== FAILURES ===================================
+___________________ test_keyword_only_required_after_default ___________________
+
+    def test_keyword_only_required_after_default():
+        grammar = parso.load_grammar(version="3.9")
+        for signature in ["*args, c=2, d", "*, c=2, d", "a, b=1, *args, c=2, d", "a, b=1, *, c=2, d"]:
+            code = "def f(" + signature + "):\n    pass\n"
+            compile(code, "<regression>", "exec")
+>           assert not list(grammar.iter_errors(grammar.parse(code))), signature
+E           AssertionError: *args, c=2, d
+E           assert not [<Issue: 901>]
+E            +  where [<Issue: 901>] = list([<Issue: 901>])
+E            +    where [<Issue: 901>] = <bound method Grammar.iter_errors of <PythonGrammar:single_input file_input eval_input ...>>(<Module: @1-3>)
+E            +      where <bound method Grammar.iter_errors of <PythonGrammar:single_input file_input eval_input ...>> = <PythonGrammar:single_input file_input eval_input ...>.iter_errors
+E            +      and   <Module: @1-3> = <bound method Grammar.parse of <PythonGrammar:single_input file_input eval_input ...>>('def f(*args, c=2, d):\n    pass\n')
+E            +        where <bound method Grammar.parse of <PythonGrammar:single_input file_input eval_input ...>> = <PythonGrammar:single_input file_input eval_input ...>.parse
+
+rr_regression_test.py:8: AssertionError
+------------------- generated xml file: /evidence/issue.xml --------------------
+=========================== short test summary info ============================
+FAILED rr_regression_test.py::test_keyword_only_required_after_default - Asse...
+1 failed, 1 passed in 0.04s
+........................................................................ [  5%]
+........................................................................ [ 10%]
+........................................................................ [ 16%]
+........................................................................ [ 21%]
+........................................................................ [ 27%]
+........................................................................ [ 32%]
+........................................................................ [ 38%]
+........................................................................ [ 43%]
+........................................................................ [ 49%]
+........................................................................ [ 54%]
+........................................................................ [ 59%]
+........................................................................ [ 65%]
+........................................................................ [ 70%]
+........................................................................ [ 76%]
+........................................................................ [ 81%]
+........................................................................ [ 87%]
+........................................................................ [ 92%]
+........................................................................ [ 98%]
+.........................                                                [100%]
+------------------- generated xml file: /evidence/tests.xml --------------------
+1321 passed in 2.91s

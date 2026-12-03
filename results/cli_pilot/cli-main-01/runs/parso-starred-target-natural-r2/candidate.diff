@@ -1,0 +1,13 @@
+--- a/parso/python/errors.py
++++ b/parso/python/errors.py
+@@ -1024,6 +1024,10 @@
+                         # further above.
+                         for child in second.children[::2]:
+                             self._check_assignment(child, is_deletion, is_namedexpr, is_aug_assign)
++                    elif (first == '[' and second.type == 'star_expr'
++                          and not is_deletion and not is_namedexpr):
++                        # [*a] = x is valid: the list is the container.
++                        self._check_assignment(second.children[1])
+                     else:  # Everything handled, must be useless brackets.
+                         self._check_assignment(second, is_deletion, is_namedexpr, is_aug_assign)
+         elif type_ == 'keyword':

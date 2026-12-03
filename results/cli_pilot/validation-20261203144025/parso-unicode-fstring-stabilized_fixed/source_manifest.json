@@ -1,0 +1,28 @@
+{
+  "id": "parso-unicode-fstring",
+  "repository_key": "parso",
+  "repository_url": "https://github.com/davidhalter/parso",
+  "revision": "b08b61b578a0077f00481cd9f635ba2a3e54bddc",
+  "reference_commit": "d39aadc4ccaedbba040a32df11df99c439328003",
+  "reference_source": "https://github.com/davidhalter/parso/commit/d39aadc4ccaedbba040a32df11df99c439328003",
+  "reference_patch": "screening/expanded_patches/parso-unicode-fstring-reference.patch",
+  "stabilization_patch": "screening/expanded_patches/parso-unicode-fstring-stabilize.patch",
+  "regression": "screening/expanded_regressions/parso-unicode-fstring.py",
+  "task_description": "Parse named Unicode escapes such as \\N{BULLET} inside f-strings as literal text rather than treating their braces as a replacement expression.",
+  "production_paths": [
+    "parso"
+  ],
+  "status": "UNCONFIRMED",
+  "flake_node": "test/test_cache.py::test_permission_error",
+  "category": "NIO",
+  "stabilization_source": "https://github.com/davidhalter/parso/pull/195",
+  "stabilization_adaptation": "Upstream cleanup applied in finally so failed assertions do not retain state. Assertions remain unchanged.",
+  "applied_patches": [
+    "screening/expanded_patches/parso-unicode-fstring-stabilize.patch"
+  ],
+  "source_archive_sha256": "702ab7b9327b868b36e776ed6ef2d1a6fea498cc5aa8d983eb8339751435f001",
+  "patch_sha256": {
+    "screening/expanded_patches/parso-unicode-fstring-stabilize.patch": "f70bc6f651e892c1ba60ee006edd1a2403ae75367f5aaa95caae72916aecaf8f"
+  },
+  "regression_sha256": "38d09af83fd11dbefe9d004e486f718f99721e9917f460dc248fa00e1ac14356"
+}

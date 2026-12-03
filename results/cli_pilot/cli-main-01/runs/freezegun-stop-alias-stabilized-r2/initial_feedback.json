@@ -1,0 +1,17 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-o",
+    "addopts=",
+    "-p",
+    "pytest_repeat",
+    "--count=2",
+    "tests/test_class_import.py::test_import_after_start"
+  ],
+  "returncode": 0,
+  "stdout": "..                                                                       [100%]\n2 passed in 0.06s\n",
+  "stderr": ""
+}

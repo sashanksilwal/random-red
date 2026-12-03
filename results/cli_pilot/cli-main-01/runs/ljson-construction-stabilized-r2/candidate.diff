@@ -1,0 +1,30 @@
+--- a/ljson/slapdash/disk.py
++++ b/ljson/slapdash/disk.py
+@@ -54,7 +54,7 @@
+ 
+ 
+ 
+-	@staticmethod
++	@classmethod
+ 	def _from_file(cls, file_):
+ 		"""
+ 		WARNING: ``file_`` **must** be opened in ``r+`` mode!
+--- a/ljson/slapdash/generic.py
++++ b/ljson/slapdash/generic.py
+@@ -118,7 +118,6 @@
+ 		Read a SlapdashTable from a file
+ 		"""
+ 		pass
+-	@abstractmethod
+ 	def split(self, ignore = None):
+ 		"""
+ 		Split the table into tables containing exactly one document
+@@ -162,7 +161,7 @@
+ 		Return a new empty slapdash table.
+ 		"""
+ 		pass
+-	@abstractclassmethod
++	@classmethod
+ 	def open(cls, filename):
+ 		"""
+ 		Equivalent to ``Table.from_file(open(filename, "r+"))``

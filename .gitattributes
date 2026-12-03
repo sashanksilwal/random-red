@@ -16,3 +16,6 @@ results/expanded_pilot/** -text -whitespace
 screening/expanded_patches/** -text -whitespace
 screening/licenses/** -text -whitespace
 results/expanded_grading_audit/** -text -whitespace
+
+# CLI study evidence keeps its exact bytes.
+results/cli_pilot/** -text -whitespace

@@ -1,0 +1,1 @@
+{"block": {"case": "parso-keyword-only", "repetition": 1, "conditions": ["stabilized", "natural_rerun"]}, "type": "BatchStop", "reason": "billing: paid usage credits are available, so turn them off"}

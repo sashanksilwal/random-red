@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.016" timestamp="2026-12-01T19:11:21.603231" hostname="2600a5387582"><testcase classname="rr_regression_test" name="test_empty_slapdash_memory_table" time="0.003"><failure message="NameError: name 'SlapdashHeader' is not defined">def test_empty_slapdash_memory_table():
+        from ljson.slapdash.mem import Table
+&gt;       table = Table.empty()
+
+rr_regression_test.py:3: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = &lt;class 'ljson.slapdash.mem.Table'&gt;
+
+    @classmethod
+    def empty(cls):
+&gt;   	header = SlapdashHeader({})
+E    NameError: name 'SlapdashHeader' is not defined
+
+ljson/slapdash/mem.py:21: NameError</failure></testcase></testsuite></testsuites>

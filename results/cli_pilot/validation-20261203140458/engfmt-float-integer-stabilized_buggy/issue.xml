@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.017" timestamp="2026-12-03T19:05:24.370483" hostname="dc98995c92d3"><testcase classname="rr_regression_test" name="test_issue" time="0.004"><failure message="TypeError: Quantity.__float__ returned non-float (type int)">def test_issue():
+        from engfmt import Quantity
+        for value in [0, 1, -2]:
+            quantity = Quantity(value)
+&gt;           assert float(quantity) == float(value)
+E           TypeError: Quantity.__float__ returned non-float (type int)
+
+rr_regression_test.py:5: TypeError</failure></testcase></testsuite></testsuites>

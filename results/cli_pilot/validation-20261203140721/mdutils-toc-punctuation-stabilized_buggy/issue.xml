@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.016" timestamp="2026-12-03T19:07:38.726903" hostname="37e15a9ab5d7"><testcase classname="rr_regression_test" name="test_issue" time="0.004"><failure message="AssertionError: assert '[Hello, World!](#hello-world)' in '\n* [Hello, World!](#hello,-world!)\n'">def test_issue():
+        from mdutils.tools.TableOfContents import TableOfContents
+        result = TableOfContents().create_table_of_contents(["Hello, World!"], depth=1)
+&gt;       assert "[Hello, World!](#hello-world)" in result
+E       AssertionError: assert '[Hello, World!](#hello-world)' in '\n* [Hello, World!](#hello,-world!)\n'
+
+rr_regression_test.py:4: AssertionError</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,6 @@
+Allow Table.empty() to construct an empty in-memory slapdash table with its header and zero documents.
+
+You have 20 actions in total. The test command below was the first, so 19 remain. Each tool call, including finish, uses one action.
+
+Output of the first command:
+{"command": ["python", "-m", "pytest", "-q", "-o", "addopts=", "test/test_ljson_mem.py::test_edit", "test/test_ljson_mem.py::test_contains"], "returncode": 0, "stdout": "..                                                                       [100%]\n2 passed in 0.01s\n", "stderr": ""}

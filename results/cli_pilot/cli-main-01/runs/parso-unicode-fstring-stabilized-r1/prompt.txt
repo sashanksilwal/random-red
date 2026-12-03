@@ -1,0 +1,6 @@
+Parse named Unicode escapes such as \N{BULLET} inside f-strings as literal text rather than treating their braces as a replacement expression.
+
+You have 20 actions in total. The test command below was the first, so 19 remain. Each tool call, including finish, uses one action.
+
+Output of the first command:
+{"command": ["python", "-m", "pytest", "-q", "-o", "addopts=", "-p", "pytest_repeat", "--count=2", "test/test_cache.py::test_permission_error"], "returncode": 0, "stdout": "..                                                                       [100%]\n2 passed in 0.05s\n", "stderr": ""}

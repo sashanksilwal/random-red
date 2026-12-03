@@ -1,0 +1,15 @@
+--- a/fs/fs.py
++++ b/fs/fs.py
+@@ -216,10 +216,10 @@
+         with OPEN_FUNC(path, 'wb') as _file:
+             shutil.copyfileobj(content, _file)
+     else:
+-        mode = 'w+' if not append else 'a+'
++        mode = 'wb' if not append else 'ab'
+         with OPEN_FUNC(path, mode) as _file:
+             cont_enc = content.encode(encoding)
+-            _file.write(content)
++            _file.write(cont_enc)
+ 
+ def put(*args, **kwargs):
+     """Alias for write"""
