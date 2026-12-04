@@ -1,0 +1,17 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-o",
+    "addopts=",
+    "-p",
+    "pytest_repeat",
+    "--count=2",
+    "test_quantity.py::test_number_recognition"
+  ],
+  "returncode": 0,
+  "stdout": "..                                                                       [100%]\n=============================== warnings summary ===============================\nengfmt.py:189\n  /work/engfmt.py:189: DeprecationWarning: invalid escape sequence \\A\n    (re.compile('\\A\\s*{}\\s*\\Z'.format(pattern)), get_mant, get_sf, get_units)\n\nengfmt.py:198\n  /work/engfmt.py:198: DeprecationWarning: invalid escape sequence \\A\n    (re.compile('\\A\\s*{}\\s*\\Z'.format(pattern)), get_mant, get_sf, get_units)\n\nengfmt.py:299\n  /work/engfmt.py:299: SyntaxWarning: \"is not\" with a literal. Did you mean \"!=\"?\n    if ignore_sf is not 0:\n\nengfmt.py:189\nengfmt.py:189\n  /work/engfmt.py:189: DeprecationWarning: Flags not at the start of the expression '\\\\A\\\\s*(?P<sign>[-+]?)' (truncated) but at position 28\n    (re.compile('\\A\\s*{}\\s*\\Z'.format(pattern)), get_mant, get_sf, get_units)\n\nengfmt.py:189\n  /work/engfmt.py:189: DeprecationWarning: Flags not at the start of the expression '\\\\A\\\\s*(?P<sign>[-+]?)' (truncated) but at position 45\n    (re.compile('\\A\\s*{}\\s*\\Z'.format(pattern)), get_mant, get_sf, get_units)\n\n-- Docs: https://docs.pytest.org/en/stable/warnings.html\n2 passed, 6 warnings in 0.03s\n",
+  "stderr": ""
+}

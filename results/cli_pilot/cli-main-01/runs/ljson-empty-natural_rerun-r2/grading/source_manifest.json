@@ -1,0 +1,53 @@
+{
+  "id": "ljson-empty",
+  "repository_key": "ljson",
+  "repository_url": "https://github.com/daknuett/ljson",
+  "revision": "3c04e5c81e1057bb0315ff44fcb984faa5151c15",
+  "recorded_revision": "1d3dc13001d9d2f61bcfbf9d5c5b16d44fb8076e",
+  "revision_relationship": "Historical bug-fix base; flakiness must be independently reproduced here, not assumed from IDoFT",
+  "flake_node": "test/test_ljson_mem.py::test_unique_check",
+  "category": "NIO",
+  "stabilization_source": "https://github.com/daknuett/ljson/pull/4",
+  "stabilization_patch": "screening/patches/ljson-empty-stabilize-v2.patch",
+  "reference_commit": "5ace3f57d6e806b18059df5dd1ff19ab5beaab81",
+  "reference_source": "https://github.com/daknuett/ljson/commit/5ace3f57d6e806b18059df5dd1ff19ab5beaab81",
+  "reference_patch": "screening/patches/ljson-empty-reference.patch",
+  "regression": "screening/regressions/ljson-empty.py",
+  "task_description": "Allow Table.empty() to construct an empty in-memory slapdash table with its header and zero documents.",
+  "scope": "Local orthogonality screening; not an agent performance task result",
+  "stabilization_adaptation": "Local extension of PR #4: deep-copy test data in test_edit and test_unique_check, including nested header modifiers. Assertions remain unchanged. The upstream test_contains assertion-relaxation hunk is deliberately not used.",
+  "orders": {
+    "passing_order": {
+      "nodes": [
+        "test/test_ljson_mem.py::test_contains",
+        "test/test_ljson_mem.py::test_edit"
+      ],
+      "expected_natural": [
+        "passed",
+        "passed"
+      ]
+    },
+    "failing_order": {
+      "nodes": [
+        "test/test_ljson_mem.py::test_edit",
+        "test/test_ljson_mem.py::test_contains"
+      ],
+      "expected_natural": [
+        "passed",
+        "failed"
+      ]
+    }
+  },
+  "production_paths": [
+    "ljson"
+  ],
+  "status": "PREVIOUSLY_VALIDATED_RECHECK_REQUIRED",
+  "applied_patches": [
+    "screening/patches/ljson-empty-stabilize-v2.patch"
+  ],
+  "source_archive_sha256": "7cece2253d41e617c9c673d686a821b0ff8fd648fe90b1f62965dc2a2d50a57b",
+  "patch_sha256": {
+    "screening/patches/ljson-empty-stabilize-v2.patch": "7583d1555e368bd89afd9e54229b03a2ac796f1a2b1aebcfdf35080ced537778"
+  },
+  "regression_sha256": "4d1cc70e2b883555c24ed78be59954ce1ecff93e52d476782d4d5a021713daf3"
+}

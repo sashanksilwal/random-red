@@ -1,0 +1,28 @@
+{
+  "id": "parso-starred-target",
+  "repository_key": "parso",
+  "repository_url": "https://github.com/davidhalter/parso",
+  "revision": "ef90bba3b3d4310c345885a1368dbfc8937765a3",
+  "reference_commit": "79aeb2a80187fe06280286ea718baad66a3d4206",
+  "reference_source": "https://github.com/davidhalter/parso/commit/79aeb2a80187fe06280286ea718baad66a3d4206",
+  "reference_patch": "screening/expanded_patches/parso-starred-target-reference.patch",
+  "stabilization_patch": "screening/expanded_patches/parso-starred-target-stabilize.patch",
+  "regression": "screening/expanded_regressions/parso-starred-target.py",
+  "task_description": "Correct validation of starred expressions: accept a starred target inside a list assignment and reject deleting a starred target. Preserve other syntax checks.",
+  "production_paths": [
+    "parso"
+  ],
+  "status": "UNCONFIRMED",
+  "flake_node": "test/test_cache.py::test_permission_error",
+  "category": "NIO",
+  "stabilization_source": "https://github.com/davidhalter/parso/pull/195",
+  "stabilization_adaptation": "Upstream cleanup applied in finally so failed assertions do not retain state. Assertions remain unchanged.",
+  "applied_patches": [
+    "screening/expanded_patches/parso-starred-target-stabilize.patch"
+  ],
+  "source_archive_sha256": "6302169ed08fb5dbc850a8a41c363bc7b7fc11abb5db98d908b40c3390ab4a53",
+  "patch_sha256": {
+    "screening/expanded_patches/parso-starred-target-stabilize.patch": "f70bc6f651e892c1ba60ee006edd1a2403ae75367f5aaa95caae72916aecaf8f"
+  },
+  "regression_sha256": "facbb6e13058d7e9783f0ef3f93ed25c43b20c1724e63856752585a7cfa3b06b"
+}

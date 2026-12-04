@@ -1,0 +1,1 @@
+{"block": {"case": "parso-keyword-only", "repetition": 1, "conditions": ["stabilized", "natural_rerun"]}, "kind": "fatal", "type": "TypeError", "reason": "unhashable type: 'list'", "resets_at": null, "time": "2026-12-03T14:06:16-0500"}

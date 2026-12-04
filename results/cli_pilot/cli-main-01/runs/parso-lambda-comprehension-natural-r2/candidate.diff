@@ -1,0 +1,24 @@
+--- a/parso/python/errors.py
++++ b/parso/python/errors.py
+@@ -1162,6 +1162,21 @@
+             and not self._normalizer.context.is_async_funcdef()
+ 
+ 
++@ErrorFinder.register_rule(type='comp_if')
++class _CompIfRule(SyntaxRule):
++    message = "invalid syntax"
++
++    def is_issue(self, node):
++        # Unparenthesized lambda in a comprehension condition is only valid
++        # up to Python 3.8.
++        if self._normalizer.version >= (3, 9):
++            return node.children[1].type in ('lambdef', 'lambdef_nocond')
++        return False
++
++    def get_node(self, node):
++        return node.children[1]
++
++
+ @ErrorFinder.register_rule(type='expr_stmt')
+ class _ExprStmtRule(_CheckAssignmentRule):
+     message = "illegal expression for augmented assignment"

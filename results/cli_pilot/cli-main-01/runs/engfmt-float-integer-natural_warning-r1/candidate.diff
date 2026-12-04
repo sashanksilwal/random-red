@@ -1,0 +1,11 @@
+--- a/engfmt.py
++++ b/engfmt.py
+@@ -386,7 +386,7 @@
+             sf = self._scale_factor
+             return float(self._mantissa + MAPPINGS.get(sf, [sf])[0])
+         else:
+-            return self._value
++            return float(self._value)
+ 
+     def to_unitless_str(self):
+         """Renders the value as a string in floating point notation.

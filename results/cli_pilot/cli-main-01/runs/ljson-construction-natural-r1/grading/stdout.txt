@@ -1,0 +1,184 @@
+.                                                                        [100%]
+------------------- generated xml file: /evidence/issue.xml --------------------
+1 passed in 0.01s
+......................FFFFF......                                        [100%]
+=================================== FAILURES ===================================
+________________________________ test_construct ________________________________
+
+tmpdir = local('/tmp/pytest-of-root/pytest-0/test_construct0')
+
+    def test_construct(tmpdir):
+    	import os
+    
+    	header = ljson.slapdash.generic.SlapdashHeader({})
+    	table = ljson.slapdash.mem.Table(header, data)
+    
+    
+    	f = open(os.path.join(str(tmpdir), "file.ljson"), "w+")
+    	table.save(f)
+    
+    	f.seek(0)
+>   	table = ljson.slapdash.disk.Table.from_file(f)
+
+test/test_slapdash_disk.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'ljson.slapdash.disk.Table'>
+fin = <_io.TextIOWrapper name='/tmp/pytest-of-root/pytest-0/test_construct0/file.ljson' mode='w+' encoding='UTF-8'>
+
+    @classmethod
+    def from_file(cls, fin):
+    	"""
+    	Construct the table from the given file.
+    	"""
+    	detach = False
+    	if(not isinstance(fin, (io.StringIO, io.TextIOWrapper, io.TextIOBase))):
+    		fin = io.TextIOWrapper(fin)
+    		detach = True
+>   	result = cls._from_file(fin)
+E    TypeError: _from_file() missing 1 required positional argument: 'file_'
+
+ljson/slapdash/generic.py:110: TypeError
+__________________________________ test_read ___________________________________
+
+tmpdir = local('/tmp/pytest-of-root/pytest-0/test_read0')
+
+    def test_read(tmpdir):
+>   	table = _disk_table_from_data(tmpdir)
+
+test/test_slapdash_disk.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/test_slapdash_disk.py:53: in _disk_table_from_data
+    table = ljson.slapdash.disk.Table.from_file(f)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'ljson.slapdash.disk.Table'>
+fin = <_io.TextIOWrapper name='/tmp/pytest-of-root/pytest-0/test_read0/file.ljson' mode='w+' encoding='UTF-8'>
+
+    @classmethod
+    def from_file(cls, fin):
+    	"""
+    	Construct the table from the given file.
+    	"""
+    	detach = False
+    	if(not isinstance(fin, (io.StringIO, io.TextIOWrapper, io.TextIOBase))):
+    		fin = io.TextIOWrapper(fin)
+    		detach = True
+>   	result = cls._from_file(fin)
+E    TypeError: _from_file() missing 1 required positional argument: 'file_'
+
+ljson/slapdash/generic.py:110: TypeError
+__________________________________ test_edit ___________________________________
+
+tmpdir = local('/tmp/pytest-of-root/pytest-0/test_edit21')
+
+    def test_edit(tmpdir):
+    	import copy
+>   	table = _disk_table_from_data(tmpdir)
+
+test/test_slapdash_disk.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/test_slapdash_disk.py:53: in _disk_table_from_data
+    table = ljson.slapdash.disk.Table.from_file(f)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'ljson.slapdash.disk.Table'>
+fin = <_io.TextIOWrapper name='/tmp/pytest-of-root/pytest-0/test_edit21/file.ljson' mode='w+' encoding='UTF-8'>
+
+    @classmethod
+    def from_file(cls, fin):
+    	"""
+    	Construct the table from the given file.
+    	"""
+    	detach = False
+    	if(not isinstance(fin, (io.StringIO, io.TextIOWrapper, io.TextIOBase))):
+    		fin = io.TextIOWrapper(fin)
+    		detach = True
+>   	result = cls._from_file(fin)
+E    TypeError: _from_file() missing 1 required positional argument: 'file_'
+
+ljson/slapdash/generic.py:110: TypeError
+_______________________________ test_arithmetics _______________________________
+
+tmpdir = local('/tmp/pytest-of-root/pytest-0/test_arithmetics0')
+
+    def test_arithmetics(tmpdir):
+>   	table = _disk_table_from_data(tmpdir)
+
+test/test_slapdash_disk.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/test_slapdash_disk.py:53: in _disk_table_from_data
+    table = ljson.slapdash.disk.Table.from_file(f)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'ljson.slapdash.disk.Table'>
+fin = <_io.TextIOWrapper name='/tmp/pytest-of-root/pytest-0/test_arithmetics0/file.ljson' mode='w+' encoding='UTF-8'>
+
+    @classmethod
+    def from_file(cls, fin):
+    	"""
+    	Construct the table from the given file.
+    	"""
+    	detach = False
+    	if(not isinstance(fin, (io.StringIO, io.TextIOWrapper, io.TextIOBase))):
+    		fin = io.TextIOWrapper(fin)
+    		detach = True
+>   	result = cls._from_file(fin)
+E    TypeError: _from_file() missing 1 required positional argument: 'file_'
+
+ljson/slapdash/generic.py:110: TypeError
+_________________________________ test_delete __________________________________
+
+tmpdir = local('/tmp/pytest-of-root/pytest-0/test_delete1')
+
+    def test_delete(tmpdir):
+>   	table = _disk_table_from_data(tmpdir)
+
+test/test_slapdash_disk.py:114: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/test_slapdash_disk.py:53: in _disk_table_from_data
+    table = ljson.slapdash.disk.Table.from_file(f)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'ljson.slapdash.disk.Table'>
+fin = <_io.TextIOWrapper name='/tmp/pytest-of-root/pytest-0/test_delete1/file.ljson' mode='w+' encoding='UTF-8'>
+
+    @classmethod
+    def from_file(cls, fin):
+    	"""
+    	Construct the table from the given file.
+    	"""
+    	detach = False
+    	if(not isinstance(fin, (io.StringIO, io.TextIOWrapper, io.TextIOBase))):
+    		fin = io.TextIOWrapper(fin)
+    		detach = True
+>   	result = cls._from_file(fin)
+E    TypeError: _from_file() missing 1 required positional argument: 'file_'
+
+ljson/slapdash/generic.py:110: TypeError
+=============================== warnings summary ===============================
+test/test_ljson_disk.py:294
+  /work/test/test_ljson_disk.py:294: PytestUnknownMarkWarning: Unknown pytest.mark.slow - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/mark.html
+    @pytest.mark.slow
+
+test/test_ljson_disk.py:297
+  /work/test/test_ljson_disk.py:297: PytestUnknownMarkWarning: Unknown pytest.mark.slow - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/mark.html
+    @pytest.mark.slow
+
+test/test_ljson_disk.py:301
+  /work/test/test_ljson_disk.py:301: PytestUnknownMarkWarning: Unknown pytest.mark.slow - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/mark.html
+    @pytest.mark.slow
+
+test/test_ljson_disk.py:304
+  /work/test/test_ljson_disk.py:304: PytestUnknownMarkWarning: Unknown pytest.mark.slow - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/mark.html
+    @pytest.mark.slow
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+------------------- generated xml file: /evidence/tests.xml --------------------
+=========================== short test summary info ============================
+FAILED test/test_slapdash_disk.py::test_construct - TypeError: _from_file() m...
+FAILED test/test_slapdash_disk.py::test_read - TypeError: _from_file() missin...
+FAILED test/test_slapdash_disk.py::test_edit - TypeError: _from_file() missin...
+FAILED test/test_slapdash_disk.py::test_arithmetics - TypeError: _from_file()...
+FAILED test/test_slapdash_disk.py::test_delete - TypeError: _from_file() miss...
+5 failed, 28 passed, 4 warnings in 0.08s

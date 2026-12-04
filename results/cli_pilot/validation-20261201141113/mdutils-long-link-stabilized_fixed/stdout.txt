@@ -1,0 +1,61 @@
+.                                                                        [100%]
+=============================== warnings summary ===============================
+rr_regression_test.py::test_issue
+  /work/mdutils/tools/TableOfContents.py:32: DeprecationWarning: invalid escape sequence \-
+    + re.sub('[^a-z0-9_\-]', '', item.lower().replace(' ', '-')) + ')'
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+------------------- generated xml file: /evidence/issue.xml --------------------
+1 passed, 1 warning in 0.01s
+........................................................................ [ 67%]
+..................................                                       [100%]
+=============================== warnings summary ===============================
+tests/test_mdutils.py:83
+  /work/tests/test_mdutils.py:83: DeprecationWarning: invalid escape sequence \-
+    + re.sub('[^a-z0-9_\-]', '', list_headers[0].lower().replace(' ', '-')) + ')' \
+
+tests/test_mdutils.py:85
+  /work/tests/test_mdutils.py:85: DeprecationWarning: invalid escape sequence \-
+    + re.sub('[^a-z0-9_\-]', '', list_headers[2].lower().replace(' ', '-')) + ')\n'
+
+tests/test_mdutils.py:111
+  /work/tests/test_mdutils.py:111: DeprecationWarning: invalid escape sequence \-
+    + re.sub('[^a-z0-9_\-]', '', list_headers[x].lower().replace(' ', '-')) \
+
+tests/test_mdutils.py:115
+  /work/tests/test_mdutils.py:115: DeprecationWarning: invalid escape sequence \-
+    + re.sub('[^a-z0-9_\-]', '', list_headers[x].lower().replace(' ', '-')) \
+
+mdutils/tools/TableOfContents.py:32
+  /work/mdutils/tools/TableOfContents.py:32: DeprecationWarning: invalid escape sequence \-
+    + re.sub('[^a-z0-9_\-]', '', item.lower().replace(' ', '-')) + ')'
+
+<unknown>:83
+  <unknown>:83: DeprecationWarning: invalid escape sequence \-
+
+<unknown>:85
+  <unknown>:85: DeprecationWarning: invalid escape sequence \-
+
+<unknown>:111
+  <unknown>:111: DeprecationWarning: invalid escape sequence \-
+
+<unknown>:115
+  <unknown>:115: DeprecationWarning: invalid escape sequence \-
+
+tests/test_tools/test_table_of_contents.py:44
+  /work/tests/test_tools/test_table_of_contents.py:44: DeprecationWarning: invalid escape sequence \h
+    array_of_contents = ['My\header 1']
+
+tests/test_tools/test_table_of_contents.py:45
+  /work/tests/test_tools/test_table_of_contents.py:45: DeprecationWarning: invalid escape sequence \h
+    expects = '\n* [My\header 1](#myheader-1)\n'
+
+<unknown>:44
+  <unknown>:44: DeprecationWarning: invalid escape sequence \h
+
+<unknown>:45
+  <unknown>:45: DeprecationWarning: invalid escape sequence \h
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+------------------- generated xml file: /evidence/tests.xml --------------------
+106 passed, 13 warnings in 0.17s

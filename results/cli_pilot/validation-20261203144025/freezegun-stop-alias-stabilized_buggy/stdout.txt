@@ -1,0 +1,35 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________________________________ test_issue __________________________________
+
+    def test_issue():
+        import time
+        from freezegun import freeze_time
+        freezer = freeze_time("2012-01-14")
+        freezer.start()
+        captured_time = time.time
+        freezer.stop()
+>       assert isinstance(captured_time(), float)
+
+rr_regression_test.py:8: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+freezegun/api.py:192: in fake_time
+    if _should_use_real_time():
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _should_use_real_time():
+        if not call_stack_inspection_limit:
+            return False
+    
+>       if not ignore_lists[-1]:
+E       IndexError: list index out of range
+
+freezegun/api.py:170: IndexError
+------------------- generated xml file: /evidence/issue.xml --------------------
+=========================== short test summary info ============================
+FAILED rr_regression_test.py::test_issue - IndexError: list index out of range
+1 failed in 0.07s
+................................s.....s.....s.s......s.................. [ 61%]
+............s....................s...........                            [100%]
+------------------- generated xml file: /evidence/tests.xml --------------------
+110 passed, 7 skipped in 0.45s

@@ -1,0 +1,17 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-o",
+    "addopts=",
+    "-p",
+    "pytest_repeat",
+    "--count=2",
+    "test/test_cache.py::test_permission_error"
+  ],
+  "returncode": 1,
+  "stdout": ".F                                                                       [100%]\n=================================== FAILURES ===================================\n__________________________ test_permission_error[2-2] __________________________\n\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xffff8934bac0>\n\n    @skip_pypy\n    def test_permission_error(monkeypatch):\n        def save(*args, **kwargs):\n            nonlocal was_called\n            was_called = True\n            raise PermissionError\n    \n        was_called = False\n    \n        monkeypatch.setattr(cache, '_save_to_file_system', save)\n        with pytest.warns(Warning):\n>           parse(path=__file__, cache=True, diff_cache=True)\nE           Failed: DID NOT WARN. No warnings of type (<class 'Warning'>,) was emitted. The list of emitted warnings is: [].\n\ntest/test_cache.py:189: Failed\n=========================== short test summary info ============================\nFAILED test/test_cache.py::test_permission_error[2-2] - Failed: DID NOT WARN....\n1 failed, 1 passed in 0.04s\n",
+  "stderr": ""
+}

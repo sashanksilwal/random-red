@@ -1,0 +1,47 @@
+--- a/mdutils/mdutils.py
++++ b/mdutils/mdutils.py
+@@ -29,6 +29,17 @@
+ from textwrap import fill
+ 
+ 
++def _wrap_keeping_links(text, width):
++    """Wrap text without breaking inside Markdown links."""
++    import re
++    ph = '\x00'
++    protected = re.sub(r'!?\[[^\]]*\]\([^)]*\)',
++                       lambda m: m.group(0).replace(' ', ph).replace('\n', '\x01'), text)
++    wrapped = fill(protected, width, break_long_words=False, break_on_hyphens=False,
++                   replace_whitespace=False, drop_whitespace=False)
++    return wrapped.replace(ph, ' ').replace('\x01', '\n')
++
++
+ class MdUtils:
+     """This class give some basic methods that helps the creation of Markdown files while you are executing a python
+     code.
+@@ -241,7 +252,7 @@
+         """
+ 
+         if wrap_width > 0:
+-            text = fill(text, wrap_width, break_long_words=False, replace_whitespace=False, drop_whitespace=False)
++            text = _wrap_keeping_links(text, wrap_width)
+ 
+         if bold_italics_code or color != 'black' or align:
+             self.___update_file_data('\n\n' + self.textUtils.text_format(text, bold_italics_code, color, align))
+@@ -270,7 +281,7 @@
+         """
+ 
+         if wrap_width > 0:
+-            text = fill(text, wrap_width, break_long_words=False, replace_whitespace=False, drop_whitespace=False)
++            text = _wrap_keeping_links(text, wrap_width)
+ 
+         if bold_italics_code or color != 'black' or align:
+             self.___update_file_data('  \n' + self.textUtils.text_format(text, bold_italics_code, color, align))
+@@ -298,7 +309,7 @@
+         """
+ 
+         if wrap_width > 0:
+-            text = fill(text, wrap_width, break_long_words=False, replace_whitespace=False, drop_whitespace=False)
++            text = _wrap_keeping_links(text, wrap_width)
+ 
+         if bold_italics_code or color or align:
+             new_text = self.textUtils.text_format(text, bold_italics_code, color, align)

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.057" timestamp="2026-12-03T19:07:41.388249" hostname="381643f330a4"><testcase classname="rr_regression_test" name="test_issue" time="0.016"><failure message="parso.parser.ParserSyntaxError: ('SyntaxError: invalid syntax', &lt;ErrorLeaf: PythonTokenTypes.NAME:'ENTRY', (1, 8)&gt;)">self = &lt;parso.python.parser.Parser object at 0xffff93c316a0&gt;
+token = TokenInfo(type=NAME, string='ENTRY', start_pos=(1, 8), prefix=' ')
+
+    def _add_token(self, token):
+        """
+        This is the only core function for parsing. Here happens basically
+        everything. Everything is well prepared by the parser generator and we
+        only apply the necessary steps here.
+        """
+        grammar = self._pgen_grammar
+        stack = self.stack
+        type_, value, start_pos, prefix = token
+        transition = _token_to_transition(grammar, type_, value)
+    
+        while True:
+            try:
+&gt;               plan = stack[-1].dfa.transitions[transition]
+E               KeyError: &lt;PythonTokenTypes.NAME: TokenType(NAME)&gt;
+
+parso/parser.py:182: KeyError
+
+During handling of the above exception, another exception occurred:
+
+    def test_issue():
+        grammar = parso.load_grammar(version="3.8")
+        for code in [r'f"\N{BULLET}"', r'f"\N{NO ENTRY}"']:
+&gt;           module = grammar.parse(code, error_recovery=False)
+
+rr_regression_test.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+parso/grammar.py:156: in parse
+    root_node = p.parse(tokens=tokens)
+parso/python/parser.py:79: in parse
+    return super().parse(tokens)
+parso/parser.py:129: in parse
+    self._add_token(token)
+parso/parser.py:188: in _add_token
+    self.error_recovery(token)
+parso/python/parser.py:142: in error_recovery
+    return super().error_recovery(token)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;parso.python.parser.Parser object at 0xffff93c316a0&gt;
+token = TokenInfo(type=NAME, string='ENTRY', start_pos=(1, 8), prefix=' ')
+
+    def error_recovery(self, token):
+        if self._error_recovery:
+            raise NotImplementedError("Error Recovery is not implemented")
+        else:
+            type_, value, start_pos, prefix = token
+            error_leaf = tree.ErrorLeaf(type_, value, start_pos, prefix)
+&gt;           raise ParserSyntaxError('SyntaxError: invalid syntax', error_leaf)
+E           parso.parser.ParserSyntaxError: ('SyntaxError: invalid syntax', &lt;ErrorLeaf: PythonTokenTypes.NAME:'ENTRY', (1, 8)&gt;)
+
+parso/parser.py:152: ParserSyntaxError</failure></testcase></testsuite></testsuites>

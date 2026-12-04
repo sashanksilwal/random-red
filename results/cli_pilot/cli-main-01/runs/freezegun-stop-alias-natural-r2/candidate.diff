@@ -1,0 +1,13 @@
+--- a/freezegun/api.py
++++ b/freezegun/api.py
+@@ -167,6 +167,10 @@
+     if not call_stack_inspection_limit:
+         return False
+ 
++    if not ignore_lists:
++        # Freezing was stopped; a stale fake wrapper should use real time
++        return True
++
+     if not ignore_lists[-1]:
+         return False
+ 

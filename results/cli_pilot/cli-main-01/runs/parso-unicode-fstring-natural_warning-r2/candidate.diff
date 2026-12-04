@@ -1,0 +1,13 @@
+--- a/parso/python/tokenize.py
++++ b/parso/python/tokenize.py
+@@ -111,8 +111,8 @@
+         return result
+ 
+ 
+-fstring_string_single_line = _compile(r'(?:\{\{|\}\}|\\(?:\r\n?|\n)|[^{}\r\n])+')
+-fstring_string_multi_line = _compile(r'(?:[^{}]+|\{\{|\}\})+')
++fstring_string_single_line = _compile(r'(?:\{\{|\}\}|\\N\{[^}]+\}|\\(?:\r\n?|\n)|[^{}\r\n])+')
++fstring_string_multi_line = _compile(r'(?:\\N\{[^}]+\}|[^{}]+|\{\{|\}\})+')
+ fstring_format_spec_single_line = _compile(r'(?:\\(?:\r\n?|\n)|[^{}\r\n])+')
+ fstring_format_spec_multi_line = _compile(r'[^{}]+')
+ 

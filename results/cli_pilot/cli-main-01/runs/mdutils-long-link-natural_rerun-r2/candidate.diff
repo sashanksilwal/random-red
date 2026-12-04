@@ -1,0 +1,50 @@
+--- a/mdutils/mdutils.py
++++ b/mdutils/mdutils.py
+@@ -27,6 +27,20 @@
+ from mdutils.tools.TextUtils import TextUtils
+ from mdutils.tools.MDList import MDList, MDCheckbox
+ from textwrap import fill
++import re as _re
++
++
++def _wrap(text, width):
++    """Wrap text without breaking inside Markdown links."""
++    links = []
++
++    def _save(m):
++        links.append(m.group(0))
++        return '\x00%d\x00' % (len(links) - 1)
++
++    protected = _re.sub(r'!?\[[^\]]*\]\([^)]*\)', _save, text)
++    out = fill(protected, width, break_long_words=False, replace_whitespace=False, drop_whitespace=False)
++    return _re.sub('\x00(\\d+)\x00', lambda m: links[int(m.group(1))], out)
+ 
+ 
+ class MdUtils:
+@@ -241,7 +255,7 @@
+         """
+ 
+         if wrap_width > 0:
+-            text = fill(text, wrap_width, break_long_words=False, replace_whitespace=False, drop_whitespace=False)
++            text = _wrap(text, wrap_width)
+ 
+         if bold_italics_code or color != 'black' or align:
+             self.___update_file_data('\n\n' + self.textUtils.text_format(text, bold_italics_code, color, align))
+@@ -270,7 +284,7 @@
+         """
+ 
+         if wrap_width > 0:
+-            text = fill(text, wrap_width, break_long_words=False, replace_whitespace=False, drop_whitespace=False)
++            text = _wrap(text, wrap_width)
+ 
+         if bold_italics_code or color != 'black' or align:
+             self.___update_file_data('  \n' + self.textUtils.text_format(text, bold_italics_code, color, align))
+@@ -298,7 +312,7 @@
+         """
+ 
+         if wrap_width > 0:
+-            text = fill(text, wrap_width, break_long_words=False, replace_whitespace=False, drop_whitespace=False)
++            text = _wrap(text, wrap_width)
+ 
+         if bold_italics_code or color or align:
+             new_text = self.textUtils.text_format(text, bold_italics_code, color, align)

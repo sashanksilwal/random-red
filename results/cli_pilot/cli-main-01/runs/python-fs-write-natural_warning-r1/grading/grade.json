@@ -1,0 +1,152 @@
+{
+  "returncode": 0,
+  "timed_out": false,
+  "metrics": {
+    "tests": 33,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "test_identities": [
+    [
+      "fs.tests.test_abspath",
+      "test_abspath"
+    ],
+    [
+      "fs.tests.test_chdir",
+      "test_change_dir"
+    ],
+    [
+      "fs.tests.test_exists",
+      "test_exists_dir"
+    ],
+    [
+      "fs.tests.test_exists",
+      "test_exists_file"
+    ],
+    [
+      "fs.tests.test_exists",
+      "test_not_exists_dir"
+    ],
+    [
+      "fs.tests.test_isdir",
+      "test_isdir_on_existing_directory"
+    ],
+    [
+      "fs.tests.test_isdir",
+      "test_isdir_on_existing_file"
+    ],
+    [
+      "fs.tests.test_isdir",
+      "test_isdir_on_non_existing_directory"
+    ],
+    [
+      "fs.tests.test_isdir",
+      "test_isdir_on_non_existing_file"
+    ],
+    [
+      "fs.tests.test_isfile",
+      "test_isfile_on_existing_directory"
+    ],
+    [
+      "fs.tests.test_isfile",
+      "test_isfile_on_existing_file"
+    ],
+    [
+      "fs.tests.test_isfile",
+      "test_isfile_on_non_existing_directory"
+    ],
+    [
+      "fs.tests.test_isfile",
+      "test_isfile_on_non_existing_file"
+    ],
+    [
+      "fs.tests.test_join",
+      "test_join_arguments"
+    ],
+    [
+      "fs.tests.test_join",
+      "test_join_array"
+    ],
+    [
+      "fs.tests.test_list",
+      "test_list"
+    ],
+    [
+      "fs.tests.test_listdirs",
+      "test_listdirs"
+    ],
+    [
+      "fs.tests.test_read",
+      "test_read"
+    ],
+    [
+      "fs.tests.test_rename",
+      "test_rename_directory"
+    ],
+    [
+      "fs.tests.test_rename",
+      "test_rename_file"
+    ],
+    [
+      "fs.tests.test_rm",
+      "test_rm_file"
+    ],
+    [
+      "fs.tests.test_rmdir",
+      "test_rmdir_directory"
+    ],
+    [
+      "fs.tests.test_rmdir",
+      "test_rmdir_directory_recursive"
+    ],
+    [
+      "fs.tests.test_rmdir",
+      "test_rmdir_file"
+    ],
+    [
+      "fs.tests.test_rmdirs",
+      "test_rmdirs_directory"
+    ],
+    [
+      "fs.tests.test_rmfiles",
+      "test_rm_file"
+    ],
+    [
+      "fs.tests.test_sep",
+      "test_sep"
+    ],
+    [
+      "fs.tests.test_touch",
+      "test_touch_on_directory"
+    ],
+    [
+      "fs.tests.test_touch",
+      "test_touch_on_existing_file"
+    ],
+    [
+      "fs.tests.test_touch",
+      "test_touch_on_new_file"
+    ],
+    [
+      "fs.tests.test_truncate",
+      "test_truncate_dir"
+    ],
+    [
+      "fs.tests.test_write",
+      "test_write"
+    ],
+    [
+      "rr_regression_test",
+      "test_write_honors_requested_encoding"
+    ]
+  ],
+  "independent_tests_resolved": true,
+  "issue_checks_passed": true,
+  "trusted_tests_restored": true,
+  "production_hashes": {
+    "fs/__init__.py": "30ba5213e13e69a6ca5e3dbf9e9c352999c222bf5899a95ff1099e49e0fe4534",
+    "fs/fs.py": "194eacba71dbf80f7635d5e8a0495ba4cbf961dd0bf0f430536dd6e98ea42371"
+  },
+  "image_id": "sha256:fc6486e0e067fd53d329eaafd5f399cfd8c68e339671c6760df0c1bfa89c84e0"
+}

@@ -1,0 +1,17 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-o",
+    "addopts=",
+    "-p",
+    "pytest_repeat",
+    "--count=2",
+    "test/test_cache.py::test_permission_error"
+  ],
+  "returncode": 0,
+  "stdout": "..                                                                       [100%]\n2 passed in 0.07s\n",
+  "stderr": ""
+}

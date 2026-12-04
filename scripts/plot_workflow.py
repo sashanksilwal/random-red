@@ -111,9 +111,9 @@ def main():
     badge(5.25,3.19,1)
 
     # The outer boundary is the runner, not the agent's filesystem boundary.
-    ax.add_patch(FancyBboxPatch((1.35,.76),4.03,1.58,boxstyle='round,pad=.02,rounding_size=.045',
+    ax.add_patch(FancyBboxPatch((1.35,.76),4.03,1.68,boxstyle='round,pad=.02,rounding_size=.045',
                                facecolor='white',edgecolor='#555555',linewidth=1.1,linestyle=(0,(4,3))))
-    ax.text(1.38,.64,'Random Red pilot runner',fontsize=7.6,weight='bold')
+    ax.text(1.38,.58,'Random Red pilot runner',fontsize=7.6,weight='bold')
     doc(.50,1.84,'Issue + repository\nNatural or\nstabilized tests')
     doc(.50,.99,'Graded\nproduction patch',check=True)
     arrow((.76,2.00),(1.49,2.00))
@@ -149,7 +149,7 @@ def main():
     codebox(2.74,.04,2.52,.49,'Trusted evaluation (example trajectory)',[
         ('32 passed; 0 failed; 0 skipped', CATEGORICAL[2],None),
         ('Natural flake removed only for grading',INK,None)])
-    arrow((2.13,.94),(2.85,.55),dashed=True)
+    arrow((2.50,.94),(3.05,.55),dashed=True)
     module(5.57,.68,1.40,.61,'Fresh checkout\nRestore trusted tests\nAdd hidden issue check','#e3eddb')
     arrow((5.55,.96),(2.67,1.02),dashed=True)
     ax.text(.06,.29,'Solid arrows: execution\nDashed arrows: callout / context',fontsize=6.8,va='center')

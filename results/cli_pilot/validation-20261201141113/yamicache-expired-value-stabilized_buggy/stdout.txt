@@ -1,0 +1,40 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________________________________ test_issue __________________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xffff8d4640d0>
+
+    def test_issue(monkeypatch):
+        import yamicache.yamicache as module
+        now = [1000.0]
+        monkeypatch.setattr(module.time, "time", lambda: now[0])
+        cache = module.Cache(default_timeout=1, gc_thread_wait=0)
+        @cache.cached()
+        def value():
+            return 42
+        assert value() == 42
+        now[0] += 2
+>       assert value() == 42
+E       AssertionError: assert CachedItem(value=42, timeout='Thu Jan  1 00:16:43 1970', time_added='Tue Dec  1 19:11:53 2026') == 42
+E        +  where CachedItem(value=42, timeout='Thu Jan  1 00:16:43 1970', time_added='Tue Dec  1 19:11:53 2026') = <function test_issue.<locals>.value at 0xffff8d3b2c10>()
+
+rr_regression_test.py:11: AssertionError
+=============================== warnings summary ===============================
+rr_regression_test.py::test_issue
+  /work/yamicache/yamicache.py:76: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+    class Cache(collections.MutableMapping):
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+------------------- generated xml file: /evidence/issue.xml --------------------
+=========================== short test summary info ============================
+FAILED rr_regression_test.py::test_issue - AssertionError: assert CachedItem(...
+1 failed, 1 warning in 0.02s
+..................                                                       [100%]
+=============================== warnings summary ===============================
+yamicache/yamicache.py:76
+  /work/yamicache/yamicache.py:76: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+    class Cache(collections.MutableMapping):
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+------------------- generated xml file: /evidence/tests.xml --------------------
+18 passed, 1 warning in 11.15s

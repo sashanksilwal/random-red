@@ -1,0 +1,20 @@
+--- a/mdutils/mdutils.py
++++ b/mdutils/mdutils.py
+@@ -26,7 +26,16 @@
+ from mdutils.tools.Link import Inline, Reference
+ from mdutils.tools.TextUtils import TextUtils
+ from mdutils.tools.MDList import MDList, MDCheckbox
+-from textwrap import fill
++from textwrap import fill as _fill
++import re as _re
++
++_LINK_RE = _re.compile(r'!?\[[^\]]*\]\([^)]*\)|!?\[[^\]]*\]\[[^\]]*\]')
++
++
++def fill(text, width, **kwargs):
++    """Wrap text without splitting Markdown links."""
++    protected = _LINK_RE.sub(lambda m: m.group(0).replace(' ', '\x00'), text)
++    return _fill(protected, width, **kwargs).replace('\x00', ' ')
+ 
+ 
+ class MdUtils:

@@ -1,0 +1,22 @@
+--- a/parso/python/errors.py
++++ b/parso/python/errors.py
+@@ -1079,8 +1079,17 @@
+                     error = "starred"
+                 else:
+                     self.add_issue(node, message="can't use starred expression here")
+-            elif not search_ancestor(node, *_STAR_EXPR_PARENTS) and not is_aug_assign:
+-                self.add_issue(node, message="starred assignment target must be in a list or tuple")
++            else:
++                ancestor = node.parent
++                while ancestor.type == 'atom' and ancestor.children[0] == '(' \
++                        and len(ancestor.children) == 3:
++                    ancestor = ancestor.parent
++                if ancestor.type not in _STAR_EXPR_PARENTS and not is_aug_assign \
++                        and not (ancestor.type == 'atom' and ancestor.children[0] == '['):
++                    self.add_issue(
++                        node,
++                        message="starred assignment target must be in a list or tuple"
++                    )
+ 
+             self._check_assignment(node.children[1])
+ 

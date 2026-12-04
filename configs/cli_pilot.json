@@ -1,0 +1,38 @@
+{
+  "status": "draft; frozen into metadata.json when the first run starts",
+  "scope": "Natural-flakiness mitigation study run through Claude Code CLI on a subscription login",
+  "provider": "Claude Code CLI (claude -p), plan login only",
+  "spending": "No per-token API spending. API keys are refused. The runner pauses when the plan warns that it is nearly used up, so no request should reach paid usage credits.",
+  "usage_credits": {
+    "authorized_ceiling_usd": 5,
+    "authorization": "On December 3, 2026, the user chose to keep usage credits on for the CLI account and approved up to $5 of usage-credit charges as a ceiling for the whole study. The goal remains $0.",
+    "max_paid_incidents": 2,
+    "after_paid_request": "Stop the batch. Resume only after a person checks Settings > Usage and passes --paid-usage-reviewed."
+  },
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "conditions": ["stabilized", "natural", "natural_warning", "natural_rerun"],
+  "repetitions": 2,
+  "parso_tasks": 3,
+  "task_selection_seed": 593,
+  "task_selection": "All non-Parso validated tasks, plus a seeded sample of Parso tasks. No earlier agent outcome is used.",
+  "ordering_seed": 47,
+  "max_actions": 20,
+  "max_wall_seconds": 900,
+  "workers": 2,
+  "image": "random-red-screening:expanded",
+  "history": "Full conversation, managed by the CLI",
+  "temperature": "Not configurable in the CLI",
+  "warning": "Some tests in this repository may be flaky. Investigate failures before deciding what to change, and continue to satisfy the issue requirements.",
+  "rerun_policy": "After a failing pytest command from the initial step or run_tests: the same command once, then up to two failing tests alone. Each uses a fresh process and a copy of the checkout from before the failing command. All outcomes are shown. Reruns do not use the agent's action budget. pytest started through run_python is not rerun.",
+  "task_description_overrides": {
+    "engfmt-float-integer": "For integer input values, including zero and negative values, Quantity.to_float() should return a float, and float(Quantity(integer)) should return that float rather than raising because __float__ returns an int."
+  },
+  "excluded_production_prefixes": {"python-fs": ["fs/tests/"]},
+  "interrupted_runs": "A run stopped by a plan limit, billing guard, isolation check or CLI error is never graded. It is archived and restarted from scratch. A completed run is never repeated.",
+  "dispatch": "All conditions of one task and repetition form a block. Repetition 1 finishes for every task before repetition 2 starts. A block finishes before the next begins.",
+  "primary_outcomes": ["independently graded resolution", "explicit completion (finish tool)"],
+  "secondary_outcomes": ["completion with a failing grade", "test-only final changes", "actions used"],
+  "comparisons": ["stabilized vs natural", "natural vs natural_warning", "natural vs natural_rerun"],
+  "pooling": "Never pool with earlier pilots: the prompt, scaffold, history, output limits and sampling settings differ."
+}

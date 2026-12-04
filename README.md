@@ -2,7 +2,7 @@
 
 CS593 project: how coding agents respond to flaky test feedback while repairing a separate deterministic defect.
 
-**Current status (November 25, 2026):** the final report draft adds an offline audit of the retained traces and a rerun replay; see `docs/trace_behavior.md`. No agent runs were added after October 30.
+**Current status (December 3, 2026):** the final report adds a 96-run mitigation experiment run through the Claude Code CLI on a plan login: twelve tasks, four conditions (stabilized, natural, natural + warning, natural + reruns), two runs each. Agents resolved 22 to 24 of 24 runs in every condition, so the warning and reruns had no room to show an effect. See `docs/cli_pilot.md` and `results/cli_pilot/cli-main-01-summary.json`; verify with `python3.12 scripts/summarize_cli_pilot.py cli-main-01`. No paid usage was reported. The November 25 offline trace audit and rerun replay are in `docs/trace_behavior.md`.
 
 **Agent-run status (October 30, 2026):** twenty historical bug/flake pairings across seven repositories pass thirty-trial patch-separation checks (5,280 pytest commands). Six tasks overlap the original cohort and are counted once. The expanded paid pilot has a separate $7 authorization and a $6.50 operational ceiling. It cost $6.23181 and completed sixteen task pairs (32 runs); four other runs were interrupted and four received no model calls. Its results and task-contract limitations are recorded separately from the earlier local and eight-run paid pilots. Warning, rerun, and synthetic-injection comparisons remain unfinished.
 
@@ -12,6 +12,7 @@ The current report retains the first workflow figure and presents the test-order
 
 - [Final report PDF](output/pdf/random_red_final.pdf) and [LaTeX source](midpoint/random_red_final.tex)
 - [Midpoint report PDF](output/pdf/random_red_midpoint.pdf) and [LaTeX source](midpoint/random_red_midpoint.tex)
+- [CLI mitigation study: protocol, validation, and results](docs/cli_pilot.md)
 - [Trace behavior audit and rerun replay](docs/trace_behavior.md)
 - [Plan and response to proposal feedback](PLAN.md)
 - [Trajectory annotation codebook](docs/codebook.md)
@@ -37,7 +38,7 @@ python3 -m venv .venv
 .venv/bin/python -m pytest tests -q --junitxml=results/local_tests.xml
 ```
 
-For the current complete local suite, save JUnit output as `results/local_tests.xml`. It contains 32 checks: 14 injection integration checks, four evidence-validation checks, four original pilot spending-boundary checks, two expanded-budget checks, and eight trace-audit checks. The original 14-check artifact is retained separately.
+For the current complete local suite, save JUnit output as `results/local_tests.xml`. It contains 72 checks: the 32 earlier checks (14 injection integration, four evidence-validation, four original pilot spending-boundary, two expanded-budget, and eight trace-audit checks) plus 40 checks for the CLI study's runner, tool server, billing guards, and summary. The original 14-check artifact is retained separately.
 
 The audit works offline on the checked-in snapshot and verifies SHA-256 hashes before processing. It counts records, projects, categories, and statuses, and emits a deterministic twelve-project shortlist. `results/candidate_screening.csv` is **not** a runnable benchmark: its rows are explicitly unconfirmed. Rerunning the audit regenerates this screening queue; preserve completed manual screening in a separate file before regeneration.
 
