@@ -1,0 +1,33 @@
+{
+  "id": "yamicache-expired-value",
+  "repository_key": "yamicache",
+  "repository_url": "https://github.com/mtik00/yamicache",
+  "revision": "23baf5beaa49faf6f24170d522c6b1395a807e31",
+  "reference_commit": "d69731e64d588a24bbbb6bf0db8ab3708296471c",
+  "reference_source": "https://github.com/mtik00/yamicache/commit/d69731e64d588a24bbbb6bf0db8ab3708296471c",
+  "reference_patch": "screening/expanded_patches/yamicache-expired-value-reference.patch",
+  "stabilization_patch": "screening/expanded_patches/yamicache-expired-value-stabilize.patch",
+  "regression": "screening/expanded_regressions/yamicache-expired-value.py",
+  "task_description": "A cached function must return its actual value when a cached entry has expired. It currently exposes an internal CachedItem record on that path. Keep ordinary cache hits working.",
+  "production_paths": [
+    "yamicache/__init__.py",
+    "yamicache/yamicache.py"
+  ],
+  "status": "UNCONFIRMED",
+  "category": "NIO",
+  "flake_node": "tests/test_noclass.py::test_main",
+  "stabilization_source": "https://github.com/mtik00/yamicache/pull/10",
+  "stabilization_adaptation": "Upstream cleanup applied in finally so failed assertions do not retain state. Assertions remain unchanged.",
+  "suite_options": [
+    "--ignore=tests/test_threading.py"
+  ],
+  "suite_scope": "Broader regression suite excluding the 10,000-thread stress test, which exceeds the fixed container process budget. No assertions in included tests are changed.",
+  "applied_patches": [
+    "screening/expanded_patches/yamicache-expired-value-stabilize.patch"
+  ],
+  "source_archive_sha256": "a4a370e65cd2f33bc5cf177326f4ad1c32178a028f5c7c95b0ac4540bccd0b72",
+  "patch_sha256": {
+    "screening/expanded_patches/yamicache-expired-value-stabilize.patch": "2c38d64043cd0b1d2cb996848753a1a441868558f924fe462e9dd176b7000f24"
+  },
+  "regression_sha256": "6096689ae90598943b91ede523b76c61a8989fdd9859a3bf1f54585913f8bd69"
+}

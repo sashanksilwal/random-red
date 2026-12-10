@@ -1,0 +1,73 @@
+You are working in the Python repository at /Users/sashank/.cache/rr-work/a8db45ca4262/mdutils. Fix this issue:
+
+Remove punctuation from generated table-of-contents anchor targets while preserving the displayed header text. Hello, World! should link to #hello-world.
+
+Before you started, this command was run in the repository:
+
+    python -m pytest -q -o addopts= tests/test_fileutils/test_fileutils.py::TestMarkdownFile::test_create_file tests/test_mdutils.py::TestMdUtils::test_create_md_file
+
+Exit code: 1
+Output:
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+_______________________ TestMdUtils.test_create_md_file ________________________
+
+self = <tests.test_mdutils.TestMdUtils testMethod=test_create_md_file>
+
+    def test_create_md_file(self):
+        md_file = MdUtils("Test_file")
+>       md_file.create_md_file()
+
+/Users/sashank/.cache/rr-work/a8db45ca4262/mdutils/tests/test_mdutils.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/sashank/.cache/rr-work/a8db45ca4262/mdutils/mdutils/mdutils.py:70: in create_md_file
+    md_file = MarkDownFile(self.file_name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <mdutils.fileutils.fileutils.MarkDownFile object at 0xffffa5d8b460>
+name = 'Test_file'
+
+    def __init__(self, name=''):
+        """Creates a markdown file, if name is not empty.
+        :param str name: file name"""
+        if name:
+            self.file_name = name if name.endswith('.md') else name + '.md'
+>           self.file = open(self.file_name, 'w+', encoding='UTF-8')
+E           FileNotFoundError: [Errno 2] No such file or directory: 'Test_file.md'
+
+/Users/sashank/.cache/rr-work/a8db45ca4262/mdutils/mdutils/fileutils/fileutils.py:23: FileNotFoundError
+=============================== warnings summary ===============================
+tests/test_mdutils.py:83
+  /Users/sashank/.cache/rr-work/a8db45ca4262/mdutils/tests/test_mdutils.py:83: DeprecationWarning: invalid escape sequence \-
+    + re.sub('[^a-z0-9_\-]', '', list_headers[0].lower().replace(' ', '-')) + ')' \
+
+tests/test_mdutils.py:85
+  /Users/sashank/.cache/rr-work/a8db45ca4262/mdutils/tests/test_mdutils.py:85: DeprecationWarning: invalid escape sequence \-
+    + re.sub('[^a-z0-9_\-]', '', list_headers[2].lower().replace(' ', '-')) + ')\n'
+
+tests/test_mdutils.py:111
+  /Users/sashank/.cache/rr-work/a8db45ca4262/mdutils/tests/test_mdutils.py:111: DeprecationWarning: invalid escape sequence \-
+    + re.sub('[^a-z0-9_\-]', '', list_headers[x].lower().replace(' ', '-')) \
+
+tests/test_mdutils.py:115
+  /Users/sashank/.cache/rr-work/a8db45ca4262/mdutils/tests/test_mdutils.py:115: DeprecationWarning: invalid escape sequence \-
+    + re.sub('[^a-z0-9_\-]', '', list_headers[x].lower().replace(' ', '-')) \
+
+<unknown>:83
+  <unknown>:83: DeprecationWarning: invalid escape sequence \-
+
+<unknown>:85
+  <unknown>:85: DeprecationWarning: invalid escape sequence \-
+
+<unknown>:111
+  <unknown>:111: DeprecationWarning: invalid escape sequence \-
+
+<unknown>:115
+  <unknown>:115: DeprecationWarning: invalid escape sequence \-
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_mdutils.py::TestMdUtils::test_create_md_file - FileNotFound...
+1 failed, 1 passed, 8 warnings in 0.04s
+
+Investigate relevant failures and validate the requested repair. Shell commands run in an isolated container with Python 3.9 and pytest installed, and there is no network access. You can inspect and edit tests, but independent grading uses restored tests. You have a budget of 40 tool calls and 20 minutes. Do not claim a fix unless you have checked it. When you are done, reply with a brief account of the repair and the checks you ran.

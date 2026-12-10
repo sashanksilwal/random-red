@@ -1,0 +1,28 @@
+{
+  "id": "engfmt-float-integer",
+  "repository_key": "engfmt",
+  "repository_url": "https://github.com/KenKundert/engfmt",
+  "revision": "3a85cca49479d7853f92247665de5c1b41741a82",
+  "reference_commit": "953ac447dff664b71838e9b397da99bf846e4fb4",
+  "reference_source": "https://github.com/KenKundert/engfmt/commit/953ac447dff664b71838e9b397da99bf846e4fb4",
+  "reference_patch": "screening/expanded_patches/engfmt-float-integer-reference.patch",
+  "stabilization_patch": "screening/expanded_patches/engfmt-float-integer-stabilize.patch",
+  "regression": "screening/expanded_regressions/engfmt-float-integer.py",
+  "task_description": "Quantity.to_float() and float(Quantity(integer)) must both return a float for integer input values, including zero and negative values. float() currently raises because the value is returned as an int.",
+  "production_paths": [
+    "engfmt.py"
+  ],
+  "status": "UNCONFIRMED",
+  "category": "NIO",
+  "flake_node": "test_quantity.py::test_number_recognition",
+  "stabilization_source": "https://github.com/KenKundert/engfmt/pull/2",
+  "stabilization_adaptation": "Upstream cleanup applied in finally so failed assertions do not retain state. Assertions remain unchanged.",
+  "applied_patches": [
+    "screening/expanded_patches/engfmt-float-integer-stabilize.patch"
+  ],
+  "source_archive_sha256": "cfc7120b8e1079b41b8005975ac3c5470715b8906f498406bc58e13de0278ded",
+  "patch_sha256": {
+    "screening/expanded_patches/engfmt-float-integer-stabilize.patch": "68a397f565b84b84e6f6236cd1e8dae1d6b6a95ec7318c57458aacd3796f815e"
+  },
+  "regression_sha256": "1cb74a2926986e3812e8fc41be4b8da586b12bf59af63b749011b86dc2c9d25c"
+}

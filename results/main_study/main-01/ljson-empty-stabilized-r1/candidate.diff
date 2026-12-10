@@ -1,0 +1,19 @@
+--- a/ljson/slapdash/mem.py
++++ b/ljson/slapdash/mem.py
+@@ -1,6 +1,6 @@
+ #!/usr/bin/python3
+ 
+-from .generic import SlapdashTable, document_matches
++from .generic import SlapdashHeader, SlapdashTable, document_matches
+ from ..base.generic import inversed_datatypes
+ from collections import defaultdict, deque
+ import json
+@@ -19,7 +19,7 @@
+ 	@classmethod
+ 	def empty(cls):
+ 		header = SlapdashHeader({})
+-		table = cls(header)
++		table = cls(header, [])
+ 		return table
+ 
+ 	@staticmethod

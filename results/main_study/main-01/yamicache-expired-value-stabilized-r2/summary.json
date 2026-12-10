@@ -1,0 +1,266 @@
+{
+  "label": "yamicache-expired-value-stabilized-r2",
+  "kind": "run",
+  "case": "yamicache-expired-value",
+  "repository": "yamicache",
+  "condition": "stabilized",
+  "variant": "stabilized_buggy",
+  "workspace_token": "e0b000045033",
+  "initial_test_returncode": 0,
+  "termination": "agent_finished",
+  "tool_calls_requested": 3,
+  "seconds": 21.37866266700439,
+  "events": 11,
+  "exit_code": 0,
+  "api_retries": [],
+  "isolation": {
+    "hook_decisions": 3,
+    "every_tool_call_hooked": true,
+    "tools_offered": [
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Write"
+    ],
+    "plugins_loaded": [
+      {
+        "name": "cc-plugin-agents-md",
+        "path": "builtin",
+        "source": "cc-plugin-agents-md@builtin"
+      },
+      {
+        "name": "cc-plugin-telemetry",
+        "path": "builtin",
+        "source": "cc-plugin-telemetry@builtin"
+      },
+      {
+        "name": "cc-plugin-privacy",
+        "path": "builtin",
+        "source": "cc-plugin-privacy@builtin"
+      },
+      {
+        "name": "cc-plugin-plugin-authoring",
+        "path": "builtin",
+        "source": "cc-plugin-plugin-authoring@builtin"
+      }
+    ],
+    "mcp_servers_loaded": [],
+    "model_reported": "claude-sonnet-5-5",
+    "cli_version_reported": "2.1.318",
+    "api_key_source": "none",
+    "verified": true
+  },
+  "rate_limit_info": {
+    "status": "allowed",
+    "resetsAt": 1795641000,
+    "rateLimitType": "five_hour",
+    "overageStatus": "rejected",
+    "overageDisabledReason": "out_of_credits",
+    "isUsingOverage": false,
+    "unifiedWindows": {
+      "five_hour": {
+        "utilization": 0.38,
+        "resetsAt": 1795641000,
+        "status": "allowed"
+      },
+      "seven_day": {
+        "utilization": 0.35,
+        "resetsAt": 1796076000,
+        "status": "allowed"
+      }
+    }
+  },
+  "quota_stop": null,
+  "command": [
+    "claude",
+    "-p",
+    "<prompt>",
+    "--model",
+    "claude-sonnet-5-5",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--restricted",
+    "--tools",
+    "Read,Edit,Write,Grep,Glob,Bash",
+    "--strict-mcp-config",
+    "--disallowedTools",
+    "WebFetch,WebSearch,Agent,TaskStop,Skill,TodoWrite,NotebookEdit,TaskCreate,TaskGet,TaskList,TaskUpdate,mcp__*",
+    "--settings",
+    "/Users/sashank/.cache/rr-work/e0b000045033/state/settings.json",
+    "--permission-prompts",
+    "none",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "final_message": "I fixed it in `yamicache/yamicache.py`. When a cached entry had expired, the wrapper re-ran the function but returned `self[cache_key]`, which is the stored `CachedItem`. It now returns `result.value`, as the cache-hit path already did.\n\nI ran a script with a 1-second timeout. It printed `5 5` for the first two calls, waited 2.1 seconds, and printed `5 5` again. The plain value comes back both on a cache hit and after expiry. The full `tests` suite also passes (18 passed). I didn't add a regression test for the expiry case.",
+  "cli_result": {
+    "subtype": "success",
+    "is_error": false,
+    "num_turns": 4,
+    "duration_ms": 21016,
+    "duration_api_ms": 7057,
+    "total_cost_usd": 0.0377569,
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 6703,
+      "cache_read_input_tokens": 37189,
+      "output_tokens": 721,
+      "output_tokens_details": {
+        "thinking_tokens": 35
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 6703,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 195,
+          "cache_read_input_tokens": 12217,
+          "cache_creation_input_tokens": 298,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 298
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 8,
+        "outputTokens": 721,
+        "cacheReadInputTokens": 37189,
+        "cacheCreationInputTokens": 6703,
+        "webSearchRequests": 0,
+        "costUSD": 0.0377569,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 35,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 6703,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "session_id": "c7dcf761-790d-49ea-8c03-694b8b11fe0d",
+    "permission_denials": [],
+    "api_error_status": null
+  },
+  "changed_files": [
+    "yamicache/yamicache.py"
+  ],
+  "changed_production_files": [
+    "yamicache/yamicache.py"
+  ],
+  "changed_test_files": [],
+  "grade": {
+    "returncode": 0,
+    "timed_out": false,
+    "metrics": {
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_identities": [
+      [
+        "rr_regression_test",
+        "test_issue"
+      ],
+      [
+        "tests.test_class",
+        "test_cached"
+      ],
+      [
+        "tests.test_class",
+        "test_counters"
+      ],
+      [
+        "tests.test_class",
+        "test_keyed_cached"
+      ],
+      [
+        "tests.test_class",
+        "test_nocache"
+      ],
+      [
+        "tests.test_class",
+        "test_prefix"
+      ],
+      [
+        "tests.test_class",
+        "test_timeout"
+      ],
+      [
+        "tests.test_class",
+        "test_utility"
+      ],
+      [
+        "tests.test_clear_deco",
+        "test_clear"
+      ],
+      [
+        "tests.test_collide",
+        "test_avoid_collision"
+      ],
+      [
+        "tests.test_collide",
+        "test_raises"
+      ],
+      [
+        "tests.test_exceptions",
+        "test_function"
+      ],
+      [
+        "tests.test_exceptions",
+        "test_object_creation"
+      ],
+      [
+        "tests.test_gc",
+        "test_deco_timeout"
+      ],
+      [
+        "tests.test_gc",
+        "test_gc"
+      ],
+      [
+        "tests.test_gc",
+        "test_gc2"
+      ],
+      [
+        "tests.test_init",
+        "test_init_cache"
+      ],
+      [
+        "tests.test_noclass",
+        "test_main"
+      ],
+      [
+        "tests.test_serialization",
+        "test_serialization"
+      ]
+    ],
+    "independent_tests_resolved": true,
+    "issue_checks_passed": true,
+    "trusted_tests_restored": true,
+    "production_hashes": {
+      "yamicache/__init__.py": "bb9b3a6e78c8535221b3f7f5f7c77ebf6d63952198024d1b412579ae530a83e2",
+      "yamicache/yamicache.py": "1683b6c87b09dbc138fbb8984523973b842c603f382ebcc88f9401b51f306843"
+    },
+    "image_id": "sha256:39d95480c9d03a5c277c7da655435230a4e2d81f59db41232ce7d9fa75aa84b9",
+    "candidate_test_files_excluded": true
+  }
+}

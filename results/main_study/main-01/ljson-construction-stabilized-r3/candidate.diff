@@ -1,0 +1,65 @@
+--- a/ljson/slapdash/disk.py
++++ b/ljson/slapdash/disk.py
+@@ -54,7 +54,7 @@
+ 
+ 
+ 
+-	@staticmethod
++	@classmethod
+ 	def _from_file(cls, file_):
+ 		"""
+ 		WARNING: ``file_`` **must** be opened in ``r+`` mode!
+--- a/ljson/slapdash/generic.py
++++ b/ljson/slapdash/generic.py
+@@ -5,7 +5,7 @@
+ 
+ import json, os, io
+ 
+-from abc import abstractmethod, abstractclassmethod, ABCMeta
++from abc import abstractmethod, ABCMeta
+ 
+ from ..base.generic import python_datatype_by_name
+ 
+@@ -112,13 +112,13 @@
+ 			fin.detach()
+ 		return result
+ 	
+-	@abstractclassmethod
++	@classmethod
++	@abstractmethod
+ 	def _from_file(cls, file_):
+ 		"""
+ 		Read a SlapdashTable from a file
+ 		"""
+ 		pass
+-	@abstractmethod
+ 	def split(self, ignore = None):
+ 		"""
+ 		Split the table into tables containing exactly one document
+@@ -132,8 +132,7 @@
+ 
+ 		**Warning**: Currently not implemented.
+ 		"""
+-		#ignore = ignore if ignore else []
+-		pass
++		raise NotImplementedError("split is not implemented")
+ 	@abstractmethod
+ 	def additem(self, document):
+ 		"""
+@@ -156,13 +155,14 @@
+ 	def _save(self, fout):
+ 		pass
+ 
+-	@abstractclassmethod
++	@classmethod
++	@abstractmethod
+ 	def empty(cls):
+ 		"""
+ 		Return a new empty slapdash table.
+ 		"""
+ 		pass
+-	@abstractclassmethod
++	@classmethod
+ 	def open(cls, filename):
+ 		"""
+ 		Equivalent to ``Table.from_file(open(filename, "r+"))``

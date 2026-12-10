@@ -1,0 +1,20 @@
+--- a/parso/python/errors.py
++++ b/parso/python/errors.py
+@@ -1149,6 +1149,17 @@
+             self.add_issue(node, message=message)
+ 
+ 
++@ErrorFinder.register_rule(type='lambdef')
++class _UnparenthesizedLambdaInCompIf(SyntaxRule):
++    message = "invalid syntax"
++
++    def is_issue(self, node):
++        # Unparenthesized lambda in a comprehension condition is only valid
++        # up to Python 3.8.
++        return node.parent.type == 'comp_if' \
++            and self._normalizer.version >= (3, 9)
++
++
+ @ErrorFinder.register_rule(type='sync_comp_for')
+ class _CompForRule(_CheckAssignmentRule):
+     message = "asynchronous comprehension outside of an asynchronous function"

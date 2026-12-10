@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.061" timestamp="2026-11-25T17:46:47.048255" hostname="6f351c2b4a75"><testcase classname="rr_regression_test" name="test_issue" time="0.041"><failure message="IndexError: list index out of range">def test_issue():
+        import time
+        from freezegun import freeze_time
+        freezer = freeze_time("2012-01-14")
+        freezer.start()
+        captured_time = time.time
+        freezer.stop()
+&gt;       assert isinstance(captured_time(), float)
+
+rr_regression_test.py:8: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+freezegun/api.py:192: in fake_time
+    if _should_use_real_time():
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _should_use_real_time():
+        if not call_stack_inspection_limit:
+            return False
+    
+&gt;       if not ignore_lists[-1]:
+E       IndexError: list index out of range
+
+freezegun/api.py:170: IndexError</failure></testcase></testsuite></testsuites>

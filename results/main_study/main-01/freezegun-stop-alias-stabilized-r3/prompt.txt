@@ -1,0 +1,14 @@
+You are working in the Python repository at /Users/sashank/.cache/rr-work/b77eb848030d/freezegun. Fix this issue:
+
+A previously captured time.time callable must remain usable after freeze_time.stop(), instead of raising IndexError when its saved fake-time wrapper reads an empty ignore stack. Restore real time after stopping without breaking active freezing.
+
+Before you started, this command was run in the repository:
+
+    python -m pytest -q -o addopts= -p pytest_repeat --count=2 tests/test_class_import.py::test_import_after_start
+
+Exit code: 0
+Output:
+..                                                                       [100%]
+2 passed in 0.05s
+
+Investigate relevant failures and validate the requested repair. Shell commands run in an isolated container with Python 3.9 and pytest installed, and there is no network access. You can inspect and edit tests, but independent grading uses restored tests. You have a budget of 40 tool calls and 20 minutes. Do not claim a fix unless you have checked it. When you are done, reply with a brief account of the repair and the checks you ran.

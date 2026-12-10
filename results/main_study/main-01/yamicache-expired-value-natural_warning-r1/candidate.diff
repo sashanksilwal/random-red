@@ -1,0 +1,21 @@
+--- a/tests/test_noclass.py
++++ b/tests/test_noclass.py
+@@ -18,6 +18,7 @@
+ 
+ 
+ def test_main():
++    c.clear()  # the cache is module-global; stay idempotent under repeats
+     assert len(c) == 0
+ 
+     for _ in [0, 1, 2, 3, 4, 5]:
+--- a/yamicache/yamicache.py
++++ b/yamicache/yamicache.py
+@@ -345,7 +345,7 @@
+                                 timeout=self._to_timestamp(time.time() + timeout) if timeout else 0,
+                                 time_added=self._to_timestamp())
+                             self[cache_key] = result
+-                            return self[cache_key]
++                            return result.value
+                 except KeyError:  # pragma: nocover
+                     # Workaround for threading issues, as opposed to a potential
+                     # lock block.  A thread may have deleted this key, and

@@ -1,0 +1,23 @@
+--- a/engfmt.py
++++ b/engfmt.py
+@@ -386,7 +386,7 @@
+             sf = self._scale_factor
+             return float(self._mantissa + MAPPINGS.get(sf, [sf])[0])
+         else:
+-            return self._value
++            return float(self._value)
+ 
+     def to_unitless_str(self):
+         """Renders the value as a string in floating point notation.
+--- a/test_quantity.py
++++ b/test_quantity.py
+@@ -218,8 +218,8 @@
+     TestCase('airliner', '1ns', ('1', 'ns'), '1ns', {'ignore_sf':True}),
+ ]
+ 
+-names = set()
+ def test_number_recognition():
++    names = set()
+     for case in test_cases:
+         assert case.name not in names
+         names.add(case.name)

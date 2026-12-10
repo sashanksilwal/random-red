@@ -1,0 +1,98 @@
+--- a/mdutils/mdutils.py
++++ b/mdutils/mdutils.py
+@@ -220,7 +220,23 @@
+ 
+         return text_table
+ 
+-    def new_paragraph(self, text='', bold_italics_code='', color='black', align='', wrap_width=120):
++    @staticmethod
++    def _wrap_text(text, wrap_width):
++        """Wrap text without breaking inside Markdown links."""
++        import re
++        links = []
++
++        def stash(m):
++            links.append(m.group(0))
++            return '\x00%d\x00' % (len(links) - 1)
++
++        protected = re.sub(r'!?\[[^\]]*\]\([^)]*\)', lambda m: stash(m).replace(' ', '\x01'), text)
++        # placeholders have no spaces, so they act as single words
++        wrapped = fill(protected, wrap_width, break_long_words=False, replace_whitespace=False,
++                       drop_whitespace=False)
++        return re.sub('\x00(\\d+)\x00', lambda m: links[int(m.group(1))], wrapped)
++
++    def new_paragraph(self, text='', bold_italics_code='', color='black', align='', wrap_width=0):
+         """Add a new paragraph to Markdown file. The text is saved to the global variable file_data_text.
+ 
+         :param text: is a string containing the paragraph text. Optionally, the paragraph text is returned.
+@@ -232,7 +248,7 @@
+         :param align: Using this parameter you can align text.
+         :type align: str
+         :param wrap_width: wraps text with designated width by number of characters. By default, long words are not broken. 
+-                           Use width of 0 to disable wrapping.
++                           Default 0 disables wrapping. Markdown links are never split.
+         :type wrap_width: int
+         :return:  ``'\\n\\n' + text``. Not necessary to take it, if only has to be written to
+                     the file.
+@@ -241,7 +257,7 @@
+         """
+ 
+         if wrap_width > 0:
+-            text = fill(text, wrap_width, break_long_words=False, replace_whitespace=False, drop_whitespace=False)
++            text = self._wrap_text(text, wrap_width)
+ 
+         if bold_italics_code or color != 'black' or align:
+             self.___update_file_data('\n\n' + self.textUtils.text_format(text, bold_italics_code, color, align))
+@@ -250,7 +266,7 @@
+ 
+         return self.file_data_text
+ 
+-    def new_line(self, text='', bold_italics_code='', color='black', align='', wrap_width=120):
++    def new_line(self, text='', bold_italics_code='', color='black', align='', wrap_width=0):
+         """Add a new line to Markdown file. The text is saved to the global variable file_data_text.
+ 
+         :param text: is a string containing the paragraph text. Optionally, the paragraph text is returned.
+@@ -262,7 +278,7 @@
+         :param align: Using this parameter you can align text. For example ``'right'``, ``'left'`` or ``'center'``.
+         :type align: str
+         :param wrap_width: wraps text with designated width by number of characters. By default, long words are not broken. 
+-                           Use width of 0 to disable wrapping.
++                           Default 0 disables wrapping. Markdown links are never split.
+         :type wrap_width: int
+         :return: return a string ``'\\n' + text``. Not necessary to take it, if only has to be written to the
+                     file.
+@@ -270,7 +286,7 @@
+         """
+ 
+         if wrap_width > 0:
+-            text = fill(text, wrap_width, break_long_words=False, replace_whitespace=False, drop_whitespace=False)
++            text = self._wrap_text(text, wrap_width)
+ 
+         if bold_italics_code or color != 'black' or align:
+             self.___update_file_data('  \n' + self.textUtils.text_format(text, bold_italics_code, color, align))
+@@ -279,7 +295,7 @@
+ 
+         return self.file_data_text
+ 
+-    def write(self, text='', bold_italics_code='', color='black', align='', marker='', wrap_width=120):
++    def write(self, text='', bold_italics_code='', color='black', align='', marker='', wrap_width=0):
+         """Write text in ``file_Data_text`` string.
+ 
+         :param text: a text a string.
+@@ -291,14 +307,14 @@
+         :param align: Using this parameter you can align text. For example ``'right'``, ``'left'`` or ``'center'``.
+         :type align: str
+         :param wrap_width: wraps text with designated width by number of characters. By default, long words are not broken. 
+-                           Use width of 0 to disable wrapping.
++                           Default 0 disables wrapping. Markdown links are never split.
+         :type wrap_width: int
+         :param marker: allows to replace a marker on some point of the file by the text.
+         :type marker: str
+         """
+ 
+         if wrap_width > 0:
+-            text = fill(text, wrap_width, break_long_words=False, replace_whitespace=False, drop_whitespace=False)
++            text = self._wrap_text(text, wrap_width)
+ 
+         if bold_italics_code or color or align:
+             new_text = self.textUtils.text_format(text, bold_italics_code, color, align)

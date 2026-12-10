@@ -1,0 +1,56 @@
+--- a/mdutils/mdutils.py
++++ b/mdutils/mdutils.py
+@@ -220,7 +220,7 @@
+ 
+         return text_table
+ 
+-    def new_paragraph(self, text='', bold_italics_code='', color='black', align='', wrap_width=120):
++    def new_paragraph(self, text='', bold_italics_code='', color='black', align='', wrap_width=0):
+         """Add a new paragraph to Markdown file. The text is saved to the global variable file_data_text.
+ 
+         :param text: is a string containing the paragraph text. Optionally, the paragraph text is returned.
+@@ -231,7 +231,7 @@
+         :type color: str
+         :param align: Using this parameter you can align text.
+         :type align: str
+-        :param wrap_width: wraps text with designated width by number of characters. By default, long words are not broken. 
++        :param wrap_width: wraps text with designated width by number of characters. By default, no wrapping is done; long words are not broken. 
+                            Use width of 0 to disable wrapping.
+         :type wrap_width: int
+         :return:  ``'\\n\\n' + text``. Not necessary to take it, if only has to be written to
+@@ -250,7 +250,7 @@
+ 
+         return self.file_data_text
+ 
+-    def new_line(self, text='', bold_italics_code='', color='black', align='', wrap_width=120):
++    def new_line(self, text='', bold_italics_code='', color='black', align='', wrap_width=0):
+         """Add a new line to Markdown file. The text is saved to the global variable file_data_text.
+ 
+         :param text: is a string containing the paragraph text. Optionally, the paragraph text is returned.
+@@ -261,7 +261,7 @@
+         :type color: str
+         :param align: Using this parameter you can align text. For example ``'right'``, ``'left'`` or ``'center'``.
+         :type align: str
+-        :param wrap_width: wraps text with designated width by number of characters. By default, long words are not broken. 
++        :param wrap_width: wraps text with designated width by number of characters. By default, no wrapping is done; long words are not broken. 
+                            Use width of 0 to disable wrapping.
+         :type wrap_width: int
+         :return: return a string ``'\\n' + text``. Not necessary to take it, if only has to be written to the
+@@ -279,7 +279,7 @@
+ 
+         return self.file_data_text
+ 
+-    def write(self, text='', bold_italics_code='', color='black', align='', marker='', wrap_width=120):
++    def write(self, text='', bold_italics_code='', color='black', align='', marker='', wrap_width=0):
+         """Write text in ``file_Data_text`` string.
+ 
+         :param text: a text a string.
+@@ -290,7 +290,7 @@
+         :type color: str
+         :param align: Using this parameter you can align text. For example ``'right'``, ``'left'`` or ``'center'``.
+         :type align: str
+-        :param wrap_width: wraps text with designated width by number of characters. By default, long words are not broken. 
++        :param wrap_width: wraps text with designated width by number of characters. By default, no wrapping is done; long words are not broken. 
+                            Use width of 0 to disable wrapping.
+         :type wrap_width: int
+         :param marker: allows to replace a marker on some point of the file by the text.

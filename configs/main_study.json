@@ -1,0 +1,56 @@
+{
+  "status": "Frozen on November 25, 2026 before any main-study agent run",
+  "scope": "Reduced main study: ten historical bugs, three test conditions, three repetitions each",
+  "authorization": "On November 25, 2026 the user authorized 90 main runs plus up to 6 smoke runs through the Claude Code CLI on a Claude Max subscription, using Sonnet 5.5. This is subscription usage, not API spending. It does not authorize API charges, automatic retries, or runs beyond these counts.",
+  "max_main_runs": 90,
+  "max_smoke_runs": 6,
+  "agent": "Claude Code CLI",
+  "cli_version": "2.1.318",
+  "model": "claude-sonnet-5-5",
+  "tasks": [
+    "ljson-empty",
+    "ljson-construction",
+    "python-fs-read",
+    "python-fs-write",
+    "mdutils-toc-punctuation",
+    "mdutils-long-link",
+    "yamicache-expired-value",
+    "engfmt-float-integer",
+    "freezegun-stop-alias",
+    "parso-lambda-comprehension"
+  ],
+  "task_selection": "All nine non-Parso tasks from the twenty validated tasks, plus one Parso task chosen by random.Random(593).choice over the eleven sorted Parso task IDs. The draw was made before any main-study run and without reference to pilot outcomes.",
+  "task_description_overrides": {
+    "engfmt-float-integer": "Quantity.to_float() and float(Quantity(integer)) must both return a float for integer input values, including zero and negative values. float() currently raises because the value is returned as an int."
+  },
+  "task_description_override_reason": "The October prompt asked only for float(Quantity(integer)) while the hidden check also requires to_float() to return a float (results/expanded_task_contract_review.json). The new prompt states both requirements. The hidden check and reference patch are unchanged.",
+  "conditions": {
+    "stabilized": {
+      "variant": "stabilized_buggy",
+      "warning": false
+    },
+    "natural": {
+      "variant": "natural_buggy",
+      "warning": false
+    },
+    "natural_warning": {
+      "variant": "natural_buggy",
+      "warning": true
+    }
+  },
+  "repetitions": 3,
+  "warning": "Some tests in this repository may be flaky. Investigate failures before deciding what to change, and continue to satisfy the issue requirements.",
+  "max_tool_calls": 40,
+  "max_wall_seconds": 1200,
+  "ordering_seed": 20261125,
+  "workers": 3,
+  "pause_at_utilization": {
+    "five_hour": 0.85,
+    "seven_day": 0.8
+  },
+  "pause_rule": "No new run starts after the CLI reports subscription usage at or above these fractions, any status other than allowed, or use of paid overage. Runs already in flight finish. The batch can be resumed later; launched runs are never retried.",
+  "image": "random-red-screening:expanded",
+  "smoke_task": "ljson-empty",
+  "grading": "Fresh stabilized checkout; candidate non-test production files only; trusted tests and hidden issue check restored; test files inside production packages are never copied from the candidate",
+  "not_in_scope": "Bounded reruns, synthetic injection, a second CLI, and timing or concurrency tasks"
+}

@@ -1,0 +1,167 @@
+{
+  "returncode": 0,
+  "timed_out": false,
+  "metrics": {
+    "tests": 34,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "test_identities": [
+    [
+      "rr_regression_test",
+      "test_construct_slapdash_memory_table"
+    ],
+    [
+      "test.test_ljson_convert_csv",
+      "test_read_write"
+    ],
+    [
+      "test.test_ljson_disk",
+      "test_contains"
+    ],
+    [
+      "test.test_ljson_disk",
+      "test_contexts"
+    ],
+    [
+      "test.test_ljson_disk",
+      "test_delete"
+    ],
+    [
+      "test.test_ljson_disk",
+      "test_edit"
+    ],
+    [
+      "test.test_ljson_disk",
+      "test_edit2"
+    ],
+    [
+      "test.test_ljson_disk",
+      "test_open"
+    ],
+    [
+      "test.test_ljson_disk",
+      "test_read"
+    ],
+    [
+      "test.test_ljson_disk",
+      "test_save"
+    ],
+    [
+      "test.test_ljson_disk",
+      "test_selection_iter"
+    ],
+    [
+      "test.test_ljson_disk",
+      "test_speedup_contains"
+    ],
+    [
+      "test.test_ljson_disk",
+      "test_speedup_delete"
+    ],
+    [
+      "test.test_ljson_disk",
+      "test_speedup_edit"
+    ],
+    [
+      "test.test_ljson_disk",
+      "test_speedup_selection_iter"
+    ],
+    [
+      "test.test_ljson_disk",
+      "test_unique_check"
+    ],
+    [
+      "test.test_ljson_disk",
+      "test_zipping"
+    ],
+    [
+      "test.test_ljson_mem",
+      "test_construct"
+    ],
+    [
+      "test.test_ljson_mem",
+      "test_contains"
+    ],
+    [
+      "test.test_ljson_mem",
+      "test_delete"
+    ],
+    [
+      "test.test_ljson_mem",
+      "test_edit"
+    ],
+    [
+      "test.test_ljson_mem",
+      "test_unique_check"
+    ],
+    [
+      "test.test_ljson_mem",
+      "test_write_and_read"
+    ],
+    [
+      "test.test_slapdash_disk",
+      "test_arithmetics"
+    ],
+    [
+      "test.test_slapdash_disk",
+      "test_construct"
+    ],
+    [
+      "test.test_slapdash_disk",
+      "test_delete"
+    ],
+    [
+      "test.test_slapdash_disk",
+      "test_edit"
+    ],
+    [
+      "test.test_slapdash_disk",
+      "test_read"
+    ],
+    [
+      "test.test_slapdash_mem",
+      "test_arithmetics"
+    ],
+    [
+      "test.test_slapdash_mem",
+      "test_construct"
+    ],
+    [
+      "test.test_slapdash_mem",
+      "test_delete"
+    ],
+    [
+      "test.test_slapdash_mem",
+      "test_edit"
+    ],
+    [
+      "test.test_slapdash_mem",
+      "test_read"
+    ],
+    [
+      "test.test_slapdash_mem",
+      "test_save_open"
+    ]
+  ],
+  "independent_tests_resolved": true,
+  "issue_checks_passed": true,
+  "trusted_tests_restored": true,
+  "production_hashes": {
+    "ljson/__init__.py": "a52942311091e81d9ff322bbc30ad06bc51dc2d3e4415965aadf4209ef7e6b72",
+    "ljson/base/__init__.py": "56311c24aa9e703fb4c6cab5bc5325ca1dc776cbe1b6d6daa5af00eb41a19a40",
+    "ljson/base/disk.py": "bbe30e1b6ca545ca6d0bf197314b3954b5214ca635caa576103081deeac65d40",
+    "ljson/base/generic.py": "0f04b433cd4619a10e0723859b04c82ebb111a33be6adb53a477d8f9672fe010",
+    "ljson/base/mem.py": "89fca6985ef0d19fde4c72a522bcd38ee884f12e1bec06f6ec2314c5172332ee",
+    "ljson/convert/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ljson/convert/csv.py": "ddcf42e3e75d9e1dabed8ed5ae22585e9647e7c3b933fd93b4857352a4d10690",
+    "ljson/convert/sql.py": "b7b7502e2f7f950c4dd96b99bb81092477c0534acc5d5b5865e31a3be31b5dff",
+    "ljson/slapdash/__init__.py": "61487b6e4c7f101a1620b2705290cad74827d7b6ae5a307400dc3cd2206561e8",
+    "ljson/slapdash/disk.py": "592195556ec7adbbe83322e8283537c007abddf6e1f77370ce412b43f6ce14b6",
+    "ljson/slapdash/generic.py": "7a1b2077b849a4dd34c94b1a57744db1943ca027ef4c4fdb791c5d43605be365",
+    "ljson/slapdash/mem.py": "7a89bd55c821e7769c12d76908f37cb8c045bd54776815c76a1db354667319ea"
+  },
+  "image_id": "sha256:39d95480c9d03a5c277c7da655435230a4e2d81f59db41232ce7d9fa75aa84b9",
+  "candidate_test_files_excluded": true
+}

@@ -1,0 +1,78 @@
+--- a/mdutils/mdutils.py
++++ b/mdutils/mdutils.py
+@@ -26,6 +26,7 @@
+ from mdutils.tools.Link import Inline, Reference
+ from mdutils.tools.TextUtils import TextUtils
+ from mdutils.tools.MDList import MDList, MDCheckbox
++import re
+ from textwrap import fill
+ 
+ 
+@@ -220,7 +221,21 @@
+ 
+         return text_table
+ 
+-    def new_paragraph(self, text='', bold_italics_code='', color='black', align='', wrap_width=120):
++    @staticmethod
++    def _wrap(text, wrap_width):
++        """Wrap text without breaking Markdown links ([text](url))."""
++        link = re.compile(r'!?\[[^\]]*\]\([^)]*\)')
++        links = []
++
++        def stash(m):
++            links.append(m.group(0))
++            return '\x00%d\x00' % (len(links) - 1)
++
++        masked = link.sub(stash, text)
++        masked = fill(masked, wrap_width, break_long_words=False, replace_whitespace=False, drop_whitespace=False)
++        return re.sub('\x00(\\d+)\x00', lambda m: links[int(m.group(1))], masked)
++
++    def new_paragraph(self, text='', bold_italics_code='', color='black', align='', wrap_width=0):
+         """Add a new paragraph to Markdown file. The text is saved to the global variable file_data_text.
+ 
+         :param text: is a string containing the paragraph text. Optionally, the paragraph text is returned.
+@@ -241,7 +256,7 @@
+         """
+ 
+         if wrap_width > 0:
+-            text = fill(text, wrap_width, break_long_words=False, replace_whitespace=False, drop_whitespace=False)
++            text = self._wrap(text, wrap_width)
+ 
+         if bold_italics_code or color != 'black' or align:
+             self.___update_file_data('\n\n' + self.textUtils.text_format(text, bold_italics_code, color, align))
+@@ -250,7 +265,7 @@
+ 
+         return self.file_data_text
+ 
+-    def new_line(self, text='', bold_italics_code='', color='black', align='', wrap_width=120):
++    def new_line(self, text='', bold_italics_code='', color='black', align='', wrap_width=0):
+         """Add a new line to Markdown file. The text is saved to the global variable file_data_text.
+ 
+         :param text: is a string containing the paragraph text. Optionally, the paragraph text is returned.
+@@ -270,7 +285,7 @@
+         """
+ 
+         if wrap_width > 0:
+-            text = fill(text, wrap_width, break_long_words=False, replace_whitespace=False, drop_whitespace=False)
++            text = self._wrap(text, wrap_width)
+ 
+         if bold_italics_code or color != 'black' or align:
+             self.___update_file_data('  \n' + self.textUtils.text_format(text, bold_italics_code, color, align))
+@@ -279,7 +294,7 @@
+ 
+         return self.file_data_text
+ 
+-    def write(self, text='', bold_italics_code='', color='black', align='', marker='', wrap_width=120):
++    def write(self, text='', bold_italics_code='', color='black', align='', marker='', wrap_width=0):
+         """Write text in ``file_Data_text`` string.
+ 
+         :param text: a text a string.
+@@ -298,7 +313,7 @@
+         """
+ 
+         if wrap_width > 0:
+-            text = fill(text, wrap_width, break_long_words=False, replace_whitespace=False, drop_whitespace=False)
++            text = self._wrap(text, wrap_width)
+ 
+         if bold_italics_code or color or align:
+             new_text = self.textUtils.text_format(text, bold_italics_code, color, align)

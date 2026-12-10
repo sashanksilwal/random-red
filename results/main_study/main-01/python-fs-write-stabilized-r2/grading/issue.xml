@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="0.008" timestamp="2026-11-25T17:55:33.726420" hostname="9d4e7fe1f270"><testcase classname="rr_regression_test" name="test_write_honors_requested_encoding" time="0.001" /></testsuite></testsuites>

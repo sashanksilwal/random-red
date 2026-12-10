@@ -1,0 +1,97 @@
+{
+  "returncode": 0,
+  "timed_out": false,
+  "metrics": {
+    "tests": 19,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "test_identities": [
+    [
+      "rr_regression_test",
+      "test_issue"
+    ],
+    [
+      "tests.test_class",
+      "test_cached"
+    ],
+    [
+      "tests.test_class",
+      "test_counters"
+    ],
+    [
+      "tests.test_class",
+      "test_keyed_cached"
+    ],
+    [
+      "tests.test_class",
+      "test_nocache"
+    ],
+    [
+      "tests.test_class",
+      "test_prefix"
+    ],
+    [
+      "tests.test_class",
+      "test_timeout"
+    ],
+    [
+      "tests.test_class",
+      "test_utility"
+    ],
+    [
+      "tests.test_clear_deco",
+      "test_clear"
+    ],
+    [
+      "tests.test_collide",
+      "test_avoid_collision"
+    ],
+    [
+      "tests.test_collide",
+      "test_raises"
+    ],
+    [
+      "tests.test_exceptions",
+      "test_function"
+    ],
+    [
+      "tests.test_exceptions",
+      "test_object_creation"
+    ],
+    [
+      "tests.test_gc",
+      "test_deco_timeout"
+    ],
+    [
+      "tests.test_gc",
+      "test_gc"
+    ],
+    [
+      "tests.test_gc",
+      "test_gc2"
+    ],
+    [
+      "tests.test_init",
+      "test_init_cache"
+    ],
+    [
+      "tests.test_noclass",
+      "test_main"
+    ],
+    [
+      "tests.test_serialization",
+      "test_serialization"
+    ]
+  ],
+  "independent_tests_resolved": true,
+  "issue_checks_passed": true,
+  "trusted_tests_restored": true,
+  "production_hashes": {
+    "yamicache/__init__.py": "bb9b3a6e78c8535221b3f7f5f7c77ebf6d63952198024d1b412579ae530a83e2",
+    "yamicache/yamicache.py": "bf61452963c18d6f2a8d0845bdede5a709b6863be11830001acc7ba9883178d9"
+  },
+  "image_id": "sha256:39d95480c9d03a5c277c7da655435230a4e2d81f59db41232ce7d9fa75aa84b9",
+  "candidate_test_files_excluded": true
+}

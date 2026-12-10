@@ -1,0 +1,60 @@
+--- a/ljson/base/mem.py
++++ b/ljson/base/mem.py
+@@ -17,7 +17,7 @@
+ 	"""
+ 	def __init__(self, header, rows):
+ 		self.header = header
+-		self.rows = rows
++		self.rows = [dict(row) for row in rows]
+ 		self._index = 0 # used by __next__
+ 
+ 	@classmethod
+--- a/ljson/slapdash/disk.py
++++ b/ljson/slapdash/disk.py
+@@ -54,7 +54,7 @@
+ 
+ 
+ 
+-	@staticmethod
++	@classmethod
+ 	def _from_file(cls, file_):
+ 		"""
+ 		WARNING: ``file_`` **must** be opened in ``r+`` mode!
+--- a/ljson/slapdash/generic.py
++++ b/ljson/slapdash/generic.py
+@@ -59,6 +59,8 @@
+ 	SlapdashTable is used to store inhomogenous
+ 	data, like in a document-oriented database.
+ 	"""
++	can_detach_after_fromfile = True
++
+ 	@abstractmethod
+ 	def __getitem__(self, dct):
+ 		pass
+@@ -118,7 +120,6 @@
+ 		Read a SlapdashTable from a file
+ 		"""
+ 		pass
+-	@abstractmethod
+ 	def split(self, ignore = None):
+ 		"""
+ 		Split the table into tables containing exactly one document
+@@ -132,8 +133,7 @@
+ 
+ 		**Warning**: Currently not implemented.
+ 		"""
+-		#ignore = ignore if ignore else []
+-		pass
++		raise NotImplementedError("split is not implemented")
+ 	@abstractmethod
+ 	def additem(self, document):
+ 		"""
+@@ -162,7 +162,7 @@
+ 		Return a new empty slapdash table.
+ 		"""
+ 		pass
+-	@abstractclassmethod
++	@classmethod
+ 	def open(cls, filename):
+ 		"""
+ 		Equivalent to ``Table.from_file(open(filename, "r+"))``
