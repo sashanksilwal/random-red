@@ -1,0 +1,13 @@
+--- a/freezegun/api.py
++++ b/freezegun/api.py
+@@ -164,6 +164,10 @@
+ 
+ 
+ def _should_use_real_time():
++    # Not frozen anymore (e.g. a saved fake callable used after stop())
++    if not freeze_factories or not ignore_lists:
++        return True
++
+     if not call_stack_inspection_limit:
+         return False
+ 

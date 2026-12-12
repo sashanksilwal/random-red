@@ -22,7 +22,6 @@ results/qwen_study/*/runs/
 results/qwen_study/*/controls/
 results/qwen_study/*/interrupted/
 results/qwen_study/*/.lock
-results/cli_pilot/*/runs/
 results/cli_pilot/*/controls/
 results/cli_pilot/*/.lock
 results/main_study/*/runs/

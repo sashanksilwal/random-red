@@ -1,0 +1,27 @@
+--- a/parso/python/errors.py
++++ b/parso/python/errors.py
+@@ -942,14 +942,22 @@
+     def is_issue(self, node):
+         param_names = set()
+         default_only = False
+-        for p in _iter_params(node):
++        kw_only = False
++        for p in node.children:
++            if p.type == 'operator' and p.value == '*':
++                kw_only = True
++                continue
++            if p.type != 'param':
++                continue
++            if p.star_count:
++                kw_only = True
+             if p.name.value in param_names:
+                 message = "duplicate argument '%s' in function definition"
+                 self.add_issue(p.name, message=message % p.name.value)
+             param_names.add(p.name.value)
+ 
+             if p.default is None and not p.star_count:
+-                if default_only:
++                if default_only and not kw_only:
+                     return True
+             else:
+                 default_only = True

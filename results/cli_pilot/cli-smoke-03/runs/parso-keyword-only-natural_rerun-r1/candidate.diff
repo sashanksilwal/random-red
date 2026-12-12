@@ -1,0 +1,33 @@
+--- a/parso/python/errors.py
++++ b/parso/python/errors.py
+@@ -942,16 +942,26 @@
+     def is_issue(self, node):
+         param_names = set()
+         default_only = False
+-        for p in _iter_params(node):
++        keyword_only = False
++        for child in node.children:
++            if child.type == 'operator' and child.value == '*':
++                # Bare star: everything after is keyword-only.
++                keyword_only = True
++                continue
++            if child.type != 'param':
++                continue
++            p = child
+             if p.name.value in param_names:
+                 message = "duplicate argument '%s' in function definition"
+                 self.add_issue(p.name, message=message % p.name.value)
+             param_names.add(p.name.value)
+ 
+-            if p.default is None and not p.star_count:
+-                if default_only:
++            if p.star_count:
++                keyword_only = True
++            elif p.default is None:
++                if default_only and not keyword_only:
+                     return True
+-            else:
++            elif not keyword_only:
+                 default_only = True
+ 
+ 

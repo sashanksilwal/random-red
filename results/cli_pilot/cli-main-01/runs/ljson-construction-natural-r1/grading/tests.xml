@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="33" time="0.076" timestamp="2026-12-03T19:16:00.087073" hostname="2bd2aebab1ad"><testcase classname="test.test_ljson_convert_csv" name="test_read_write" time="0.000" /><testcase classname="test.test_ljson_disk" name="test_read" time="0.000" /><testcase classname="test.test_ljson_disk" name="test_edit" time="0.001" /><testcase classname="test.test_ljson_disk" name="test_edit2" time="0.001" /><testcase classname="test.test_ljson_disk" name="test_contexts" time="0.000" /><testcase classname="test.test_ljson_disk" name="test_zipping" time="0.000" /><testcase classname="test.test_ljson_disk" name="test_selection_iter" time="0.000" /><testcase classname="test.test_ljson_disk" name="test_save" time="0.000" /><testcase classname="test.test_ljson_disk" name="test_open" time="0.000" /><testcase classname="test.test_ljson_disk" name="test_unique_check" time="0.000" /><testcase classname="test.test_ljson_disk" name="test_contains" time="0.000" /><testcase classname="test.test_ljson_disk" name="test_delete" time="0.000" /><testcase classname="test.test_ljson_disk" name="test_speedup_delete" time="0.001" /><testcase classname="test.test_ljson_disk" name="test_speedup_edit" time="0.001" /><testcase classname="test.test_ljson_disk" name="test_speedup_contains" time="0.000" /><testcase classname="test.test_ljson_disk" name="test_speedup_selection_iter" time="0.000" /><testcase classname="test.test_ljson_mem" name="test_construct" time="0.000" /><testcase classname="test.test_ljson_mem" name="test_write_and_read" time="0.000" /><testcase classname="test.test_ljson_mem" name="test_edit" time="0.000" /><testcase classname="test.test_ljson_mem" name="test_unique_check" time="0.000" /><testcase classname="test.test_ljson_mem" name="test_contains" time="0.000" /><testcase classname="test.test_ljson_mem" name="test_delete" time="0.000" /><testcase classname="test.test_slapdash_disk" name="test_construct" time="0.000"><failure message="TypeError: _from_file() missing 1 required positional argument: 'file_'">tmpdir = local('/tmp/pytest-of-root/pytest-0/test_construct0')
+
+    def test_construct(tmpdir):
+    	import os
+    
+    	header = ljson.slapdash.generic.SlapdashHeader({})
+    	table = ljson.slapdash.mem.Table(header, data)
+    
+    
+    	f = open(os.path.join(str(tmpdir), "file.ljson"), "w+")
+    	table.save(f)
+    
+    	f.seek(0)
+&gt;   	table = ljson.slapdash.disk.Table.from_file(f)
+
+test/test_slapdash_disk.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = &lt;class 'ljson.slapdash.disk.Table'&gt;
+fin = &lt;_io.TextIOWrapper name='/tmp/pytest-of-root/pytest-0/test_construct0/file.ljson' mode='w+' encoding='UTF-8'&gt;
+
+    @classmethod
+    def from_file(cls, fin):
+    	"""
+    	Construct the table from the given file.
+    	"""
+    	detach = False
+    	if(not isinstance(fin, (io.StringIO, io.TextIOWrapper, io.TextIOBase))):
+    		fin = io.TextIOWrapper(fin)
+    		detach = True
+&gt;   	result = cls._from_file(fin)
+E    TypeError: _from_file() missing 1 required positional argument: 'file_'
+
+ljson/slapdash/generic.py:110: TypeError</failure></testcase><testcase classname="test.test_slapdash_disk" name="test_read" time="0.000"><failure message="TypeError: _from_file() missing 1 required positional argument: 'file_'">tmpdir = local('/tmp/pytest-of-root/pytest-0/test_read0')
+
+    def test_read(tmpdir):
+&gt;   	table = _disk_table_from_data(tmpdir)
+
+test/test_slapdash_disk.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/test_slapdash_disk.py:53: in _disk_table_from_data
+    table = ljson.slapdash.disk.Table.from_file(f)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = &lt;class 'ljson.slapdash.disk.Table'&gt;
+fin = &lt;_io.TextIOWrapper name='/tmp/pytest-of-root/pytest-0/test_read0/file.ljson' mode='w+' encoding='UTF-8'&gt;
+
+    @classmethod
+    def from_file(cls, fin):
+    	"""
+    	Construct the table from the given file.
+    	"""
+    	detach = False
+    	if(not isinstance(fin, (io.StringIO, io.TextIOWrapper, io.TextIOBase))):
+    		fin = io.TextIOWrapper(fin)
+    		detach = True
+&gt;   	result = cls._from_file(fin)
+E    TypeError: _from_file() missing 1 required positional argument: 'file_'
+
+ljson/slapdash/generic.py:110: TypeError</failure></testcase><testcase classname="test.test_slapdash_disk" name="test_edit" time="0.000"><failure message="TypeError: _from_file() missing 1 required positional argument: 'file_'">tmpdir = local('/tmp/pytest-of-root/pytest-0/test_edit21')
+
+    def test_edit(tmpdir):
+    	import copy
+&gt;   	table = _disk_table_from_data(tmpdir)
+
+test/test_slapdash_disk.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/test_slapdash_disk.py:53: in _disk_table_from_data
+    table = ljson.slapdash.disk.Table.from_file(f)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = &lt;class 'ljson.slapdash.disk.Table'&gt;
+fin = &lt;_io.TextIOWrapper name='/tmp/pytest-of-root/pytest-0/test_edit21/file.ljson' mode='w+' encoding='UTF-8'&gt;
+
+    @classmethod
+    def from_file(cls, fin):
+    	"""
+    	Construct the table from the given file.
+    	"""
+    	detach = False
+    	if(not isinstance(fin, (io.StringIO, io.TextIOWrapper, io.TextIOBase))):
+    		fin = io.TextIOWrapper(fin)
+    		detach = True
+&gt;   	result = cls._from_file(fin)
+E    TypeError: _from_file() missing 1 required positional argument: 'file_'
+
+ljson/slapdash/generic.py:110: TypeError</failure></testcase><testcase classname="test.test_slapdash_disk" name="test_arithmetics" time="0.000"><failure message="TypeError: _from_file() missing 1 required positional argument: 'file_'">tmpdir = local('/tmp/pytest-of-root/pytest-0/test_arithmetics0')
+
+    def test_arithmetics(tmpdir):
+&gt;   	table = _disk_table_from_data(tmpdir)
+
+test/test_slapdash_disk.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/test_slapdash_disk.py:53: in _disk_table_from_data
+    table = ljson.slapdash.disk.Table.from_file(f)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = &lt;class 'ljson.slapdash.disk.Table'&gt;
+fin = &lt;_io.TextIOWrapper name='/tmp/pytest-of-root/pytest-0/test_arithmetics0/file.ljson' mode='w+' encoding='UTF-8'&gt;
+
+    @classmethod
+    def from_file(cls, fin):
+    	"""
+    	Construct the table from the given file.
+    	"""
+    	detach = False
+    	if(not isinstance(fin, (io.StringIO, io.TextIOWrapper, io.TextIOBase))):
+    		fin = io.TextIOWrapper(fin)
+    		detach = True
+&gt;   	result = cls._from_file(fin)
+E    TypeError: _from_file() missing 1 required positional argument: 'file_'
+
+ljson/slapdash/generic.py:110: TypeError</failure></testcase><testcase classname="test.test_slapdash_disk" name="test_delete" time="0.000"><failure message="TypeError: _from_file() missing 1 required positional argument: 'file_'">tmpdir = local('/tmp/pytest-of-root/pytest-0/test_delete1')
+
+    def test_delete(tmpdir):
+&gt;   	table = _disk_table_from_data(tmpdir)
+
+test/test_slapdash_disk.py:114: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/test_slapdash_disk.py:53: in _disk_table_from_data
+    table = ljson.slapdash.disk.Table.from_file(f)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = &lt;class 'ljson.slapdash.disk.Table'&gt;
+fin = &lt;_io.TextIOWrapper name='/tmp/pytest-of-root/pytest-0/test_delete1/file.ljson' mode='w+' encoding='UTF-8'&gt;
+
+    @classmethod
+    def from_file(cls, fin):
+    	"""
+    	Construct the table from the given file.
+    	"""
+    	detach = False
+    	if(not isinstance(fin, (io.StringIO, io.TextIOWrapper, io.TextIOBase))):
+    		fin = io.TextIOWrapper(fin)
+    		detach = True
+&gt;   	result = cls._from_file(fin)
+E    TypeError: _from_file() missing 1 required positional argument: 'file_'
+
+ljson/slapdash/generic.py:110: TypeError</failure></testcase><testcase classname="test.test_slapdash_mem" name="test_construct" time="0.000" /><testcase classname="test.test_slapdash_mem" name="test_read" time="0.000" /><testcase classname="test.test_slapdash_mem" name="test_edit" time="0.000" /><testcase classname="test.test_slapdash_mem" name="test_arithmetics" time="0.000" /><testcase classname="test.test_slapdash_mem" name="test_delete" time="0.000" /><testcase classname="test.test_slapdash_mem" name="test_save_open" time="0.000" /></testsuite></testsuites>
