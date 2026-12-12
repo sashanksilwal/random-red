@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.018" timestamp="2026-12-01T19:11:39.272364" hostname="cea83cbbb5ed"><testcase classname="rr_regression_test" name="test_issue" time="0.005"><failure message="AssertionError: assert '[documentation documentation documentation documentation documentation documentation documentation documentation docu...tion documentation documentation documentation documentation documentation documentation ](https://example.com/target)' in '  \n[documentation documentation documentation documentation documentation documentation documentation documentation ...on documentation documentation \ndocumentation documentation documentation documentation ](https://example.com/target)'">def test_issue():
+        from mdutils.mdutils import MdUtils
+        link = "[" + "documentation " * 20 + "](https://example.com/target)"
+        for method in ["new_line", "new_paragraph", "write"]:
+            md = MdUtils(file_name="")
+            result = getattr(md, method)(link)
+&gt;           assert link in result
+E           AssertionError: assert '[documentation documentation documentation documentation documentation documentation documentation documentation docu...tion documentation documentation documentation documentation documentation documentation ](https://example.com/target)' in '  \n[documentation documentation documentation documentation documentation documentation documentation documentation ...on documentation documentation \ndocumentation documentation documentation documentation ](https://example.com/target)'
+
+rr_regression_test.py:7: AssertionError</failure></testcase></testsuite></testsuites>

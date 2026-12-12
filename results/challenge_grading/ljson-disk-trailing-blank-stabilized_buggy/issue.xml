@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="0.059" timestamp="2026-12-11T05:01:25.609508" hostname="698b938010fd"><testcase classname="rr_regression_test" name="test_disk_iterator_stops_after_trailing_blank_lines[Table-Table-header0-rows0]" time="0.000"><failure message="json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)">writer = &lt;class 'ljson.base.mem.Table'&gt;
+reader = &lt;class 'ljson.base.disk.Table'&gt;
+header = ljson.base.generic.Header({'age': {'type': 'int', 'modifiers': []}, 'name': {'type': 'str', 'modifiers': []}, 'lname': {'type': 'str', 'modifiers': []}, '__type__': 'header'})
+rows = [{'age': 42, 'lname': 'griffin', 'name': 'peter'}, {'age': 41, 'lname': 'griffin', 'name': 'louis'}, {'age': 12, 'lname': 'griffin', 'name': 'chris'}]
+
+    @pytest.mark.parametrize('writer, reader, header, rows', [
+        (mem.Table, disk.Table, generic.Header(header_descriptor), data),
+        (slapdash_mem.Table, slapdash_disk.Table, slapdash_generic.SlapdashHeader({}), data_slapdash),
+    ])
+    def test_disk_iterator_stops_after_trailing_blank_lines(writer, reader, header, rows):
+        file = StringIO()
+        writer(header, rows).save(file)
+        file.write('\n  \t\n')
+        file.seek(0)
+        table = reader.from_file(file)
+        position = file.tell()
+&gt;       assert list(table) == rows
+
+rr_regression_test.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+ljson/base/disk.py:72: in __next__
+    return json.loads(row)
+/usr/local/lib/python3.9/json/__init__.py:346: in loads
+    return _default_decoder.decode(s)
+/usr/local/lib/python3.9/json/decoder.py:337: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;json.decoder.JSONDecoder object at 0xffff8b06d9d0&gt;, s = '', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+&gt;           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+/usr/local/lib/python3.9/json/decoder.py:355: JSONDecodeError</failure></testcase><testcase classname="rr_regression_test" name="test_disk_iterator_stops_after_trailing_blank_lines[Table-Table-header1-rows1]" time="0.000"><failure message="json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)">writer = &lt;class 'ljson.slapdash.mem.Table'&gt;
+reader = &lt;class 'ljson.slapdash.disk.Table'&gt;
+header = ljson.slapdash.generic.SlapdashHeader({'length': 4, 'field_count': {'test1': 3, 'test2': 3, 'test3': 1, 'test4': 2}, '...faultdict(&lt;class 'int'&gt;, {'str': 1}), 'test4': defaultdict(&lt;class 'int'&gt;, {'int': 2})}, '__type__': 'slapdash-header'})
+rows = [{'test1': 'foo', 'test2': 'bar', 'test3': 'baz'}, {'test4': 4}, {'test1': 'foo', 'test2': 'fool', 'test4': 231}, {'test1': True, 'test2': 'baz'}]
+
+    @pytest.mark.parametrize('writer, reader, header, rows', [
+        (mem.Table, disk.Table, generic.Header(header_descriptor), data),
+        (slapdash_mem.Table, slapdash_disk.Table, slapdash_generic.SlapdashHeader({}), data_slapdash),
+    ])
+    def test_disk_iterator_stops_after_trailing_blank_lines(writer, reader, header, rows):
+        file = StringIO()
+        writer(header, rows).save(file)
+        file.write('\n  \t\n')
+        file.seek(0)
+        table = reader.from_file(file)
+        position = file.tell()
+&gt;       assert list(table) == rows
+
+rr_regression_test.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+ljson/slapdash/disk.py:159: in __next__
+    return json.loads(row)
+/usr/local/lib/python3.9/json/__init__.py:346: in loads
+    return _default_decoder.decode(s)
+/usr/local/lib/python3.9/json/decoder.py:337: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;json.decoder.JSONDecoder object at 0xffff8b06d9d0&gt;, s = '', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+&gt;           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+/usr/local/lib/python3.9/json/decoder.py:355: JSONDecodeError</failure></testcase></testsuite></testsuites>

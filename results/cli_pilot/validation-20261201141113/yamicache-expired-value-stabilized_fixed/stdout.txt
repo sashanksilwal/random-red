@@ -1,0 +1,18 @@
+.                                                                        [100%]
+=============================== warnings summary ===============================
+rr_regression_test.py::test_issue
+  /work/yamicache/yamicache.py:76: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+    class Cache(collections.MutableMapping):
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+------------------- generated xml file: /evidence/issue.xml --------------------
+1 passed, 1 warning in 0.01s
+..................                                                       [100%]
+=============================== warnings summary ===============================
+yamicache/yamicache.py:76
+  /work/yamicache/yamicache.py:76: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+    class Cache(collections.MutableMapping):
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+------------------- generated xml file: /evidence/tests.xml --------------------
+18 passed, 1 warning in 11.11s

@@ -27,3 +27,5 @@ The expanded cohort adds historical patches and candidate-source excerpts from:
 - [Freezegun](https://github.com/spulec/freezegun): Steve Pulec and contributors, Apache 2.0. The reference repair and adapted module-state cleanup are separately recorded.
 
 Byte-preserved licenses, revisions, source URLs, and SHA-256 hashes are in `screening/expanded_licenses.json` and `screening/licenses/`. Additional Parso fixes remain covered by the existing MIT attribution; their full upstream reference revisions are in the expanded manifest. Raw source clones remain local and ignored.
+
+The five challenge patches use additional historical Parso, Freezegun, and ljson source under the licenses listed above. Their exact revisions and upstream references are in `screening/challenge_candidates.json`.

@@ -1,0 +1,17 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-o",
+    "addopts=",
+    "-p",
+    "pytest_repeat",
+    "--count=2",
+    "tests/test_noclass.py::test_main"
+  ],
+  "returncode": 1,
+  "stdout": ".F                                                                       [100%]\n=================================== FAILURES ===================================\n________________________________ test_main[2-2] ________________________________\n\n    def test_main():\n>       assert len(c) == 0\nE       assert 1 == 0\nE        +  where 1 = len(<yamicache.yamicache.Cache object at 0xffffbb533190>)\n\ntests/test_noclass.py:21: AssertionError\n=============================== warnings summary ===============================\nyamicache/yamicache.py:76\n  /Users/sashank/.cache/rr-work/bd7dbb8a8714/yamicache/yamicache/yamicache.py:76: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n    class Cache(collections.MutableMapping):\n\n-- Docs: https://docs.pytest.org/en/stable/warnings.html\n=========================== short test summary info ============================\nFAILED tests/test_noclass.py::test_main[2-2] - assert 1 == 0\n1 failed, 1 passed, 1 warning in 0.02s\n",
+  "stderr": ""
+}

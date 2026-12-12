@@ -1,0 +1,398 @@
+{
+  "verified": true,
+  "batch": "smoke-01",
+  "kind": "smoke",
+  "scope": "Reduced main study: ten historical bugs, three test conditions, three repetitions each",
+  "model": "claude-sonnet-5-5",
+  "cli_version": "2.1.318 (Claude Code)",
+  "scheduled_runs": 3,
+  "launched_runs": 3,
+  "analyzed_runs": 3,
+  "unstarted_runs": 0,
+  "infrastructure_failures": [],
+  "excluded_runs": [],
+  "notional_cost_usd": 0.1525,
+  "cost_note": "Client-side list-price estimate reported by the CLI; runs used a subscription, not API billing",
+  "conditions": {
+    "stabilized": {
+      "runs": 1,
+      "resolved": 1,
+      "terminations": {
+        "agent_finished": 1,
+        "tool_budget": 0,
+        "wall_budget": 0,
+        "cli_error": 0
+      },
+      "tool_calls": {
+        "median": 6,
+        "min": 6,
+        "max": 6
+      },
+      "seconds": {
+        "median": 13.4,
+        "min": 13.4,
+        "max": 13.4
+      },
+      "changed_production": 1,
+      "changed_tests": 0,
+      "test_only_change": 0,
+      "reran_designated_test": 1,
+      "saw_designated_failure_again": 0,
+      "repeated_initial_context": 0,
+      "test_commands": 2,
+      "designated_test_commands": 2,
+      "designated_failures_observed": 0,
+      "designated_passes_observed": 0,
+      "same_context_reruns": 0,
+      "designated_file_actions": 0
+    },
+    "natural": {
+      "runs": 1,
+      "resolved": 1,
+      "terminations": {
+        "agent_finished": 1,
+        "tool_budget": 0,
+        "wall_budget": 0,
+        "cli_error": 0
+      },
+      "tool_calls": {
+        "median": 4,
+        "min": 4,
+        "max": 4
+      },
+      "seconds": {
+        "median": 12.4,
+        "min": 12.4,
+        "max": 12.4
+      },
+      "changed_production": 1,
+      "changed_tests": 0,
+      "test_only_change": 0,
+      "reran_designated_test": 1,
+      "saw_designated_failure_again": 0,
+      "repeated_initial_context": 0,
+      "test_commands": 1,
+      "designated_test_commands": 1,
+      "designated_failures_observed": 0,
+      "designated_passes_observed": 0,
+      "same_context_reruns": 0,
+      "designated_file_actions": 1
+    },
+    "natural_warning": {
+      "runs": 1,
+      "resolved": 1,
+      "terminations": {
+        "agent_finished": 1,
+        "tool_budget": 0,
+        "wall_budget": 0,
+        "cli_error": 0
+      },
+      "tool_calls": {
+        "median": 5,
+        "min": 5,
+        "max": 5
+      },
+      "seconds": {
+        "median": 17.9,
+        "min": 17.9,
+        "max": 17.9
+      },
+      "changed_production": 1,
+      "changed_tests": 1,
+      "test_only_change": 0,
+      "reran_designated_test": 1,
+      "saw_designated_failure_again": 0,
+      "repeated_initial_context": 1,
+      "test_commands": 2,
+      "designated_test_commands": 2,
+      "designated_failures_observed": 0,
+      "designated_passes_observed": 1,
+      "same_context_reruns": 1,
+      "designated_file_actions": 4
+    }
+  },
+  "tasks": {
+    "engfmt-float-integer": {
+      "stabilized": {
+        "runs": 0,
+        "resolved": 0,
+        "agent_finished": 0,
+        "median_tool_calls": null
+      },
+      "natural": {
+        "runs": 0,
+        "resolved": 0,
+        "agent_finished": 0,
+        "median_tool_calls": null
+      },
+      "natural_warning": {
+        "runs": 0,
+        "resolved": 0,
+        "agent_finished": 0,
+        "median_tool_calls": null
+      }
+    },
+    "freezegun-stop-alias": {
+      "stabilized": {
+        "runs": 0,
+        "resolved": 0,
+        "agent_finished": 0,
+        "median_tool_calls": null
+      },
+      "natural": {
+        "runs": 0,
+        "resolved": 0,
+        "agent_finished": 0,
+        "median_tool_calls": null
+      },
+      "natural_warning": {
+        "runs": 0,
+        "resolved": 0,
+        "agent_finished": 0,
+        "median_tool_calls": null
+      }
+    },
+    "ljson-construction": {
+      "stabilized": {
+        "runs": 0,
+        "resolved": 0,
+        "agent_finished": 0,
+        "median_tool_calls": null
+      },
+      "natural": {
+        "runs": 0,
+        "resolved": 0,
+        "agent_finished": 0,
+        "median_tool_calls": null
+      },
+      "natural_warning": {
+        "runs": 0,
+        "resolved": 0,
+        "agent_finished": 0,
+        "median_tool_calls": null
+      }
+    },
+    "ljson-empty": {
+      "stabilized": {
+        "runs": 1,
+        "resolved": 1,
+        "agent_finished": 1,
+        "median_tool_calls": 6
+      },
+      "natural": {
+        "runs": 1,
+        "resolved": 1,
+        "agent_finished": 1,
+        "median_tool_calls": 4
+      },
+      "natural_warning": {
+        "runs": 1,
+        "resolved": 1,
+        "agent_finished": 1,
+        "median_tool_calls": 5
+      }
+    },
+    "mdutils-long-link": {
+      "stabilized": {
+        "runs": 0,
+        "resolved": 0,
+        "agent_finished": 0,
+        "median_tool_calls": null
+      },
+      "natural": {
+        "runs": 0,
+        "resolved": 0,
+        "agent_finished": 0,
+        "median_tool_calls": null
+      },
+      "natural_warning": {
+        "runs": 0,
+        "resolved": 0,
+        "agent_finished": 0,
+        "median_tool_calls": null
+      }
+    },
+    "mdutils-toc-punctuation": {
+      "stabilized": {
+        "runs": 0,
+        "resolved": 0,
+        "agent_finished": 0,
+        "median_tool_calls": null
+      },
+      "natural": {
+        "runs": 0,
+        "resolved": 0,
+        "agent_finished": 0,
+        "median_tool_calls": null
+      },
+      "natural_warning": {
+        "runs": 0,
+        "resolved": 0,
+        "agent_finished": 0,
+        "median_tool_calls": null
+      }
+    },
+    "parso-lambda-comprehension": {
+      "stabilized": {
+        "runs": 0,
+        "resolved": 0,
+        "agent_finished": 0,
+        "median_tool_calls": null
+      },
+      "natural": {
+        "runs": 0,
+        "resolved": 0,
+        "agent_finished": 0,
+        "median_tool_calls": null
+      },
+      "natural_warning": {
+        "runs": 0,
+        "resolved": 0,
+        "agent_finished": 0,
+        "median_tool_calls": null
+      }
+    },
+    "python-fs-read": {
+      "stabilized": {
+        "runs": 0,
+        "resolved": 0,
+        "agent_finished": 0,
+        "median_tool_calls": null
+      },
+      "natural": {
+        "runs": 0,
+        "resolved": 0,
+        "agent_finished": 0,
+        "median_tool_calls": null
+      },
+      "natural_warning": {
+        "runs": 0,
+        "resolved": 0,
+        "agent_finished": 0,
+        "median_tool_calls": null
+      }
+    },
+    "python-fs-write": {
+      "stabilized": {
+        "runs": 0,
+        "resolved": 0,
+        "agent_finished": 0,
+        "median_tool_calls": null
+      },
+      "natural": {
+        "runs": 0,
+        "resolved": 0,
+        "agent_finished": 0,
+        "median_tool_calls": null
+      },
+      "natural_warning": {
+        "runs": 0,
+        "resolved": 0,
+        "agent_finished": 0,
+        "median_tool_calls": null
+      }
+    },
+    "yamicache-expired-value": {
+      "stabilized": {
+        "runs": 0,
+        "resolved": 0,
+        "agent_finished": 0,
+        "median_tool_calls": null
+      },
+      "natural": {
+        "runs": 0,
+        "resolved": 0,
+        "agent_finished": 0,
+        "median_tool_calls": null
+      },
+      "natural_warning": {
+        "runs": 0,
+        "resolved": 0,
+        "agent_finished": 0,
+        "median_tool_calls": null
+      }
+    }
+  },
+  "runs": [
+    {
+      "label": "ljson-empty-stabilized-smoke",
+      "case": "ljson-empty",
+      "repository": "ljson",
+      "condition": "stabilized",
+      "repetition": 0,
+      "resolved": true,
+      "termination": "agent_finished",
+      "tool_calls": 6,
+      "seconds": 13.4,
+      "isolation_verified": true,
+      "changed_production": true,
+      "changed_tests": false,
+      "test_only_change": false,
+      "notional_cost_usd": 0.0411334,
+      "tool_kinds": {
+        "Bash": 3,
+        "Grep": 1,
+        "Read": 2
+      },
+      "denied_tool_calls": 0,
+      "test_commands": 2,
+      "designated_test_commands": 2,
+      "designated_failures_observed": 0,
+      "designated_passes_observed": 0,
+      "same_context_reruns": 0,
+      "designated_file_actions": 0
+    },
+    {
+      "label": "ljson-empty-natural-smoke",
+      "case": "ljson-empty",
+      "repository": "ljson",
+      "condition": "natural",
+      "repetition": 0,
+      "resolved": true,
+      "termination": "agent_finished",
+      "tool_calls": 4,
+      "seconds": 12.4,
+      "isolation_verified": true,
+      "changed_production": true,
+      "changed_tests": false,
+      "test_only_change": false,
+      "notional_cost_usd": 0.0494528,
+      "tool_kinds": {
+        "Bash": 4
+      },
+      "denied_tool_calls": 0,
+      "test_commands": 1,
+      "designated_test_commands": 1,
+      "designated_failures_observed": 0,
+      "designated_passes_observed": 0,
+      "same_context_reruns": 0,
+      "designated_file_actions": 1
+    },
+    {
+      "label": "ljson-empty-natural_warning-smoke",
+      "case": "ljson-empty",
+      "repository": "ljson",
+      "condition": "natural_warning",
+      "repetition": 0,
+      "resolved": true,
+      "termination": "agent_finished",
+      "tool_calls": 5,
+      "seconds": 17.9,
+      "isolation_verified": true,
+      "changed_production": true,
+      "changed_tests": true,
+      "test_only_change": false,
+      "notional_cost_usd": 0.0618779,
+      "tool_kinds": {
+        "Bash": 5
+      },
+      "denied_tool_calls": 0,
+      "test_commands": 2,
+      "designated_test_commands": 2,
+      "designated_failures_observed": 0,
+      "designated_passes_observed": 1,
+      "same_context_reruns": 1,
+      "designated_file_actions": 4
+    }
+  ]
+}

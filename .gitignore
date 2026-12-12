@@ -16,3 +16,15 @@ results/screening/order-pilot/
 # Local API credentials
 .env.local
 .env.*.local
+
+# Large raw per-run event logs (keep batch summaries, metadata, and validation tracked)
+results/qwen_study/*/runs/
+results/qwen_study/*/controls/
+results/qwen_study/*/interrupted/
+results/qwen_study/*/.lock
+results/cli_pilot/*/runs/
+results/cli_pilot/*/controls/
+results/cli_pilot/*/.lock
+results/main_study/*/runs/
+results/main_study/*/controls/
+results/main_study/*/.lock

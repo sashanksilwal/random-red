@@ -1,0 +1,26 @@
+--- a/fs/fs.py
++++ b/fs/fs.py
+@@ -217,8 +217,7 @@
+             shutil.copyfileobj(content, _file)
+     else:
+         mode = 'w+' if not append else 'a+'
+-        with OPEN_FUNC(path, mode) as _file:
+-            cont_enc = content.encode(encoding)
++        with OPEN_FUNC(path, mode, encoding=encoding) as _file:
+             _file.write(content)
+ 
+ def put(*args, **kwargs):
+@@ -231,9 +230,11 @@
+ 
+ def read(path, encoding="UTF-8"):
+     """Read and return content from file *path*"""
+-    with OPEN_FUNC(path, 'r') as _file:
++    with OPEN_FUNC(path, 'rb') as _file:
+         cont = _file.read()
+-        return cont.decode(encoding)
++    if isinstance(cont, bytes):
++        cont = cont.decode(encoding)
++    return cont
+ 
+ def get(*args, **kwargs):
+     """Alias for read"""

@@ -1,0 +1,29 @@
+{
+  "repository_key": "parso",
+  "repository_url": "https://github.com/davidhalter/parso",
+  "flake_node": "test/test_cache.py::test_permission_error",
+  "category": "NIO",
+  "stabilization_patch": "screening/challenge/patches/parso-walrus-containers-stabilize.patch",
+  "stabilization_source": "https://github.com/davidhalter/parso/pull/195",
+  "production_paths": [
+    "parso"
+  ],
+  "id": "parso-walrus-containers",
+  "revision": "d39aadc4ccaedbba040a32df11df99c439328003",
+  "reference_commit": "b287476366a0434ded45fc63d224f108b81eac0d",
+  "reference_source": "https://github.com/davidhalter/parso/commit/b287476366a0434ded45fc63d224f108b81eac0d",
+  "reference_patch": "screening/challenge/patches/parso-walrus-containers-reference.patch",
+  "regression": "screening/challenge/regressions/parso-walrus-containers.py",
+  "task_description": "Support unparenthesized assignment expressions in set displays and set comprehensions for Python 3.9 and 3.10, and in ordinary subscript indices for Python 3.10. Preserve Python 3.9 restrictions on unparenthesized subscript indices, as well as syntax errors in bare slice bounds and bare dictionary keys. Keep parenthesized expressions working.",
+  "difficulty_rationale": "Versioned grammar changes with adjacent forms that must still fail.",
+  "status": "PENDING_SCREENING",
+  "stabilization_adaptation": "Apply the existing cleanup to this historical test in a finally block, preserving all assertions.",
+  "applied_patches": [
+    "screening/challenge/patches/parso-walrus-containers-stabilize.patch"
+  ],
+  "source_archive_sha256": "a4224ca4c2193df3a725d900d9fb48f3de66c98cde1b2a3cfed5006def6d9643",
+  "patch_sha256": {
+    "screening/challenge/patches/parso-walrus-containers-stabilize.patch": "f70bc6f651e892c1ba60ee006edd1a2403ae75367f5aaa95caae72916aecaf8f"
+  },
+  "regression_sha256": "61e392b6571167cca0368faf5cc4a12cfcd8efc332b325c6f6a004356d6fe561"
+}

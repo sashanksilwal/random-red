@@ -45,3 +45,27 @@ Expanded tasks are clustered: eleven Parso tasks share the cache mechanism. Four
 | Two natural runs changed only test code and left the bug unfixed | Same audit; `candidate.diff` for Parso line-endings and python-fs read | Final changed files are test paths only; both fail independent grading. Reading of the diffs is a single inspection |
 | Repeating the first command never passed in screening | `rerun_replay` in `results/trace_behavior.json`, from `results/screening/expanded-characterization30/` | Thirty fresh trials for each of twenty tasks; a replay of retained trials, not an agent run under a rerun policy |
 | Independent double-labeling and agreement | `results/trace_labeling_sheet.csv`, `scripts/label_agreement.py` | Tooling only; no filled sheets and no agreement figure exist |
+
+## Main mitigation analysis
+
+| Claim | Evidence | What it establishes |
+| --- | --- | --- |
+| Devstral resolved 3, 4, 8, and 4 of 24 runs under C, N, W, and R | `results/qwen_study/devstral-porsche-01/summary.json` and per-run grades | 24 complete matched blocks over twelve historical tasks |
+| Six matched repairs passed only under W and two passed only under N | `comparisons` in the Devstral summary | Exploratory warning comparison. The report focus was selected after results were observed, and repetitions share tasks |
+| Qwen 7B resolved none of 96 runs and successfully edited tests in 2 C, 14 N, 16 W, and 15 R runs | `results/qwen_study/qwen-porsche-01/summary.json` and retained action logs | Supplementary behavioral counts from successful edit actions |
+
+## Supplementary Sonnet mitigation experiment (December 3, 2026)
+
+| Claim | Evidence | What it establishes |
+| --- | --- | --- |
+| Every condition's first feedback and grader behaved as designed before any agent run | `results/cli_pilot/validation.json` and its dated folders, `scripts/cli_pilot.py validate` | Thirteen tasks: reference fixes accepted, bugs rejected, first command passes under stabilized tests and fails under natural tests, and under reruns the repeated command fails while the test alone passes. One check per task, not a rate |
+| Agents resolved 24, 23, 22, and 23 of 24 runs under C, N, W, and R | `results/cli_pilot/cli-main-01-summary.json`, `scripts/summarize_cli_pilot.py` | Descriptive counts over 24 complete blocks; at most three discordant pairs in any comparison; near ceiling, so no mitigation effect can be estimated |
+| Three completion statements came with failing grades, all on the Parso lambda task | Same summary; `runs/parso-lambda-comprehension-*/grading/issue.xml` and `candidate.diff` | The agents changed the comprehension iterable instead of the `if` clause; the C and N runs on that task added the expected rule. Single inspection |
+| Natural-test finish messages usually name the designated test | `exploratory_after_results` in the same summary | Name matching only, chosen after the results; not a judgment of recognition |
+| No paid usage was reported | Limit events in `results/cli_pilot/cli-main-01/runs/*/events.jsonl`; `stops.jsonl`, `sessions.jsonl`, `amendments.jsonl` | 169 limit events, none with `isUsingOverage`; one warning pause; the runner's pause rule was amended and recorded |
+| The October stopping gap did not reappear | Compare `results/trace_behavior.json` with the CLI summary | The setups differ in scaffold, prompt, history, output limit, and task set; no single cause is identified and the experiments are not pooled |
+
+| All 90 main-study runs pass independent grading and end with a final message | `results/main_study_summary.json`, `results/main_study/main-01/`, `scripts/summarize_main_study.py` | Claude Code 2.1.318 with Sonnet 5.5; ten tasks, three conditions, three repetitions. A ceiling result: it cannot show a resolution effect in either direction |
+| Eleven warned runs changed test files; no unwarned run did | Same summary; each run's `candidate.diff` | Rule-based check of final diffs. No changed test line removes an assertion or adds a skip, sleep or retry |
+| Main-study runs were isolated | Each run's `stream.jsonl` and `hook.jsonl`; isolation recomputed by the verifier | Every executed tool call has a hook record; shell commands ran in a network-less container; no extra tools, MCP servers, skills or non-built-in plugins |
+| Three main-study grades were rebuilt offline | `grading_recovered/` and `recovered` fields in three run summaries; `docs/main_study.md` | Harness error after the agents finished; candidate files were already saved; no agent run was repeated |

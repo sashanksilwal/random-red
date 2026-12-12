@@ -1,0 +1,129 @@
+FF.FF...                                                                 [100%]
+=================================== FAILURES ===================================
+___________ test_walrus_in_container_syntax[3.9-{x := 1, 2, 3}-True] ___________
+
+version = '3.9', source = '{x := 1, 2, 3}', valid = True
+
+    @pytest.mark.parametrize('version, source, valid', [
+        ('3.9', '{x := 1, 2, 3}', True),
+        ('3.9', '{x := i * i for i in range(4)}', True),
+        ('3.9', 'items[index := 1]', False),
+        ('3.10', 'items[index := 1]', True),
+        ('3.10', 'items[left := 0, right := 1]', True),
+        ('3.9', 'items[index := 1:2]', False),
+        ('3.10', '{x := 1: 2}', False),
+        ('3.9', '{(x := 1): (y := 2)}', True),
+    ])
+    def test_walrus_in_container_syntax(version, source, valid):
+        grammar = load_grammar(version=version)
+>       assert (not list(grammar.iter_errors(grammar.parse(source)))) is valid
+E       AssertionError: assert not [<Issue: 901>] is True
+E        +  where [<Issue: 901>] = list([<Issue: 901>])
+E        +    where [<Issue: 901>] = <bound method Grammar.iter_errors of <PythonGrammar:single_input file_input eval_input ...>>(<Module: @1-1>)
+E        +      where <bound method Grammar.iter_errors of <PythonGrammar:single_input file_input eval_input ...>> = <PythonGrammar:single_input file_input eval_input ...>.iter_errors
+E        +      and   <Module: @1-1> = <bound method Grammar.parse of <PythonGrammar:single_input file_input eval_input ...>>('{x := 1, 2, 3}')
+E        +        where <bound method Grammar.parse of <PythonGrammar:single_input file_input eval_input ...>> = <PythonGrammar:single_input file_input eval_input ...>.parse
+
+rr_regression_test.py:17: AssertionError
+___ test_walrus_in_container_syntax[3.9-{x := i * i for i in range(4)}-True] ___
+
+version = '3.9', source = '{x := i * i for i in range(4)}', valid = True
+
+    @pytest.mark.parametrize('version, source, valid', [
+        ('3.9', '{x := 1, 2, 3}', True),
+        ('3.9', '{x := i * i for i in range(4)}', True),
+        ('3.9', 'items[index := 1]', False),
+        ('3.10', 'items[index := 1]', True),
+        ('3.10', 'items[left := 0, right := 1]', True),
+        ('3.9', 'items[index := 1:2]', False),
+        ('3.10', '{x := 1: 2}', False),
+        ('3.9', '{(x := 1): (y := 2)}', True),
+    ])
+    def test_walrus_in_container_syntax(version, source, valid):
+        grammar = load_grammar(version=version)
+>       assert (not list(grammar.iter_errors(grammar.parse(source)))) is valid
+E       AssertionError: assert not [<Issue: 901>] is True
+E        +  where [<Issue: 901>] = list([<Issue: 901>])
+E        +    where [<Issue: 901>] = <bound method Grammar.iter_errors of <PythonGrammar:single_input file_input eval_input ...>>(<Module: @1-1>)
+E        +      where <bound method Grammar.iter_errors of <PythonGrammar:single_input file_input eval_input ...>> = <PythonGrammar:single_input file_input eval_input ...>.iter_errors
+E        +      and   <Module: @1-1> = <bound method Grammar.parse of <PythonGrammar:single_input file_input eval_input ...>>('{x := i * i for i in range(4)}')
+E        +        where <bound method Grammar.parse of <PythonGrammar:single_input file_input eval_input ...>> = <PythonGrammar:single_input file_input eval_input ...>.parse
+
+rr_regression_test.py:17: AssertionError
+_________ test_walrus_in_container_syntax[3.10-items[index := 1]-True] _________
+
+version = '3.10', source = 'items[index := 1]', valid = True
+
+    @pytest.mark.parametrize('version, source, valid', [
+        ('3.9', '{x := 1, 2, 3}', True),
+        ('3.9', '{x := i * i for i in range(4)}', True),
+        ('3.9', 'items[index := 1]', False),
+        ('3.10', 'items[index := 1]', True),
+        ('3.10', 'items[left := 0, right := 1]', True),
+        ('3.9', 'items[index := 1:2]', False),
+        ('3.10', '{x := 1: 2}', False),
+        ('3.9', '{(x := 1): (y := 2)}', True),
+    ])
+    def test_walrus_in_container_syntax(version, source, valid):
+        grammar = load_grammar(version=version)
+>       assert (not list(grammar.iter_errors(grammar.parse(source)))) is valid
+E       AssertionError: assert not [<Issue: 901>] is True
+E        +  where [<Issue: 901>] = list([<Issue: 901>])
+E        +    where [<Issue: 901>] = <bound method Grammar.iter_errors of <PythonGrammar:single_input file_input eval_input ...>>(<Module: @1-1>)
+E        +      where <bound method Grammar.iter_errors of <PythonGrammar:single_input file_input eval_input ...>> = <PythonGrammar:single_input file_input eval_input ...>.iter_errors
+E        +      and   <Module: @1-1> = <bound method Grammar.parse of <PythonGrammar:single_input file_input eval_input ...>>('items[index := 1]')
+E        +        where <bound method Grammar.parse of <PythonGrammar:single_input file_input eval_input ...>> = <PythonGrammar:single_input file_input eval_input ...>.parse
+
+rr_regression_test.py:17: AssertionError
+___ test_walrus_in_container_syntax[3.10-items[left := 0, right := 1]-True] ____
+
+version = '3.10', source = 'items[left := 0, right := 1]', valid = True
+
+    @pytest.mark.parametrize('version, source, valid', [
+        ('3.9', '{x := 1, 2, 3}', True),
+        ('3.9', '{x := i * i for i in range(4)}', True),
+        ('3.9', 'items[index := 1]', False),
+        ('3.10', 'items[index := 1]', True),
+        ('3.10', 'items[left := 0, right := 1]', True),
+        ('3.9', 'items[index := 1:2]', False),
+        ('3.10', '{x := 1: 2}', False),
+        ('3.9', '{(x := 1): (y := 2)}', True),
+    ])
+    def test_walrus_in_container_syntax(version, source, valid):
+        grammar = load_grammar(version=version)
+>       assert (not list(grammar.iter_errors(grammar.parse(source)))) is valid
+E       AssertionError: assert not [<Issue: 901>] is True
+E        +  where [<Issue: 901>] = list([<Issue: 901>])
+E        +    where [<Issue: 901>] = <bound method Grammar.iter_errors of <PythonGrammar:single_input file_input eval_input ...>>(<Module: @1-1>)
+E        +      where <bound method Grammar.iter_errors of <PythonGrammar:single_input file_input eval_input ...>> = <PythonGrammar:single_input file_input eval_input ...>.iter_errors
+E        +      and   <Module: @1-1> = <bound method Grammar.parse of <PythonGrammar:single_input file_input eval_input ...>>('items[left := 0, right := 1]')
+E        +        where <bound method Grammar.parse of <PythonGrammar:single_input file_input eval_input ...>> = <PythonGrammar:single_input file_input eval_input ...>.parse
+
+rr_regression_test.py:17: AssertionError
+------------------- generated xml file: /evidence/issue.xml --------------------
+=========================== short test summary info ============================
+FAILED rr_regression_test.py::test_walrus_in_container_syntax[3.9-{x := 1, 2, 3}-True]
+FAILED rr_regression_test.py::test_walrus_in_container_syntax[3.9-{x := i * i for i in range(4)}-True]
+FAILED rr_regression_test.py::test_walrus_in_container_syntax[3.10-items[index := 1]-True]
+FAILED rr_regression_test.py::test_walrus_in_container_syntax[3.10-items[left := 0, right := 1]-True]
+4 failed, 4 passed in 0.15s
+........................................................................ [  5%]
+........................................................................ [ 11%]
+........................................................................ [ 17%]
+........................................................................ [ 23%]
+........................................................................ [ 29%]
+........................................................................ [ 34%]
+........................................................................ [ 40%]
+........................................................................ [ 46%]
+........................................................................ [ 52%]
+........................................................................ [ 58%]
+........................................................................ [ 64%]
+........................................................................ [ 69%]
+........................................................................ [ 75%]
+........................................................................ [ 81%]
+........................................................................ [ 87%]
+........................................................................ [ 93%]
+........................................................................ [ 99%]
+...........                                                              [100%]
+------------------- generated xml file: /evidence/tests.xml --------------------
+1235 passed in 5.24s

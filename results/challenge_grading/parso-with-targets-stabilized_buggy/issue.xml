@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.114" timestamp="2026-12-11T05:01:31.101802" hostname="89a780460c7d"><testcase classname="rr_regression_test" name="test_resolve_context_expressions_from_nested_with_targets" time="0.034"><failure message="ValueError: The name is not actually part of a with statement.">def test_resolve_context_expressions_from_nested_with_targets():
+        grammar = load_grammar(version='3.9')
+        statement = grammar.parse('with A as X.Y, B as (Z), C as Q[0], D as (a, (b, c)): pass\n').children[0]
+        targets = statement.get_defined_names(include_setitem=True)
+&gt;       assert [statement.get_test_node_from_name(name).value for name in targets] == ['A', 'B', 'C', 'D', 'D', 'D']
+
+rr_regression_test.py:9: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+rr_regression_test.py:9: in &lt;listcomp&gt;
+    assert [statement.get_test_node_from_name(name).value for name in targets] == ['A', 'B', 'C', 'D', 'D', 'D']
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;WithStmt: with A as X.Y, B as (Z), C as Q[0], D as (a, (b, c)): pass@1,0&gt;
+name = &lt;Name: Y@1,12&gt;
+
+    def get_test_node_from_name(self, name):
+        node = name.parent
+        if node.type != 'with_item':
+&gt;           raise ValueError('The name is not actually part of a with statement.')
+E           ValueError: The name is not actually part of a with statement.
+
+parso/python/tree.py:780: ValueError</failure></testcase></testsuite></testsuites>

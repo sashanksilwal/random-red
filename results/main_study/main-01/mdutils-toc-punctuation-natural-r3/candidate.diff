@@ -1,0 +1,42 @@
+--- a/mdutils/tools/Header.py
++++ b/mdutils/tools/Header.py
+@@ -5,6 +5,9 @@
+ # This file is part of mdutils. https://github.com/didix21/mdutils
+ #
+ # MIT License: (C) 2020 Dídac Coll
++
++
++import re
+ 
+ 
+ class Header:
+@@ -137,7 +140,7 @@
+             else:
+                 link = '#' + link
+         else:
+-            link = '#' + text.lower().replace(' ', '-')
++            link = '#' + re.sub(r'[^a-z0-9_\-]', '', text.lower().replace(' ', '-'))
+ 
+         return '[' + text + '](' + link + ')'
+ 
+--- a/mdutils/tools/TableOfContents.py
++++ b/mdutils/tools/TableOfContents.py
+@@ -5,6 +5,9 @@
+ # This file is part of mdutils. https://github.com/didix21/mdutils
+ #
+ # MIT License: (C) 2020 Dídac Coll
++
++
++import re
+ 
+ 
+ class TableOfContents:
+@@ -30,7 +33,7 @@
+                     else:
+                         elements_to_string += self._loop_through(item, tab='\t')
+             else:
+-                elements_to_string += '\n' + tab + '* [' + item + '](#' + item.lower().replace(' ', '-') + ')'
++                elements_to_string += '\n' + tab + '* [' + item + '](#' + re.sub(r'[^a-z0-9_\-]', '', item.lower().replace(' ', '-')) + ')'
+ 
+         return elements_to_string
+ 

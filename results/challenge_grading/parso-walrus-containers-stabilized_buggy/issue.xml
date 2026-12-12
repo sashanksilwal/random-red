@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="8" time="0.153" timestamp="2026-12-11T05:01:07.017320" hostname="96ebccae24c2"><testcase classname="rr_regression_test" name="test_walrus_in_container_syntax[3.9-{x := 1, 2, 3}-True]" time="0.057"><failure message="AssertionError: assert not [&lt;Issue: 901&gt;] is True&#10; +  where [&lt;Issue: 901&gt;] = list([&lt;Issue: 901&gt;])&#10; +    where [&lt;Issue: 901&gt;] = &lt;bound method Grammar.iter_errors of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt;(&lt;Module: @1-1&gt;)&#10; +      where &lt;bound method Grammar.iter_errors of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt; = &lt;PythonGrammar:single_input file_input eval_input ...&gt;.iter_errors&#10; +      and   &lt;Module: @1-1&gt; = &lt;bound method Grammar.parse of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt;('{x := 1, 2, 3}')&#10; +        where &lt;bound method Grammar.parse of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt; = &lt;PythonGrammar:single_input file_input eval_input ...&gt;.parse">version = '3.9', source = '{x := 1, 2, 3}', valid = True
+
+    @pytest.mark.parametrize('version, source, valid', [
+        ('3.9', '{x := 1, 2, 3}', True),
+        ('3.9', '{x := i * i for i in range(4)}', True),
+        ('3.9', 'items[index := 1]', False),
+        ('3.10', 'items[index := 1]', True),
+        ('3.10', 'items[left := 0, right := 1]', True),
+        ('3.9', 'items[index := 1:2]', False),
+        ('3.10', '{x := 1: 2}', False),
+        ('3.9', '{(x := 1): (y := 2)}', True),
+    ])
+    def test_walrus_in_container_syntax(version, source, valid):
+        grammar = load_grammar(version=version)
+&gt;       assert (not list(grammar.iter_errors(grammar.parse(source)))) is valid
+E       AssertionError: assert not [&lt;Issue: 901&gt;] is True
+E        +  where [&lt;Issue: 901&gt;] = list([&lt;Issue: 901&gt;])
+E        +    where [&lt;Issue: 901&gt;] = &lt;bound method Grammar.iter_errors of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt;(&lt;Module: @1-1&gt;)
+E        +      where &lt;bound method Grammar.iter_errors of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt; = &lt;PythonGrammar:single_input file_input eval_input ...&gt;.iter_errors
+E        +      and   &lt;Module: @1-1&gt; = &lt;bound method Grammar.parse of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt;('{x := 1, 2, 3}')
+E        +        where &lt;bound method Grammar.parse of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt; = &lt;PythonGrammar:single_input file_input eval_input ...&gt;.parse
+
+rr_regression_test.py:17: AssertionError</failure></testcase><testcase classname="rr_regression_test" name="test_walrus_in_container_syntax[3.9-{x := i * i for i in range(4)}-True]" time="0.001"><failure message="AssertionError: assert not [&lt;Issue: 901&gt;] is True&#10; +  where [&lt;Issue: 901&gt;] = list([&lt;Issue: 901&gt;])&#10; +    where [&lt;Issue: 901&gt;] = &lt;bound method Grammar.iter_errors of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt;(&lt;Module: @1-1&gt;)&#10; +      where &lt;bound method Grammar.iter_errors of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt; = &lt;PythonGrammar:single_input file_input eval_input ...&gt;.iter_errors&#10; +      and   &lt;Module: @1-1&gt; = &lt;bound method Grammar.parse of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt;('{x := i * i for i in range(4)}')&#10; +        where &lt;bound method Grammar.parse of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt; = &lt;PythonGrammar:single_input file_input eval_input ...&gt;.parse">version = '3.9', source = '{x := i * i for i in range(4)}', valid = True
+
+    @pytest.mark.parametrize('version, source, valid', [
+        ('3.9', '{x := 1, 2, 3}', True),
+        ('3.9', '{x := i * i for i in range(4)}', True),
+        ('3.9', 'items[index := 1]', False),
+        ('3.10', 'items[index := 1]', True),
+        ('3.10', 'items[left := 0, right := 1]', True),
+        ('3.9', 'items[index := 1:2]', False),
+        ('3.10', '{x := 1: 2}', False),
+        ('3.9', '{(x := 1): (y := 2)}', True),
+    ])
+    def test_walrus_in_container_syntax(version, source, valid):
+        grammar = load_grammar(version=version)
+&gt;       assert (not list(grammar.iter_errors(grammar.parse(source)))) is valid
+E       AssertionError: assert not [&lt;Issue: 901&gt;] is True
+E        +  where [&lt;Issue: 901&gt;] = list([&lt;Issue: 901&gt;])
+E        +    where [&lt;Issue: 901&gt;] = &lt;bound method Grammar.iter_errors of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt;(&lt;Module: @1-1&gt;)
+E        +      where &lt;bound method Grammar.iter_errors of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt; = &lt;PythonGrammar:single_input file_input eval_input ...&gt;.iter_errors
+E        +      and   &lt;Module: @1-1&gt; = &lt;bound method Grammar.parse of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt;('{x := i * i for i in range(4)}')
+E        +        where &lt;bound method Grammar.parse of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt; = &lt;PythonGrammar:single_input file_input eval_input ...&gt;.parse
+
+rr_regression_test.py:17: AssertionError</failure></testcase><testcase classname="rr_regression_test" name="test_walrus_in_container_syntax[3.9-items[index := 1]-False]" time="0.001" /><testcase classname="rr_regression_test" name="test_walrus_in_container_syntax[3.10-items[index := 1]-True]" time="0.028"><failure message="AssertionError: assert not [&lt;Issue: 901&gt;] is True&#10; +  where [&lt;Issue: 901&gt;] = list([&lt;Issue: 901&gt;])&#10; +    where [&lt;Issue: 901&gt;] = &lt;bound method Grammar.iter_errors of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt;(&lt;Module: @1-1&gt;)&#10; +      where &lt;bound method Grammar.iter_errors of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt; = &lt;PythonGrammar:single_input file_input eval_input ...&gt;.iter_errors&#10; +      and   &lt;Module: @1-1&gt; = &lt;bound method Grammar.parse of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt;('items[index := 1]')&#10; +        where &lt;bound method Grammar.parse of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt; = &lt;PythonGrammar:single_input file_input eval_input ...&gt;.parse">version = '3.10', source = 'items[index := 1]', valid = True
+
+    @pytest.mark.parametrize('version, source, valid', [
+        ('3.9', '{x := 1, 2, 3}', True),
+        ('3.9', '{x := i * i for i in range(4)}', True),
+        ('3.9', 'items[index := 1]', False),
+        ('3.10', 'items[index := 1]', True),
+        ('3.10', 'items[left := 0, right := 1]', True),
+        ('3.9', 'items[index := 1:2]', False),
+        ('3.10', '{x := 1: 2}', False),
+        ('3.9', '{(x := 1): (y := 2)}', True),
+    ])
+    def test_walrus_in_container_syntax(version, source, valid):
+        grammar = load_grammar(version=version)
+&gt;       assert (not list(grammar.iter_errors(grammar.parse(source)))) is valid
+E       AssertionError: assert not [&lt;Issue: 901&gt;] is True
+E        +  where [&lt;Issue: 901&gt;] = list([&lt;Issue: 901&gt;])
+E        +    where [&lt;Issue: 901&gt;] = &lt;bound method Grammar.iter_errors of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt;(&lt;Module: @1-1&gt;)
+E        +      where &lt;bound method Grammar.iter_errors of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt; = &lt;PythonGrammar:single_input file_input eval_input ...&gt;.iter_errors
+E        +      and   &lt;Module: @1-1&gt; = &lt;bound method Grammar.parse of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt;('items[index := 1]')
+E        +        where &lt;bound method Grammar.parse of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt; = &lt;PythonGrammar:single_input file_input eval_input ...&gt;.parse
+
+rr_regression_test.py:17: AssertionError</failure></testcase><testcase classname="rr_regression_test" name="test_walrus_in_container_syntax[3.10-items[left := 0, right := 1]-True]" time="0.001"><failure message="AssertionError: assert not [&lt;Issue: 901&gt;] is True&#10; +  where [&lt;Issue: 901&gt;] = list([&lt;Issue: 901&gt;])&#10; +    where [&lt;Issue: 901&gt;] = &lt;bound method Grammar.iter_errors of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt;(&lt;Module: @1-1&gt;)&#10; +      where &lt;bound method Grammar.iter_errors of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt; = &lt;PythonGrammar:single_input file_input eval_input ...&gt;.iter_errors&#10; +      and   &lt;Module: @1-1&gt; = &lt;bound method Grammar.parse of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt;('items[left := 0, right := 1]')&#10; +        where &lt;bound method Grammar.parse of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt; = &lt;PythonGrammar:single_input file_input eval_input ...&gt;.parse">version = '3.10', source = 'items[left := 0, right := 1]', valid = True
+
+    @pytest.mark.parametrize('version, source, valid', [
+        ('3.9', '{x := 1, 2, 3}', True),
+        ('3.9', '{x := i * i for i in range(4)}', True),
+        ('3.9', 'items[index := 1]', False),
+        ('3.10', 'items[index := 1]', True),
+        ('3.10', 'items[left := 0, right := 1]', True),
+        ('3.9', 'items[index := 1:2]', False),
+        ('3.10', '{x := 1: 2}', False),
+        ('3.9', '{(x := 1): (y := 2)}', True),
+    ])
+    def test_walrus_in_container_syntax(version, source, valid):
+        grammar = load_grammar(version=version)
+&gt;       assert (not list(grammar.iter_errors(grammar.parse(source)))) is valid
+E       AssertionError: assert not [&lt;Issue: 901&gt;] is True
+E        +  where [&lt;Issue: 901&gt;] = list([&lt;Issue: 901&gt;])
+E        +    where [&lt;Issue: 901&gt;] = &lt;bound method Grammar.iter_errors of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt;(&lt;Module: @1-1&gt;)
+E        +      where &lt;bound method Grammar.iter_errors of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt; = &lt;PythonGrammar:single_input file_input eval_input ...&gt;.iter_errors
+E        +      and   &lt;Module: @1-1&gt; = &lt;bound method Grammar.parse of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt;('items[left := 0, right := 1]')
+E        +        where &lt;bound method Grammar.parse of &lt;PythonGrammar:single_input file_input eval_input ...&gt;&gt; = &lt;PythonGrammar:single_input file_input eval_input ...&gt;.parse
+
+rr_regression_test.py:17: AssertionError</failure></testcase><testcase classname="rr_regression_test" name="test_walrus_in_container_syntax[3.9-items[index := 1:2]-False]" time="0.000" /><testcase classname="rr_regression_test" name="test_walrus_in_container_syntax[3.10-{x := 1: 2}-False]" time="0.000" /><testcase classname="rr_regression_test" name="test_walrus_in_container_syntax[3.9-{(x := 1): (y := 2)}-True]" time="0.000" /></testsuite></testsuites>

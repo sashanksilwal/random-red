@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.018" timestamp="2026-12-03T19:07:26.109768" hostname="a67ac3e0ad7a"><testcase classname="rr_regression_test" name="test_read_decodes_file_content" time="0.001"><failure message="AttributeError: 'str' object has no attribute 'decode'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_read_decodes_file_content0')
+
+    def test_read_decodes_file_content(tmp_path):
+        for encoding, content in [("utf-8", "caf\u00e9"), ("utf-16", "hello"), ("latin-1", "caf\u00e9")]:
+            path = tmp_path / "content.txt"
+            path.write_bytes(content.encode(encoding))
+&gt;           assert fs.read(str(path), encoding=encoding) == content
+
+rr_regression_test.py:7: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = '/tmp/pytest-of-root/pytest-0/test_read_decodes_file_content0/content.txt'
+encoding = 'utf-8'
+
+    def read(path, encoding="UTF-8"):
+        """Read and return content from file *path*"""
+        with OPEN_FUNC(path, 'r') as _file:
+            cont = _file.read()
+&gt;           return cont.decode(encoding)
+E           AttributeError: 'str' object has no attribute 'decode'
+
+fs/fs.py:236: AttributeError</failure></testcase></testsuite></testsuites>

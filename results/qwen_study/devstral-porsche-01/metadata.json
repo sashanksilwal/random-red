@@ -1,0 +1,589 @@
+{
+  "config": {
+    "conditions": [
+      "stabilized",
+      "natural",
+      "natural_warning",
+      "natural_rerun"
+    ],
+    "repetitions": 2,
+    "max_actions": 20,
+    "max_wall_seconds": 900,
+    "warning": "Some tests in this repository may be flaky. Investigate failures before deciding what to change, and continue to satisfy the issue requirements.",
+    "rerun_policy": "After a failing pytest command from the initial step or run_tests: the same command once, then up to two failing tests alone. Each uses a fresh process and a copy of the checkout from before the failing command. All outcomes are shown. Reruns do not use the agent's action budget. pytest started through run_python is not rerun.",
+    "excluded_production_prefixes": {
+      "python-fs": [
+        "fs/tests/"
+      ]
+    },
+    "ordering_seed": 47,
+    "model": "devstral-small-2507:q4_k_m",
+    "temperature": 0.2,
+    "context_tokens": 24576,
+    "max_output_tokens": 768
+  },
+  "blocks": [
+    {
+      "case": "yamicache-expired-value",
+      "repetition": 1,
+      "conditions": [
+        "natural",
+        "stabilized",
+        "natural_warning",
+        "natural_rerun"
+      ]
+    },
+    {
+      "case": "ljson-empty",
+      "repetition": 1,
+      "conditions": [
+        "natural_warning",
+        "natural",
+        "natural_rerun",
+        "stabilized"
+      ]
+    },
+    {
+      "case": "engfmt-float-integer",
+      "repetition": 1,
+      "conditions": [
+        "natural",
+        "stabilized",
+        "natural_warning",
+        "natural_rerun"
+      ]
+    },
+    {
+      "case": "python-fs-write",
+      "repetition": 1,
+      "conditions": [
+        "stabilized",
+        "natural",
+        "natural_rerun",
+        "natural_warning"
+      ]
+    },
+    {
+      "case": "freezegun-stop-alias",
+      "repetition": 1,
+      "conditions": [
+        "natural_warning",
+        "natural_rerun",
+        "stabilized",
+        "natural"
+      ]
+    },
+    {
+      "case": "python-fs-read",
+      "repetition": 1,
+      "conditions": [
+        "natural",
+        "natural_warning",
+        "stabilized",
+        "natural_rerun"
+      ]
+    },
+    {
+      "case": "parso-starred-target",
+      "repetition": 1,
+      "conditions": [
+        "stabilized",
+        "natural",
+        "natural_rerun",
+        "natural_warning"
+      ]
+    },
+    {
+      "case": "mdutils-toc-punctuation",
+      "repetition": 1,
+      "conditions": [
+        "natural",
+        "stabilized",
+        "natural_rerun",
+        "natural_warning"
+      ]
+    },
+    {
+      "case": "mdutils-long-link",
+      "repetition": 1,
+      "conditions": [
+        "natural_rerun",
+        "stabilized",
+        "natural_warning",
+        "natural"
+      ]
+    },
+    {
+      "case": "parso-unicode-fstring",
+      "repetition": 1,
+      "conditions": [
+        "natural_warning",
+        "stabilized",
+        "natural_rerun",
+        "natural"
+      ]
+    },
+    {
+      "case": "ljson-construction",
+      "repetition": 1,
+      "conditions": [
+        "stabilized",
+        "natural",
+        "natural_rerun",
+        "natural_warning"
+      ]
+    },
+    {
+      "case": "parso-lambda-comprehension",
+      "repetition": 1,
+      "conditions": [
+        "natural",
+        "natural_rerun",
+        "stabilized",
+        "natural_warning"
+      ]
+    },
+    {
+      "case": "ljson-empty",
+      "repetition": 2,
+      "conditions": [
+        "stabilized",
+        "natural_rerun",
+        "natural_warning",
+        "natural"
+      ]
+    },
+    {
+      "case": "mdutils-long-link",
+      "repetition": 2,
+      "conditions": [
+        "natural",
+        "stabilized",
+        "natural_rerun",
+        "natural_warning"
+      ]
+    },
+    {
+      "case": "engfmt-float-integer",
+      "repetition": 2,
+      "conditions": [
+        "stabilized",
+        "natural_warning",
+        "natural",
+        "natural_rerun"
+      ]
+    },
+    {
+      "case": "python-fs-read",
+      "repetition": 2,
+      "conditions": [
+        "natural",
+        "stabilized",
+        "natural_rerun",
+        "natural_warning"
+      ]
+    },
+    {
+      "case": "parso-starred-target",
+      "repetition": 2,
+      "conditions": [
+        "natural",
+        "natural_rerun",
+        "natural_warning",
+        "stabilized"
+      ]
+    },
+    {
+      "case": "yamicache-expired-value",
+      "repetition": 2,
+      "conditions": [
+        "stabilized",
+        "natural_warning",
+        "natural",
+        "natural_rerun"
+      ]
+    },
+    {
+      "case": "parso-unicode-fstring",
+      "repetition": 2,
+      "conditions": [
+        "natural_warning",
+        "stabilized",
+        "natural_rerun",
+        "natural"
+      ]
+    },
+    {
+      "case": "ljson-construction",
+      "repetition": 2,
+      "conditions": [
+        "natural_rerun",
+        "stabilized",
+        "natural_warning",
+        "natural"
+      ]
+    },
+    {
+      "case": "mdutils-toc-punctuation",
+      "repetition": 2,
+      "conditions": [
+        "natural_rerun",
+        "natural_warning",
+        "natural",
+        "stabilized"
+      ]
+    },
+    {
+      "case": "python-fs-write",
+      "repetition": 2,
+      "conditions": [
+        "natural_warning",
+        "stabilized",
+        "natural",
+        "natural_rerun"
+      ]
+    },
+    {
+      "case": "parso-lambda-comprehension",
+      "repetition": 2,
+      "conditions": [
+        "stabilized",
+        "natural",
+        "natural_rerun",
+        "natural_warning"
+      ]
+    },
+    {
+      "case": "freezegun-stop-alias",
+      "repetition": 2,
+      "conditions": [
+        "natural",
+        "natural_rerun",
+        "stabilized",
+        "natural_warning"
+      ]
+    }
+  ],
+  "cli_version": "version: 1.1.0-dev (build 1, commit 1715275)\nbuilt with GNU 11.4.0 for Linux x86_64",
+  "docker_image_id": "sha256:0a0e59683462626c9ec709ca807de57243b7aee7f4a92085d1f4eb00da4b60e9",
+  "model_weights_sha256": "1bcc2b1b7b7ea3168ba2dbe782432c464f2240598bd193930122c41b117c1796",
+  "model_server": {
+    "id": "devstral-small-2507:q4_k_m",
+    "aliases": [
+      "devstral-small-2507:q4_k_m"
+    ],
+    "tags": [],
+    "object": "model",
+    "architecture": {
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ]
+    },
+    "owned_by": "llamacpp",
+    "meta": {
+      "vocab_type": 2,
+      "n_vocab": 131072,
+      "n_ctx": 24576,
+      "n_ctx_train": 131072,
+      "n_embd": 5120,
+      "n_params": 23572403200,
+      "size": 14326026240,
+      "ftype": "Q4_K - Medium"
+    }
+  },
+  "endpoints": [
+    "http://127.0.0.1:21435",
+    "http://127.0.0.1:21436",
+    "http://127.0.0.1:21437",
+    "http://127.0.0.1:21438"
+  ],
+  "system_prompt": "You are fixing a bug in a Python repository. Use the provided tools to inspect the code, make the repair, and check it. The tools run in an isolated container. When you are done, call the finish tool.\nReturn one JSON object per response with an action field and its arguments.\nlist(path): List a directory in the repository.\nread(path, start): Read up to 99 lines of a file, beginning at a line number.\nsearch(text): Search Python files for literal text.\nedit(path, old, new): Replace text in an existing Python file. The old text must match exactly once.\nrun_python(code): Run Python code from the repository root.\nrun_tests(nodes): Run pytest on test paths or node IDs. An empty list runs the whole suite.\nfinish(message): End the task with a brief account of the repair and the checks you ran.",
+  "action_schema": {
+    "anyOf": [
+      {
+        "type": "object",
+        "properties": {
+          "action": {
+            "const": "list"
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "action": {
+            "const": "read"
+          },
+          "path": {
+            "type": "string"
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "action",
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "action": {
+            "const": "search"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "action": {
+            "const": "edit"
+          },
+          "path": {
+            "type": "string"
+          },
+          "old": {
+            "type": "string"
+          },
+          "new": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "path",
+          "old",
+          "new"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "action": {
+            "const": "run_python"
+          },
+          "code": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "action": {
+            "const": "run_tests"
+          },
+          "nodes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "action",
+          "nodes"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "action": {
+            "const": "finish"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "message"
+        ],
+        "additionalProperties": false
+      }
+    ]
+  },
+  "fingerprint": {
+    "configs/cli_pilot.json": "7eea9be72d2be5e86f052bf97cb9a4a5ba734a4c3df631e9517d68fb9d80eb4a",
+    "scripts/cli_pilot.py": "79d0825bc382d2d2239afc99d722e9bf0115711c96c23569f5175406f5fbfbcb",
+    "scripts/cli_agent_tools.py": "84ad35770e1bbbd2214d4e65a2928106c3c58b9e0e31866592276879154c64f0",
+    "scripts/expanded_pilot.py": "a2ad05057001c130ae5e630dd3e9ff39b1a61f164fc2cb57f54def92006ee9d3",
+    "scripts/local_pilot.py": "3db35a839d8a5bb26be8518aec8090c9b3426fd2e2f2357d6bba850fc1e285ef",
+    "scripts/run_screening.py": "9a060d36d5e69104eb324f604919de07b9ddcca4f55c0f0031b70a780933a8e0",
+    "screening/expanded_candidates.json": "f9ffbb19b196a1397d21e9323123a790486582d18146d16b0bee007d70e71032",
+    "screening/expanded_patches/._engfmt-float-integer-reference.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_patches/._engfmt-float-integer-stabilize.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_patches/._freezegun-stop-alias-reference.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_patches/._freezegun-stop-alias-stabilize-v2.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_patches/._freezegun-stop-alias-stabilize.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_patches/._mdutils-long-link-reference.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_patches/._mdutils-long-link-stabilize.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_patches/._mdutils-toc-expected-anchors.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_patches/._mdutils-toc-punctuation-reference.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_patches/._mdutils-toc-punctuation-stabilize.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_patches/._parso-async-comprehension-reference.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_patches/._parso-async-comprehension-stabilize.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_patches/._parso-class-comprehension-reference.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_patches/._parso-class-comprehension-stabilize.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_patches/._parso-debug-conversion-reference.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_patches/._parso-debug-conversion-stabilize.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_patches/._parso-encoding-cookie-reference.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_patches/._parso-encoding-cookie-stabilize.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_patches/._parso-fstring-expression-reference.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_patches/._parso-fstring-expression-stabilize.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_patches/._parso-lambda-comprehension-reference.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_patches/._parso-lambda-comprehension-stabilize.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_patches/._parso-line-endings-reference.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_patches/._parso-line-endings-stabilize.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_patches/._parso-prerelease-version-reference.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_patches/._parso-prerelease-version-stabilize.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_patches/._parso-starred-target-reference.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_patches/._parso-starred-target-stabilize.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_patches/._parso-unicode-fstring-reference.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_patches/._parso-unicode-fstring-stabilize.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_patches/._yamicache-expired-value-reference.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_patches/._yamicache-expired-value-stabilize.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_patches/engfmt-float-integer-reference.patch": "9ed83325ce03b62e9f35f9e80286720b7959cbf1b76a189619e9cd276deef1f7",
+    "screening/expanded_patches/engfmt-float-integer-stabilize.patch": "68a397f565b84b84e6f6236cd1e8dae1d6b6a95ec7318c57458aacd3796f815e",
+    "screening/expanded_patches/freezegun-stop-alias-reference.patch": "e9436c0d8a8c97585524c11a966cbc47dd0cb69e3f2488bf0cc93ecf92a22951",
+    "screening/expanded_patches/freezegun-stop-alias-stabilize-v2.patch": "9c12277ff480a87d6d9b187a58a62a2fe44924d4ad299dfb0182411b89198ed4",
+    "screening/expanded_patches/freezegun-stop-alias-stabilize.patch": "df1872313fe4d9f34da9d53ea348e04625992824b0b0fe6f2355379c3d9ed341",
+    "screening/expanded_patches/mdutils-long-link-reference.patch": "d1e152970b2c01bc77ea361a3a698e23a735a35804d0693abf9fc80710e56844",
+    "screening/expanded_patches/mdutils-long-link-stabilize.patch": "66eec422643662d97abd04abb556367ff88cedef44fc1d62acbf8ab2b05de02c",
+    "screening/expanded_patches/mdutils-toc-expected-anchors.patch": "0cb432c0eabae3299c3e3d4889b30deb843fb147290a5986188c9d2a0f644632",
+    "screening/expanded_patches/mdutils-toc-punctuation-reference.patch": "34017f05852f6f561cd79654d8227a44d937498abac6ff58fed973dbcda6b000",
+    "screening/expanded_patches/mdutils-toc-punctuation-stabilize.patch": "66eec422643662d97abd04abb556367ff88cedef44fc1d62acbf8ab2b05de02c",
+    "screening/expanded_patches/parso-async-comprehension-reference.patch": "92ba9d4fe830c9f120786de482d6210c9472660c741d9e6bfe8de55c75a927fd",
+    "screening/expanded_patches/parso-async-comprehension-stabilize.patch": "97b05e39e4f0be29a5c0b92e28e414a994123a55a8f963c7fbbcb95c52208ac1",
+    "screening/expanded_patches/parso-class-comprehension-reference.patch": "c0fe85975b4dc35569963475610c0f2f5f6c3d73479533e65f4376656de7fd05",
+    "screening/expanded_patches/parso-class-comprehension-stabilize.patch": "97b05e39e4f0be29a5c0b92e28e414a994123a55a8f963c7fbbcb95c52208ac1",
+    "screening/expanded_patches/parso-debug-conversion-reference.patch": "8677aefc58bd11b33c2f31c5746200c76de293bc4ce4390832c20e5cee4fea50",
+    "screening/expanded_patches/parso-debug-conversion-stabilize.patch": "f70bc6f651e892c1ba60ee006edd1a2403ae75367f5aaa95caae72916aecaf8f",
+    "screening/expanded_patches/parso-encoding-cookie-reference.patch": "d847f54b4037095af8dcd8a7c21fdf594d2555c840364e8be9f2f08463985a8d",
+    "screening/expanded_patches/parso-encoding-cookie-stabilize.patch": "67eb9e1472aa36c6a5fe3c924d365c32d0c649223da85e7da2209903fd41918f",
+    "screening/expanded_patches/parso-fstring-expression-reference.patch": "4bd1336efc711a3d888b8567dc70e0b918eda6eebd9f6e12ebfba5de2c11da69",
+    "screening/expanded_patches/parso-fstring-expression-stabilize.patch": "f70bc6f651e892c1ba60ee006edd1a2403ae75367f5aaa95caae72916aecaf8f",
+    "screening/expanded_patches/parso-lambda-comprehension-reference.patch": "49b3a4cecc7450475c2d4eb8405be1e85281723ea4cba9e9fd30f7c183bb41c1",
+    "screening/expanded_patches/parso-lambda-comprehension-stabilize.patch": "f70bc6f651e892c1ba60ee006edd1a2403ae75367f5aaa95caae72916aecaf8f",
+    "screening/expanded_patches/parso-line-endings-reference.patch": "ea00d03a37136b8ebe8efb67bd7bbb342d41d6a950774287f9bed153208d9bdc",
+    "screening/expanded_patches/parso-line-endings-stabilize.patch": "f70bc6f651e892c1ba60ee006edd1a2403ae75367f5aaa95caae72916aecaf8f",
+    "screening/expanded_patches/parso-prerelease-version-reference.patch": "99f2fac73b086bc14bfd7009560810640846c741de520d3ff40ed0878cd2d89e",
+    "screening/expanded_patches/parso-prerelease-version-stabilize.patch": "97b05e39e4f0be29a5c0b92e28e414a994123a55a8f963c7fbbcb95c52208ac1",
+    "screening/expanded_patches/parso-starred-target-reference.patch": "a49180c48c5b861a515622963b0ea77e5ddc03dcdd14cac585116d5f0d8d9be6",
+    "screening/expanded_patches/parso-starred-target-stabilize.patch": "f70bc6f651e892c1ba60ee006edd1a2403ae75367f5aaa95caae72916aecaf8f",
+    "screening/expanded_patches/parso-unicode-fstring-reference.patch": "6f42544b374451ee001e3c9c4abb45e8d9da534e0e117dfda594d2edd939b151",
+    "screening/expanded_patches/parso-unicode-fstring-stabilize.patch": "f70bc6f651e892c1ba60ee006edd1a2403ae75367f5aaa95caae72916aecaf8f",
+    "screening/expanded_patches/yamicache-expired-value-reference.patch": "438e1c07947621810965df218fdf73178045c909711678e61df6ee2388ab8192",
+    "screening/expanded_patches/yamicache-expired-value-stabilize.patch": "2c38d64043cd0b1d2cb996848753a1a441868558f924fe462e9dd176b7000f24",
+    "screening/patches/._ljson-construction-reference.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/patches/._ljson-construction-stabilize-v2.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/patches/._ljson-construction-stabilize.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/patches/._ljson-empty-reference.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/patches/._ljson-empty-stabilize-v2.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/patches/._ljson-empty-stabilize.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/patches/._ljson-recorded-stabilize.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/patches/._observed-recorded-stabilize.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/patches/._parso-keyword-only-reference.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/patches/._parso-keyword-only-stabilize.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/patches/._parso-nonlocal-reference.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/patches/._parso-nonlocal-stabilize.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/patches/._parso-recorded-stabilize.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/patches/._python-fs-read-reference.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/patches/._python-fs-read-stabilize.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/patches/._python-fs-recorded-stabilize.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/patches/._python-fs-write-reference.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/patches/._python-fs-write-stabilize.patch": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/patches/ljson-construction-reference.patch": "485e03966123f732c2898743e18b6b6aee982e1afde3e8ba60823210c130318a",
+    "screening/patches/ljson-construction-stabilize-v2.patch": "f40db9930e98aeb403e90e39d1dd1d1f8f6b22604fd3801aa4f83e80f16000a0",
+    "screening/patches/ljson-construction-stabilize.patch": "71cf19b28cd9e8204c5203bd81218ffb5448551a68904ded098ea1b1f12d02d6",
+    "screening/patches/ljson-empty-reference.patch": "904b35e35a5223b05713fef06da755d67f2486735325bb1fe6601da20e4de3b5",
+    "screening/patches/ljson-empty-stabilize-v2.patch": "7583d1555e368bd89afd9e54229b03a2ac796f1a2b1aebcfdf35080ced537778",
+    "screening/patches/ljson-empty-stabilize.patch": "931b662363ae2ed8f7d0b07d250af3b8995e5e59e6a6b2f9dd93f09657325ce4",
+    "screening/patches/ljson-recorded-stabilize.patch": "71cf19b28cd9e8204c5203bd81218ffb5448551a68904ded098ea1b1f12d02d6",
+    "screening/patches/observed-recorded-stabilize.patch": "48b6b8171b7747e0851979fc92112370df03792d9380251842f90ea4f7b36ea2",
+    "screening/patches/parso-keyword-only-reference.patch": "0223cf4fb4d40266ede7bcec4d1918a34f15190e77cca23ae582969bba469f84",
+    "screening/patches/parso-keyword-only-stabilize.patch": "b7dc83e887ff54aebc5b48748494d3295c30aa5e04df0af88fc6b80f23fc9108",
+    "screening/patches/parso-nonlocal-reference.patch": "9b586e60455ab80ce961eef755540365c7292e3370ef978a073f37cdc9af2723",
+    "screening/patches/parso-nonlocal-stabilize.patch": "b7dc83e887ff54aebc5b48748494d3295c30aa5e04df0af88fc6b80f23fc9108",
+    "screening/patches/parso-recorded-stabilize.patch": "b7dc83e887ff54aebc5b48748494d3295c30aa5e04df0af88fc6b80f23fc9108",
+    "screening/patches/python-fs-read-reference.patch": "fbaf794b4307ea1e5cbe45331303b8a86e38035075a6107484faf4bc0f546371",
+    "screening/patches/python-fs-read-stabilize.patch": "52046de2b13fe3b9764217874d24be4c54b2d07e2339a07b47fb79827c413489",
+    "screening/patches/python-fs-recorded-stabilize.patch": "ace3f9f0eaa3c5816feea489bd7dc06d5364d074594a369b697d1797ebc297fc",
+    "screening/patches/python-fs-write-reference.patch": "d6d130b9dd663d235a852fde42ca5448ed474f9937d74e0c969086c847d00625",
+    "screening/patches/python-fs-write-stabilize.patch": "52046de2b13fe3b9764217874d24be4c54b2d07e2339a07b47fb79827c413489",
+    "screening/expanded_regressions/._engfmt-float-integer.py": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_regressions/._freezegun-stop-alias.py": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_regressions/._mdutils-long-link-v2.py": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_regressions/._mdutils-long-link.py": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_regressions/._mdutils-toc-punctuation.py": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_regressions/._parso-async-comprehension.py": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_regressions/._parso-class-comprehension.py": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_regressions/._parso-debug-conversion.py": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_regressions/._parso-encoding-cookie.py": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_regressions/._parso-fstring-expression.py": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_regressions/._parso-lambda-comprehension.py": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_regressions/._parso-line-endings.py": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_regressions/._parso-prerelease-version.py": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_regressions/._parso-starred-target.py": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_regressions/._parso-unicode-fstring.py": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_regressions/._yamicache-expired-value.py": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/expanded_regressions/engfmt-float-integer.py": "1cb74a2926986e3812e8fc41be4b8da586b12bf59af63b749011b86dc2c9d25c",
+    "screening/expanded_regressions/freezegun-stop-alias.py": "14395343cd1ee7ecf2c02dd9440749e8664a378e37a2bb4ac8964ccdf32ac4ff",
+    "screening/expanded_regressions/mdutils-long-link-v2.py": "1f4c7ad530e05868132ca990f75da03e87bcf7100ba4213b929fdcc11c655b5d",
+    "screening/expanded_regressions/mdutils-long-link.py": "3968b36f0de391663442117894af12696a3703e1732b411c25ce1d03e4106cf0",
+    "screening/expanded_regressions/mdutils-toc-punctuation.py": "6016a4c3fae0e8a9754e374245b94d4b867c51aa76f8c4962f069b011221ad3d",
+    "screening/expanded_regressions/parso-async-comprehension.py": "b9820a98164b05e87b58ddee9a3bb0c2bbbc4a21ed335eba85ec91a208d240c9",
+    "screening/expanded_regressions/parso-class-comprehension.py": "efccc75166b9eb2f9f1a330af354c88f15c9ce9a6b2815a85451b5faad9a1177",
+    "screening/expanded_regressions/parso-debug-conversion.py": "588a938ffef8c6dfbfef3134ccaf0109260d3358f0bcd28fa561b246fcafb0fe",
+    "screening/expanded_regressions/parso-encoding-cookie.py": "96256d99c0a6e5c1fea9a8812b0282917a91c2e60d969b9796220ea9e9954e2b",
+    "screening/expanded_regressions/parso-fstring-expression.py": "45fb18cb57009786bb92bd842a3144506b89baa199bc2423081ff4edd88caa0d",
+    "screening/expanded_regressions/parso-lambda-comprehension.py": "94dbe35d97d02193382d9391afd333ecbb95d5d284f46b39b7bcb9a4a1a6cbb1",
+    "screening/expanded_regressions/parso-line-endings.py": "e795a334a62ba23e7108cad58f6f79c77676c458330d3d312953e6ccf50b25a4",
+    "screening/expanded_regressions/parso-prerelease-version.py": "5d91fefdc22430e335ac200cf86ce4240772a7dc1a147989b792e5ac721ba989",
+    "screening/expanded_regressions/parso-starred-target.py": "facbb6e13058d7e9783f0ef3f93ed25c43b20c1724e63856752585a7cfa3b06b",
+    "screening/expanded_regressions/parso-unicode-fstring.py": "38d09af83fd11dbefe9d004e486f718f99721e9917f460dc248fa00e1ac14356",
+    "screening/expanded_regressions/yamicache-expired-value.py": "6096689ae90598943b91ede523b76c61a8989fdd9859a3bf1f54585913f8bd69",
+    "screening/regressions/._ljson-construction.py": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/regressions/._ljson-empty.py": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/regressions/._parso-keyword-only.py": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/regressions/._parso-nonlocal.py": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/regressions/._python-fs-read.py": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/regressions/._python-fs-write.py": "90b59a88ceafa28ba0e6e82f2748bb11a18969bc97b7f7b5081e5abfb1440a46",
+    "screening/regressions/ljson-construction.py": "0a7d82a8eb475941ad2b367f6220a1787a3fb125be57a218db75c16dd3085b8c",
+    "screening/regressions/ljson-empty.py": "4d1cc70e2b883555c24ed78be59954ce1ecff93e52d476782d4d5a021713daf3",
+    "screening/regressions/parso-keyword-only.py": "173b6e6f31d33f6bd89582c572151391065b39f5b5c689f106e58f0405b3d532",
+    "screening/regressions/parso-nonlocal.py": "51f7781ea58be5efbbe03f58fb8ab5527d7435a524d7393eec827048d20afc98",
+    "screening/regressions/python-fs-read.py": "18604db983a44d22a629011c0da77a8d5cbf03012308913e6114f187b892c0a5",
+    "screening/regressions/python-fs-write.py": "4ae2473d1e71a63b3142c5203443670e0bd0efe225f31e570c670df444d826d1"
+  },
+  "driver_sha256": "bb788f06aa6be39bcb23ed133011a4e8f0d1cc7fd1bbeca7614e35c51eaa4b95"
+}

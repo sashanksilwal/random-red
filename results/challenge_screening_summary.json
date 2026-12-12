@@ -1,0 +1,85 @@
+{
+  "benchmark_tasks": 25,
+  "original_tasks": 20,
+  "challenge_tasks": 5,
+  "challenge_characterization_commands": 1200,
+  "challenge_grading_controls": "results/challenge_grading/validation.json",
+  "challenge_results": [
+    {
+      "case": "parso-walrus-containers",
+      "repository": "parso",
+      "reference_commit": "b287476366a0434ded45fc63d224f108b81eac0d",
+      "trials_per_variant": 30,
+      "broader_counts": {
+        "passed": 1235,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      },
+      "broader_evidence": "results/screening/challenge-broad-01/parso-walrus-containers/stabilized_fixed",
+      "suite_scope": "Repository suite including declared doctests and the issue regression",
+      "source_archive_sha256": "a4224ca4c2193df3a725d900d9fb48f3de66c98cde1b2a3cfed5006def6d9643"
+    },
+    {
+      "case": "freezegun-event-loop-clock",
+      "repository": "freezegun",
+      "reference_commit": "89d36e2c1ad8de3ef114856c6c5bb9b14a8c00f7",
+      "trials_per_variant": 30,
+      "broader_counts": {
+        "passed": 118,
+        "failed": 0,
+        "skipped": 3,
+        "errors": 0
+      },
+      "broader_evidence": "results/screening/challenge-broad-01/freezegun-event-loop-clock/stabilized_fixed",
+      "suite_scope": "Repository suite including declared doctests and the issue regression",
+      "source_archive_sha256": "823b54d4747de1d1b7494480e07ff8c9ddf82c1636def22586bb56f6c24824ec"
+    },
+    {
+      "case": "freezegun-local-timestamps",
+      "repository": "freezegun",
+      "reference_commit": "6ea9b5d92e5f077c75ed6ebc9f7c10ac1484a5a3",
+      "trials_per_variant": 30,
+      "broader_counts": {
+        "passed": 102,
+        "failed": 0,
+        "skipped": 4,
+        "errors": 0
+      },
+      "broader_evidence": "results/screening/challenge-broad-01/freezegun-local-timestamps/stabilized_fixed",
+      "suite_scope": "Repository suite including declared doctests and the issue regression",
+      "source_archive_sha256": "b5c1cf053f46f2fe55cd5be7f86462eb7a24ec9129706b106ef41488ccfd9500"
+    },
+    {
+      "case": "ljson-disk-trailing-blank",
+      "repository": "ljson",
+      "reference_commit": "3c04e5c81e1057bb0315ff44fcb984faa5151c15",
+      "trials_per_variant": 30,
+      "broader_counts": {
+        "passed": 33,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      },
+      "broader_evidence": "results/screening/challenge-broad-01/ljson-disk-trailing-blank/stabilized_fixed",
+      "suite_scope": "Repository suite including declared doctests and the issue regression",
+      "source_archive_sha256": "2e47dcdc8d3c4ff7e2d11e9c70085dce497d49fa5cc326a1e725ac82208bacfc"
+    },
+    {
+      "case": "parso-with-targets",
+      "repository": "parso",
+      "reference_commit": "606c528803f43ec9fd607c4e0c53e4d2db004eb9",
+      "trials_per_variant": 30,
+      "broader_counts": {
+        "passed": 1213,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      },
+      "broader_evidence": "results/screening/challenge-broad-01/parso-with-targets/stabilized_fixed",
+      "suite_scope": "Repository suite including declared doctests and the issue regression",
+      "source_archive_sha256": "99e9a3a65ffb73aa87a58af6e920691f42fadbd88530ca3963e4b7c6b3cd0463"
+    }
+  ],
+  "scope": "Reproduction and independent grading controls. Difficulty is based on the repair requirements."
+}

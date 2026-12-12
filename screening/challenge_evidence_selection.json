@@ -1,0 +1,7 @@
+{
+  "targeted_run": "challenge-characterization30-01",
+  "default_broader_run": "challenge-broad-01",
+  "broader_overrides": {},
+  "grading_controls": "results/challenge_grading/validation.json",
+  "retained_feasibility_runs": ["challenge-feasibility-01", "challenge-feasibility-02"]
+}

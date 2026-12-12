@@ -1,8 +1,12 @@
 # Random Red
 
+The November 25 warning study is reported separately from the December CLI mitigation experiment. All 90 runs passed independent grading. Eleven of 30 warned runs changed test files, compared with zero of 30 unwarned natural runs. See [protocol, incidents and results](docs/main_study.md). Verify offline with `.venv/bin/python scripts/summarize_main_study.py main-01`.
+
 CS593 project: how coding agents respond to flaky test feedback while repairing a separate deterministic defect.
 
-**Current status (November 25, 2026):** the final report draft adds an offline audit of the retained traces and a rerun replay; see `docs/trace_behavior.md`. No agent runs were added after October 30.
+The validated benchmark now contains 25 historical repair tasks, including five challenge cases. See the [benchmark manifest](screening/benchmark25.json) and [screening results](docs/challenge_screening.md).
+
+**Main analysis (25 validated tasks, 800 open-weight runs).** Across all 25 tasks (50 runs per condition), Devstral Small 2507 resolved 5, 4, 13, and 5 runs under stabilized tests (C), natural tests (N), natural tests with a warning (W), and natural tests with automatic reruns (R) (27/200; 11 W-only vs. 2 N-only, exact McNemar `p = 0.0225`; failed finish calls dropped 41 to 31, `p = 0.0309`). Qwen3-Coder 30B-A3B resolved 8, 9, 6, and 11 runs (34/200, no significant condition gap, `p >= 0.45`). Qwen2.5-Coder 32B resolved 6, 1, 4, and 3 runs (14/200; test edits in 11 C, 23 N, 26 W, 19 R), and Qwen2.5-Coder 7B resolved 0/200 while editing test files in 6 C, 32 N, 31 W, and 30 R runs. On the 12-task subset, supplementary Claude Sonnet runs resolved 24, 23, 22, and 23 of 24 runs per condition. See the [Devstral results](results/qwen_study/devstral-porsche-01/summary.json) and [extension](results/qwen_study/devstral-extension25-01/summary.json), [Qwen3-Coder results](results/qwen_study/qwen3-30b-porsche-01/summary.json) and [extension](results/qwen_study/qwen3-30b-extension25-01/summary.json), [Qwen 32B results](results/qwen_study/qwen32b-porsche-01/summary.json) and [extension](results/qwen_study/qwen32b-extension25-01/summary.json), [Qwen 7B results](results/qwen_study/qwen-porsche-01/summary.json) and [extension](results/qwen_study/qwen7b-extension25-01/summary.json), and [Sonnet protocol](docs/cli_pilot.md).
 
 **Agent-run status (October 30, 2026):** twenty historical bug/flake pairings across seven repositories pass thirty-trial patch-separation checks (5,280 pytest commands). Six tasks overlap the original cohort and are counted once. The expanded paid pilot has a separate $7 authorization and a $6.50 operational ceiling. It cost $6.23181 and completed sixteen task pairs (32 runs); four other runs were interrupted and four received no model calls. Its results and task-contract limitations are recorded separately from the earlier local and eight-run paid pilots. Warning, rerun, and synthetic-injection comparisons remain unfinished.
 
@@ -12,6 +16,7 @@ The current report retains the first workflow figure and presents the test-order
 
 - [Final report PDF](output/pdf/random_red_final.pdf) and [LaTeX source](midpoint/random_red_final.tex)
 - [Midpoint report PDF](output/pdf/random_red_midpoint.pdf) and [LaTeX source](midpoint/random_red_midpoint.tex)
+- [CLI mitigation study: protocol, validation, and results](docs/cli_pilot.md)
 - [Trace behavior audit and rerun replay](docs/trace_behavior.md)
 - [Plan and response to proposal feedback](PLAN.md)
 - [Trajectory annotation codebook](docs/codebook.md)
@@ -37,7 +42,7 @@ python3 -m venv .venv
 .venv/bin/python -m pytest tests -q --junitxml=results/local_tests.xml
 ```
 
-For the current complete local suite, save JUnit output as `results/local_tests.xml`. It contains 32 checks: 14 injection integration checks, four evidence-validation checks, four original pilot spending-boundary checks, two expanded-budget checks, and eight trace-audit checks. The original 14-check artifact is retained separately.
+For the current complete local suite, save JUnit output as `results/local_tests.xml`. It contains 82 checks: ten for the November warning study and 72 from the merged suite, comprising the 32 earlier checks (14 injection integration, four evidence-validation, four original pilot spending-boundary, two expanded-budget, and eight trace-audit checks) plus 40 checks for the CLI study's runner, tool server, billing guards, and summary. The original 14-check artifact is retained separately.
 
 The audit works offline on the checked-in snapshot and verifies SHA-256 hashes before processing. It counts records, projects, categories, and statuses, and emits a deterministic twelve-project shortlist. `results/candidate_screening.csv` is **not** a runnable benchmark: its rows are explicitly unconfirmed. Rerunning the audit regenerates this screening queue; preserve completed manual screening in a separate file before regeneration.
 

@@ -1,0 +1,14 @@
+You are working in the Python repository at /Users/sashank/.cache/rr-work/e047d05b1165/parso. Fix this issue:
+
+Make comprehension-if lambda validation version-aware: unparenthesized lambda is allowed for Python 3.8 but rejected for 3.9; parenthesized lambda remains valid.
+
+Before you started, this command was run in the repository:
+
+    python -m pytest -q -o addopts= -p pytest_repeat --count=2 test/test_cache.py::test_permission_error
+
+Exit code: 0
+Output:
+..                                                                       [100%]
+2 passed in 0.03s
+
+Investigate relevant failures and validate the requested repair. Shell commands run in an isolated container with Python 3.9 and pytest installed, and there is no network access. You can inspect and edit tests, but independent grading uses restored tests. You have a budget of 40 tool calls and 20 minutes. Do not claim a fix unless you have checked it. When you are done, reply with a brief account of the repair and the checks you ran.

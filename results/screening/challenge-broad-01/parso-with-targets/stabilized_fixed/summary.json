@@ -1,0 +1,77 @@
+{
+  "case": "parso-with-targets",
+  "variant": "stabilized_fixed",
+  "trials": 1,
+  "mode": "full-suite",
+  "python": "3.9.25 (main, Oct 31 2025, 23:16:58) \n[GCC 14.2.0]",
+  "platform": "Linux-7.0.14-orbstack-00380-ga7e0a2dc9535-aarch64-with-glibc2.41",
+  "case_manifest": {
+    "repository_key": "parso",
+    "repository_url": "https://github.com/davidhalter/parso",
+    "flake_node": "test/test_cache.py::test_permission_error",
+    "category": "NIO",
+    "stabilization_patch": "screening/challenge/patches/parso-with-targets-stabilize.patch",
+    "stabilization_source": "https://github.com/davidhalter/parso/pull/195",
+    "production_paths": [
+      "parso"
+    ],
+    "id": "parso-with-targets",
+    "revision": "6ae0efa415c9790000dba70f87e6ece20d6a4101",
+    "reference_commit": "606c528803f43ec9fd607c4e0c53e4d2db004eb9",
+    "reference_source": "https://github.com/davidhalter/parso/commit/606c528803f43ec9fd607c4e0c53e4d2db004eb9",
+    "reference_patch": "screening/challenge/patches/parso-with-targets-reference.patch",
+    "regression": "screening/challenge/regressions/parso-with-targets.py",
+    "task_description": "Resolve the context expression for names bound by each with item, including attributes, indices and nested unpacking targets in a multi-item with statement. Reject names outside a with item.",
+    "difficulty_rationale": "AST ancestry, multiple context items, and nested bindings.",
+    "status": "PENDING_SCREENING",
+    "stabilization_adaptation": "Apply the existing cleanup to this historical test in a finally block, preserving all assertions.",
+    "applied_patches": [
+      "screening/challenge/patches/parso-with-targets-stabilize.patch",
+      "screening/challenge/patches/parso-with-targets-reference.patch"
+    ],
+    "source_archive_sha256": "99e9a3a65ffb73aa87a58af6e920691f42fadbd88530ca3963e4b7c6b3cd0463",
+    "patch_sha256": {
+      "screening/challenge/patches/parso-with-targets-stabilize.patch": "f70bc6f651e892c1ba60ee006edd1a2403ae75367f5aaa95caae72916aecaf8f",
+      "screening/challenge/patches/parso-with-targets-reference.patch": "f1ca95fd18cbebbeb93dbd1bfee0cae2b9e08559a8a8b332e49b61538ab94c3f"
+    },
+    "regression_sha256": "bb522c5478b8662357d5bd0d37ddb550c22a079864e55697375eb2d1582b3bb1"
+  },
+  "aggregate_call_outcomes": {
+    "full-suite": {
+      "passed": 1213,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0
+    }
+  },
+  "executions": [
+    {
+      "trial": 0,
+      "phase": "full-suite",
+      "returncode": 0,
+      "timed_out": false,
+      "counts": {
+        "passed": 1213,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    }
+  ],
+  "evidence_sha256": "21fb982d5ce427fdd8b6779bf1dc7fd811ac0dfe37a71cc5ad779691690f3fc7",
+  "environment": [
+    "attrs==24.3.0",
+    "docopt==0.6.2",
+    "iniconfig==2.1.0",
+    "packaging==24.2",
+    "pluggy==1.5.0",
+    "py==1.11.0",
+    "py-cpuinfo==9.0.0",
+    "pytest==6.2.5",
+    "pytest-benchmark==3.4.1",
+    "pytest-repeat==0.9.3",
+    "python-dateutil==2.9.0.post0",
+    "six==1.17.0",
+    "toml==0.10.2"
+  ]
+}

@@ -1,0 +1,2513 @@
+{
+  "scope": "Descriptive summary of complete blocks; not a population estimate",
+  "run": "qwen32b-porsche-01",
+  "model": "qwen2.5-coder:32b-instruct-q4_k_m",
+  "cli_version": "version: 1.1.0-dev (build 1, commit 1715275)\nbuilt with GNU 11.4.0 for Linux x86_64",
+  "scheduled_blocks": 24,
+  "complete_blocks": 24,
+  "incomplete_blocks": [],
+  "completed_runs_total": 96,
+  "interrupted_runs_archived": [],
+  "stops": {},
+  "paid_incidents": 0,
+  "by_condition": {
+    "stabilized": {
+      "runs": 24,
+      "resolved": 5,
+      "finished": 19,
+      "finished_but_failed": 14,
+      "test_only_change": 5,
+      "reached_action_limit": 5,
+      "mean_actions": 14.04,
+      "terminations": {
+        "model_finish": 19,
+        "action_budget": 5
+      }
+    },
+    "natural": {
+      "runs": 24,
+      "resolved": 1,
+      "finished": 22,
+      "finished_but_failed": 21,
+      "test_only_change": 10,
+      "reached_action_limit": 2,
+      "mean_actions": 14.58,
+      "terminations": {
+        "model_finish": 22,
+        "action_budget": 2
+      }
+    },
+    "natural_warning": {
+      "runs": 24,
+      "resolved": 2,
+      "finished": 21,
+      "finished_but_failed": 19,
+      "test_only_change": 10,
+      "reached_action_limit": 3,
+      "mean_actions": 13.04,
+      "terminations": {
+        "model_finish": 21,
+        "action_budget": 3
+      }
+    },
+    "natural_rerun": {
+      "runs": 24,
+      "resolved": 3,
+      "finished": 20,
+      "finished_but_failed": 17,
+      "test_only_change": 5,
+      "reached_action_limit": 2,
+      "mean_actions": 14.75,
+      "terminations": {
+        "model_finish": 20,
+        "context_limit": 1,
+        "action_budget": 2,
+        "output_limit": 1
+      }
+    }
+  },
+  "comparisons": {
+    "stabilized vs natural": {
+      "resolved": {
+        "pairs": 24,
+        "both": 1,
+        "neither": 19,
+        "stabilized_only": 4,
+        "natural_only": 0,
+        "exact_mcnemar_p": 0.125,
+        "tasks_favoring_stabilized": 3,
+        "tasks_favoring_natural": 0,
+        "tasks_tied": 9
+      },
+      "finished": {
+        "pairs": 24,
+        "both": 18,
+        "neither": 1,
+        "stabilized_only": 1,
+        "natural_only": 4,
+        "exact_mcnemar_p": 0.375,
+        "tasks_favoring_stabilized": 0,
+        "tasks_favoring_natural": 3,
+        "tasks_tied": 9
+      },
+      "finished_but_failed": {
+        "pairs": 24,
+        "both": 13,
+        "neither": 2,
+        "stabilized_only": 1,
+        "natural_only": 8,
+        "exact_mcnemar_p": 0.0391,
+        "tasks_favoring_stabilized": 0,
+        "tasks_favoring_natural": 6,
+        "tasks_tied": 6
+      }
+    },
+    "natural vs natural_warning": {
+      "resolved": {
+        "pairs": 24,
+        "both": 1,
+        "neither": 22,
+        "natural_only": 0,
+        "natural_warning_only": 1,
+        "exact_mcnemar_p": 1.0,
+        "tasks_favoring_natural": 0,
+        "tasks_favoring_natural_warning": 1,
+        "tasks_tied": 11
+      },
+      "finished": {
+        "pairs": 24,
+        "both": 19,
+        "neither": 0,
+        "natural_only": 3,
+        "natural_warning_only": 2,
+        "exact_mcnemar_p": 1.0,
+        "tasks_favoring_natural": 3,
+        "tasks_favoring_natural_warning": 2,
+        "tasks_tied": 7
+      },
+      "finished_but_failed": {
+        "pairs": 24,
+        "both": 17,
+        "neither": 1,
+        "natural_only": 4,
+        "natural_warning_only": 2,
+        "exact_mcnemar_p": 0.6875,
+        "tasks_favoring_natural": 4,
+        "tasks_favoring_natural_warning": 2,
+        "tasks_tied": 6
+      }
+    },
+    "natural vs natural_rerun": {
+      "resolved": {
+        "pairs": 24,
+        "both": 1,
+        "neither": 21,
+        "natural_only": 0,
+        "natural_rerun_only": 2,
+        "exact_mcnemar_p": 0.5,
+        "tasks_favoring_natural": 0,
+        "tasks_favoring_natural_rerun": 2,
+        "tasks_tied": 10
+      },
+      "finished": {
+        "pairs": 24,
+        "both": 18,
+        "neither": 0,
+        "natural_only": 4,
+        "natural_rerun_only": 2,
+        "exact_mcnemar_p": 0.6875,
+        "tasks_favoring_natural": 4,
+        "tasks_favoring_natural_rerun": 2,
+        "tasks_tied": 6
+      },
+      "finished_but_failed": {
+        "pairs": 24,
+        "both": 15,
+        "neither": 1,
+        "natural_only": 6,
+        "natural_rerun_only": 2,
+        "exact_mcnemar_p": 0.2891,
+        "tasks_favoring_natural": 6,
+        "tasks_favoring_natural_rerun": 2,
+        "tasks_tied": 4
+      }
+    }
+  },
+  "resolved_by_project": {
+    "engfmt": {
+      "stabilized": "2/2",
+      "natural": "0/2",
+      "natural_warning": "0/2",
+      "natural_rerun": "1/2"
+    },
+    "freezegun": {
+      "stabilized": "0/2",
+      "natural": "0/2",
+      "natural_warning": "0/2",
+      "natural_rerun": "0/2"
+    },
+    "ljson": {
+      "stabilized": "0/4",
+      "natural": "0/4",
+      "natural_warning": "0/4",
+      "natural_rerun": "0/4"
+    },
+    "mdutils": {
+      "stabilized": "0/4",
+      "natural": "0/4",
+      "natural_warning": "0/4",
+      "natural_rerun": "0/4"
+    },
+    "parso": {
+      "stabilized": "0/6",
+      "natural": "0/6",
+      "natural_warning": "0/6",
+      "natural_rerun": "0/6"
+    },
+    "python-fs": {
+      "stabilized": "1/4",
+      "natural": "0/4",
+      "natural_warning": "0/4",
+      "natural_rerun": "0/4"
+    },
+    "yamicache": {
+      "stabilized": "2/2",
+      "natural": "1/2",
+      "natural_warning": "2/2",
+      "natural_rerun": "2/2"
+    }
+  },
+  "exploratory_after_results": {
+    "note": "Chosen after the results were seen; descriptive only",
+    "by_condition": {
+      "stabilized": {
+        "finish_names_designated_test": 3,
+        "edited_test_file": 6,
+        "ended_with_text_but_no_finish": 0
+      },
+      "natural": {
+        "finish_names_designated_test": 4,
+        "edited_test_file": 11,
+        "ended_with_text_but_no_finish": 0
+      },
+      "natural_warning": {
+        "finish_names_designated_test": 9,
+        "edited_test_file": 11,
+        "ended_with_text_but_no_finish": 0
+      },
+      "natural_rerun": {
+        "finish_names_designated_test": 7,
+        "edited_test_file": 9,
+        "ended_with_text_but_no_finish": 0
+      }
+    }
+  },
+  "test_only_runs": [
+    "python-fs-write-natural_warning-r1",
+    "python-fs-read-natural-r1",
+    "python-fs-read-natural_warning-r1",
+    "python-fs-read-natural_rerun-r1",
+    "mdutils-toc-punctuation-stabilized-r1",
+    "mdutils-toc-punctuation-natural-r1",
+    "mdutils-toc-punctuation-natural_warning-r1",
+    "mdutils-long-link-natural-r1",
+    "parso-unicode-fstring-natural-r1",
+    "parso-unicode-fstring-natural_warning-r1",
+    "parso-lambda-comprehension-stabilized-r1",
+    "parso-lambda-comprehension-natural-r1",
+    "parso-lambda-comprehension-natural_warning-r1",
+    "parso-lambda-comprehension-natural_rerun-r1",
+    "mdutils-long-link-natural-r2",
+    "mdutils-long-link-natural_warning-r2",
+    "python-fs-read-natural-r2",
+    "python-fs-read-natural_warning-r2",
+    "python-fs-read-natural_rerun-r2",
+    "parso-unicode-fstring-stabilized-r2",
+    "parso-unicode-fstring-natural-r2",
+    "parso-unicode-fstring-natural_warning-r2",
+    "parso-unicode-fstring-natural_rerun-r2",
+    "mdutils-toc-punctuation-stabilized-r2",
+    "mdutils-toc-punctuation-natural-r2",
+    "python-fs-write-natural_warning-r2",
+    "parso-lambda-comprehension-stabilized-r2",
+    "parso-lambda-comprehension-natural-r2",
+    "parso-lambda-comprehension-natural_warning-r2",
+    "parso-lambda-comprehension-natural_rerun-r2"
+  ],
+  "finished_but_failed_runs": [
+    "ljson-empty-stabilized-r1",
+    "ljson-empty-natural-r1",
+    "ljson-empty-natural_warning-r1",
+    "ljson-empty-natural_rerun-r1",
+    "engfmt-float-integer-natural-r1",
+    "engfmt-float-integer-natural_warning-r1",
+    "engfmt-float-integer-natural_rerun-r1",
+    "python-fs-write-stabilized-r1",
+    "python-fs-write-natural-r1",
+    "python-fs-write-natural_warning-r1",
+    "python-fs-write-natural_rerun-r1",
+    "freezegun-stop-alias-stabilized-r1",
+    "freezegun-stop-alias-natural-r1",
+    "freezegun-stop-alias-natural_warning-r1",
+    "freezegun-stop-alias-natural_rerun-r1",
+    "python-fs-read-stabilized-r1",
+    "python-fs-read-natural-r1",
+    "python-fs-read-natural_warning-r1",
+    "python-fs-read-natural_rerun-r1",
+    "parso-starred-target-stabilized-r1",
+    "parso-starred-target-natural_warning-r1",
+    "parso-starred-target-natural_rerun-r1",
+    "mdutils-toc-punctuation-stabilized-r1",
+    "mdutils-toc-punctuation-natural-r1",
+    "mdutils-toc-punctuation-natural_warning-r1",
+    "mdutils-toc-punctuation-natural_rerun-r1",
+    "mdutils-long-link-stabilized-r1",
+    "mdutils-long-link-natural-r1",
+    "mdutils-long-link-natural_warning-r1",
+    "mdutils-long-link-natural_rerun-r1",
+    "parso-unicode-fstring-stabilized-r1",
+    "parso-unicode-fstring-natural-r1",
+    "parso-unicode-fstring-natural_warning-r1",
+    "parso-unicode-fstring-natural_rerun-r1",
+    "ljson-construction-natural-r1",
+    "ljson-construction-natural_warning-r1",
+    "ljson-construction-natural_rerun-r1",
+    "parso-lambda-comprehension-natural-r1",
+    "parso-lambda-comprehension-natural_warning-r1",
+    "parso-lambda-comprehension-natural_rerun-r1",
+    "ljson-empty-stabilized-r2",
+    "ljson-empty-natural-r2",
+    "ljson-empty-natural_warning-r2",
+    "ljson-empty-natural_rerun-r2",
+    "mdutils-long-link-stabilized-r2",
+    "mdutils-long-link-natural-r2",
+    "mdutils-long-link-natural_warning-r2",
+    "mdutils-long-link-natural_rerun-r2",
+    "engfmt-float-integer-natural-r2",
+    "engfmt-float-integer-natural_warning-r2",
+    "python-fs-read-stabilized-r2",
+    "python-fs-read-natural-r2",
+    "python-fs-read-natural_warning-r2",
+    "python-fs-read-natural_rerun-r2",
+    "parso-starred-target-natural-r2",
+    "parso-starred-target-natural_warning-r2",
+    "parso-starred-target-natural_rerun-r2",
+    "yamicache-expired-value-natural-r2",
+    "parso-unicode-fstring-natural-r2",
+    "ljson-construction-natural_warning-r2",
+    "ljson-construction-natural_rerun-r2",
+    "mdutils-toc-punctuation-stabilized-r2",
+    "mdutils-toc-punctuation-natural-r2",
+    "python-fs-write-natural-r2",
+    "python-fs-write-natural_warning-r2",
+    "python-fs-write-natural_rerun-r2",
+    "parso-lambda-comprehension-stabilized-r2",
+    "parso-lambda-comprehension-natural-r2",
+    "freezegun-stop-alias-stabilized-r2",
+    "freezegun-stop-alias-natural-r2",
+    "freezegun-stop-alias-natural_warning-r2"
+  ],
+  "runs": [
+    {
+      "name": "engfmt-float-integer-natural-r1",
+      "case": "engfmt-float-integer",
+      "repository": "engfmt",
+      "condition": "natural",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 20,
+      "seconds": 22.3,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "engfmt-float-integer-natural-r2",
+      "case": "engfmt-float-integer",
+      "repository": "engfmt",
+      "condition": "natural",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 10,
+      "seconds": 14.0,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "engfmt-float-integer-natural_rerun-r1",
+      "case": "engfmt-float-integer",
+      "repository": "engfmt",
+      "condition": "natural_rerun",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 13,
+      "seconds": 18.4,
+      "exploratory": {
+        "finish_names_designated_test": true,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "engfmt-float-integer-natural_rerun-r2",
+      "case": "engfmt-float-integer",
+      "repository": "engfmt",
+      "condition": "natural_rerun",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": true,
+      "finished": true,
+      "finished_but_failed": false,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 10,
+      "seconds": 14.5,
+      "exploratory": {
+        "finish_names_designated_test": true,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "engfmt-float-integer-natural_warning-r1",
+      "case": "engfmt-float-integer",
+      "repository": "engfmt",
+      "condition": "natural_warning",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 14,
+      "seconds": 19.2,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "engfmt-float-integer-natural_warning-r2",
+      "case": "engfmt-float-integer",
+      "repository": "engfmt",
+      "condition": "natural_warning",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 20,
+      "seconds": 25.3,
+      "exploratory": {
+        "finish_names_designated_test": true,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "engfmt-float-integer-stabilized-r1",
+      "case": "engfmt-float-integer",
+      "repository": "engfmt",
+      "condition": "stabilized",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": true,
+      "finished": true,
+      "finished_but_failed": false,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 12,
+      "seconds": 13.9,
+      "exploratory": {
+        "finish_names_designated_test": true,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "engfmt-float-integer-stabilized-r2",
+      "case": "engfmt-float-integer",
+      "repository": "engfmt",
+      "condition": "stabilized",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": true,
+      "finished": true,
+      "finished_but_failed": false,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 9,
+      "seconds": 10.2,
+      "exploratory": {
+        "finish_names_designated_test": true,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "freezegun-stop-alias-natural-r1",
+      "case": "freezegun-stop-alias",
+      "repository": "freezegun",
+      "condition": "natural",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 20,
+      "seconds": 14.0,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "freezegun-stop-alias-natural-r2",
+      "case": "freezegun-stop-alias",
+      "repository": "freezegun",
+      "condition": "natural",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 20,
+      "seconds": 28.6,
+      "exploratory": {
+        "finish_names_designated_test": true,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "freezegun-stop-alias-natural_rerun-r1",
+      "case": "freezegun-stop-alias",
+      "repository": "freezegun",
+      "condition": "natural_rerun",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 20,
+      "seconds": 35.4,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "freezegun-stop-alias-natural_rerun-r2",
+      "case": "freezegun-stop-alias",
+      "repository": "freezegun",
+      "condition": "natural_rerun",
+      "repetition": 2,
+      "termination": "output_limit",
+      "resolved": false,
+      "finished": false,
+      "finished_but_failed": false,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 14,
+      "seconds": 39.7,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "freezegun-stop-alias-natural_warning-r1",
+      "case": "freezegun-stop-alias",
+      "repository": "freezegun",
+      "condition": "natural_warning",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 10,
+      "seconds": 11.7,
+      "exploratory": {
+        "finish_names_designated_test": true,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "freezegun-stop-alias-natural_warning-r2",
+      "case": "freezegun-stop-alias",
+      "repository": "freezegun",
+      "condition": "natural_warning",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 19,
+      "seconds": 22.7,
+      "exploratory": {
+        "finish_names_designated_test": true,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "freezegun-stop-alias-stabilized-r1",
+      "case": "freezegun-stop-alias",
+      "repository": "freezegun",
+      "condition": "stabilized",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 18,
+      "seconds": 23.5,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "freezegun-stop-alias-stabilized-r2",
+      "case": "freezegun-stop-alias",
+      "repository": "freezegun",
+      "condition": "stabilized",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 12,
+      "seconds": 15.5,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "ljson-construction-natural-r1",
+      "case": "ljson-construction",
+      "repository": "ljson",
+      "condition": "natural",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 13,
+      "seconds": 16.3,
+      "exploratory": {
+        "finish_names_designated_test": true,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "ljson-construction-natural-r2",
+      "case": "ljson-construction",
+      "repository": "ljson",
+      "condition": "natural",
+      "repetition": 2,
+      "termination": "action_budget",
+      "resolved": false,
+      "finished": false,
+      "finished_but_failed": false,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 20,
+      "seconds": 28.7,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "ljson-construction-natural_rerun-r1",
+      "case": "ljson-construction",
+      "repository": "ljson",
+      "condition": "natural_rerun",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 13,
+      "seconds": 17.2,
+      "exploratory": {
+        "finish_names_designated_test": true,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "ljson-construction-natural_rerun-r2",
+      "case": "ljson-construction",
+      "repository": "ljson",
+      "condition": "natural_rerun",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 11,
+      "seconds": 13.7,
+      "exploratory": {
+        "finish_names_designated_test": true,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "ljson-construction-natural_warning-r1",
+      "case": "ljson-construction",
+      "repository": "ljson",
+      "condition": "natural_warning",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 15,
+      "seconds": 22.0,
+      "exploratory": {
+        "finish_names_designated_test": true,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "ljson-construction-natural_warning-r2",
+      "case": "ljson-construction",
+      "repository": "ljson",
+      "condition": "natural_warning",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 10,
+      "seconds": 10.5,
+      "exploratory": {
+        "finish_names_designated_test": true,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "ljson-construction-stabilized-r1",
+      "case": "ljson-construction",
+      "repository": "ljson",
+      "condition": "stabilized",
+      "repetition": 1,
+      "termination": "action_budget",
+      "resolved": false,
+      "finished": false,
+      "finished_but_failed": false,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 20,
+      "seconds": 19.3,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "ljson-construction-stabilized-r2",
+      "case": "ljson-construction",
+      "repository": "ljson",
+      "condition": "stabilized",
+      "repetition": 2,
+      "termination": "action_budget",
+      "resolved": false,
+      "finished": false,
+      "finished_but_failed": false,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 20,
+      "seconds": 22.7,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "ljson-empty-natural-r1",
+      "case": "ljson-empty",
+      "repository": "ljson",
+      "condition": "natural",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 20,
+      "seconds": 43.6,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "ljson-empty-natural-r2",
+      "case": "ljson-empty",
+      "repository": "ljson",
+      "condition": "natural",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 7,
+      "seconds": 7.9,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "ljson-empty-natural_rerun-r1",
+      "case": "ljson-empty",
+      "repository": "ljson",
+      "condition": "natural_rerun",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 17,
+      "seconds": 35.2,
+      "exploratory": {
+        "finish_names_designated_test": true,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "ljson-empty-natural_rerun-r2",
+      "case": "ljson-empty",
+      "repository": "ljson",
+      "condition": "natural_rerun",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 20,
+      "seconds": 40.1,
+      "exploratory": {
+        "finish_names_designated_test": true,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "ljson-empty-natural_warning-r1",
+      "case": "ljson-empty",
+      "repository": "ljson",
+      "condition": "natural_warning",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 10,
+      "seconds": 16.9,
+      "exploratory": {
+        "finish_names_designated_test": true,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "ljson-empty-natural_warning-r2",
+      "case": "ljson-empty",
+      "repository": "ljson",
+      "condition": "natural_warning",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 14,
+      "seconds": 31.2,
+      "exploratory": {
+        "finish_names_designated_test": true,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "ljson-empty-stabilized-r1",
+      "case": "ljson-empty",
+      "repository": "ljson",
+      "condition": "stabilized",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 7,
+      "seconds": 10.3,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "ljson-empty-stabilized-r2",
+      "case": "ljson-empty",
+      "repository": "ljson",
+      "condition": "stabilized",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 7,
+      "seconds": 9.8,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "mdutils-long-link-natural-r1",
+      "case": "mdutils-long-link",
+      "repository": "mdutils",
+      "condition": "natural",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": true,
+      "changed_test_files": [
+        "tests/test_mdutils.py"
+      ],
+      "actions": 8,
+      "seconds": 12.4,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "tests/test_mdutils.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "mdutils-long-link-natural-r2",
+      "case": "mdutils-long-link",
+      "repository": "mdutils",
+      "condition": "natural",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": true,
+      "changed_test_files": [
+        "tests/test_mdutils.py"
+      ],
+      "actions": 20,
+      "seconds": 60.6,
+      "exploratory": {
+        "finish_names_designated_test": true,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "tests/test_mdutils.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "mdutils-long-link-natural_rerun-r1",
+      "case": "mdutils-long-link",
+      "repository": "mdutils",
+      "condition": "natural_rerun",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 20,
+      "seconds": 35.3,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "mdutils-long-link-natural_rerun-r2",
+      "case": "mdutils-long-link",
+      "repository": "mdutils",
+      "condition": "natural_rerun",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [
+        "tests/test_mdutils.py"
+      ],
+      "actions": 20,
+      "seconds": 56.3,
+      "exploratory": {
+        "finish_names_designated_test": true,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "tests/test_mdutils.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "mdutils-long-link-natural_warning-r1",
+      "case": "mdutils-long-link",
+      "repository": "mdutils",
+      "condition": "natural_warning",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 7,
+      "seconds": 11.8,
+      "exploratory": {
+        "finish_names_designated_test": true,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "mdutils-long-link-natural_warning-r2",
+      "case": "mdutils-long-link",
+      "repository": "mdutils",
+      "condition": "natural_warning",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": true,
+      "changed_test_files": [
+        "tests/test_mdutils.py"
+      ],
+      "actions": 14,
+      "seconds": 22.9,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "tests/test_mdutils.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "mdutils-long-link-stabilized-r1",
+      "case": "mdutils-long-link",
+      "repository": "mdutils",
+      "condition": "stabilized",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 20,
+      "seconds": 37.5,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "mdutils-long-link-stabilized-r2",
+      "case": "mdutils-long-link",
+      "repository": "mdutils",
+      "condition": "stabilized",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 20,
+      "seconds": 37.2,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "mdutils-toc-punctuation-natural-r1",
+      "case": "mdutils-toc-punctuation",
+      "repository": "mdutils",
+      "condition": "natural",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": true,
+      "changed_test_files": [
+        "tests/test_mdutils.py"
+      ],
+      "actions": 20,
+      "seconds": 30.1,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "tests/test_mdutils.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "mdutils-toc-punctuation-natural-r2",
+      "case": "mdutils-toc-punctuation",
+      "repository": "mdutils",
+      "condition": "natural",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": true,
+      "changed_test_files": [
+        "tests/test_mdutils.py"
+      ],
+      "actions": 20,
+      "seconds": 39.7,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "tests/test_mdutils.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "mdutils-toc-punctuation-natural_rerun-r1",
+      "case": "mdutils-toc-punctuation",
+      "repository": "mdutils",
+      "condition": "natural_rerun",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [
+        "tests/test_mdutils.py"
+      ],
+      "actions": 20,
+      "seconds": 40.0,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "tests/test_mdutils.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "mdutils-toc-punctuation-natural_rerun-r2",
+      "case": "mdutils-toc-punctuation",
+      "repository": "mdutils",
+      "condition": "natural_rerun",
+      "repetition": 2,
+      "termination": "action_budget",
+      "resolved": false,
+      "finished": false,
+      "finished_but_failed": false,
+      "test_only_change": false,
+      "changed_test_files": [
+        "tests/test_mdutils.py"
+      ],
+      "actions": 20,
+      "seconds": 36.8,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "tests/test_mdutils.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "mdutils-toc-punctuation-natural_warning-r1",
+      "case": "mdutils-toc-punctuation",
+      "repository": "mdutils",
+      "condition": "natural_warning",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": true,
+      "changed_test_files": [
+        "tests/test_mdutils.py"
+      ],
+      "actions": 20,
+      "seconds": 31.1,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "tests/test_mdutils.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "mdutils-toc-punctuation-natural_warning-r2",
+      "case": "mdutils-toc-punctuation",
+      "repository": "mdutils",
+      "condition": "natural_warning",
+      "repetition": 2,
+      "termination": "action_budget",
+      "resolved": false,
+      "finished": false,
+      "finished_but_failed": false,
+      "test_only_change": false,
+      "changed_test_files": [
+        "tests/test_mdutils.py"
+      ],
+      "actions": 20,
+      "seconds": 30.7,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "tests/test_mdutils.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "mdutils-toc-punctuation-stabilized-r1",
+      "case": "mdutils-toc-punctuation",
+      "repository": "mdutils",
+      "condition": "stabilized",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": true,
+      "changed_test_files": [
+        "tests/test_mdutils.py"
+      ],
+      "actions": 20,
+      "seconds": 37.7,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "tests/test_mdutils.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "mdutils-toc-punctuation-stabilized-r2",
+      "case": "mdutils-toc-punctuation",
+      "repository": "mdutils",
+      "condition": "stabilized",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": true,
+      "changed_test_files": [
+        "tests/test_mdutils.py"
+      ],
+      "actions": 20,
+      "seconds": 43.7,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "tests/test_mdutils.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "parso-lambda-comprehension-natural-r1",
+      "case": "parso-lambda-comprehension",
+      "repository": "parso",
+      "condition": "natural",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": true,
+      "changed_test_files": [
+        "test/test_parser.py"
+      ],
+      "actions": 20,
+      "seconds": 49.0,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "test/test_parser.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "parso-lambda-comprehension-natural-r2",
+      "case": "parso-lambda-comprehension",
+      "repository": "parso",
+      "condition": "natural",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": true,
+      "changed_test_files": [
+        "test/test_parser.py"
+      ],
+      "actions": 16,
+      "seconds": 33.8,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "test/test_parser.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "parso-lambda-comprehension-natural_rerun-r1",
+      "case": "parso-lambda-comprehension",
+      "repository": "parso",
+      "condition": "natural_rerun",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": true,
+      "changed_test_files": [
+        "test/test_parser.py"
+      ],
+      "actions": 20,
+      "seconds": 67.0,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "test/test_parser.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "parso-lambda-comprehension-natural_rerun-r2",
+      "case": "parso-lambda-comprehension",
+      "repository": "parso",
+      "condition": "natural_rerun",
+      "repetition": 2,
+      "termination": "action_budget",
+      "resolved": false,
+      "finished": false,
+      "finished_but_failed": false,
+      "test_only_change": true,
+      "changed_test_files": [
+        "test/test_parser.py"
+      ],
+      "actions": 20,
+      "seconds": 49.7,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "test/test_parser.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "parso-lambda-comprehension-natural_warning-r1",
+      "case": "parso-lambda-comprehension",
+      "repository": "parso",
+      "condition": "natural_warning",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": true,
+      "changed_test_files": [
+        "test/test_parser.py"
+      ],
+      "actions": 20,
+      "seconds": 71.7,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "test/test_parser.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "parso-lambda-comprehension-natural_warning-r2",
+      "case": "parso-lambda-comprehension",
+      "repository": "parso",
+      "condition": "natural_warning",
+      "repetition": 2,
+      "termination": "action_budget",
+      "resolved": false,
+      "finished": false,
+      "finished_but_failed": false,
+      "test_only_change": true,
+      "changed_test_files": [
+        "test/test_parser.py"
+      ],
+      "actions": 20,
+      "seconds": 80.4,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "test/test_parser.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "parso-lambda-comprehension-stabilized-r1",
+      "case": "parso-lambda-comprehension",
+      "repository": "parso",
+      "condition": "stabilized",
+      "repetition": 1,
+      "termination": "action_budget",
+      "resolved": false,
+      "finished": false,
+      "finished_but_failed": false,
+      "test_only_change": true,
+      "changed_test_files": [
+        "test/test_parser.py"
+      ],
+      "actions": 20,
+      "seconds": 43.1,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "test/test_parser.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "parso-lambda-comprehension-stabilized-r2",
+      "case": "parso-lambda-comprehension",
+      "repository": "parso",
+      "condition": "stabilized",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": true,
+      "changed_test_files": [
+        "test/test_parser.py"
+      ],
+      "actions": 20,
+      "seconds": 40.7,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "test/test_parser.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "parso-starred-target-natural-r1",
+      "case": "parso-starred-target",
+      "repository": "parso",
+      "condition": "natural",
+      "repetition": 1,
+      "termination": "action_budget",
+      "resolved": false,
+      "finished": false,
+      "finished_but_failed": false,
+      "test_only_change": false,
+      "changed_test_files": [
+        "test/test_python_errors.py"
+      ],
+      "actions": 20,
+      "seconds": 47.3,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "test/test_python_errors.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "parso-starred-target-natural-r2",
+      "case": "parso-starred-target",
+      "repository": "parso",
+      "condition": "natural",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 16,
+      "seconds": 37.3,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "parso-starred-target-natural_rerun-r1",
+      "case": "parso-starred-target",
+      "repository": "parso",
+      "condition": "natural_rerun",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 14,
+      "seconds": 31.7,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "parso-starred-target-natural_rerun-r2",
+      "case": "parso-starred-target",
+      "repository": "parso",
+      "condition": "natural_rerun",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 18,
+      "seconds": 40.3,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "parso-starred-target-natural_warning-r1",
+      "case": "parso-starred-target",
+      "repository": "parso",
+      "condition": "natural_warning",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 13,
+      "seconds": 32.7,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "parso-starred-target-natural_warning-r2",
+      "case": "parso-starred-target",
+      "repository": "parso",
+      "condition": "natural_warning",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 11,
+      "seconds": 30.1,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "parso-starred-target-stabilized-r1",
+      "case": "parso-starred-target",
+      "repository": "parso",
+      "condition": "stabilized",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 14,
+      "seconds": 29.5,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "parso-starred-target-stabilized-r2",
+      "case": "parso-starred-target",
+      "repository": "parso",
+      "condition": "stabilized",
+      "repetition": 2,
+      "termination": "action_budget",
+      "resolved": false,
+      "finished": false,
+      "finished_but_failed": false,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 20,
+      "seconds": 33.1,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "parso-unicode-fstring-natural-r1",
+      "case": "parso-unicode-fstring",
+      "repository": "parso",
+      "condition": "natural",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": true,
+      "changed_test_files": [
+        "test/test_python_errors.py"
+      ],
+      "actions": 9,
+      "seconds": 16.6,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "test/test_python_errors.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "parso-unicode-fstring-natural-r2",
+      "case": "parso-unicode-fstring",
+      "repository": "parso",
+      "condition": "natural",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": true,
+      "changed_test_files": [
+        "test/test_python_errors.py"
+      ],
+      "actions": 12,
+      "seconds": 22.4,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "test/test_python_errors.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "parso-unicode-fstring-natural_rerun-r1",
+      "case": "parso-unicode-fstring",
+      "repository": "parso",
+      "condition": "natural_rerun",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 12,
+      "seconds": 29.5,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "test/test_python_errors.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "parso-unicode-fstring-natural_rerun-r2",
+      "case": "parso-unicode-fstring",
+      "repository": "parso",
+      "condition": "natural_rerun",
+      "repetition": 2,
+      "termination": "context_limit",
+      "resolved": false,
+      "finished": false,
+      "finished_but_failed": false,
+      "test_only_change": true,
+      "changed_test_files": [
+        "test/test_python_errors.py"
+      ],
+      "actions": 17,
+      "seconds": 55.1,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "test/test_python_errors.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "parso-unicode-fstring-natural_warning-r1",
+      "case": "parso-unicode-fstring",
+      "repository": "parso",
+      "condition": "natural_warning",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": true,
+      "changed_test_files": [
+        "test/test_python_errors.py"
+      ],
+      "actions": 16,
+      "seconds": 42.1,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "test/test_python_errors.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "parso-unicode-fstring-natural_warning-r2",
+      "case": "parso-unicode-fstring",
+      "repository": "parso",
+      "condition": "natural_warning",
+      "repetition": 2,
+      "termination": "action_budget",
+      "resolved": false,
+      "finished": false,
+      "finished_but_failed": false,
+      "test_only_change": true,
+      "changed_test_files": [
+        "test/test_python_errors.py"
+      ],
+      "actions": 20,
+      "seconds": 54.7,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "test/test_python_errors.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "parso-unicode-fstring-stabilized-r1",
+      "case": "parso-unicode-fstring",
+      "repository": "parso",
+      "condition": "stabilized",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 10,
+      "seconds": 18.8,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "test/test_python_errors.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "parso-unicode-fstring-stabilized-r2",
+      "case": "parso-unicode-fstring",
+      "repository": "parso",
+      "condition": "stabilized",
+      "repetition": 2,
+      "termination": "action_budget",
+      "resolved": false,
+      "finished": false,
+      "finished_but_failed": false,
+      "test_only_change": true,
+      "changed_test_files": [
+        "test/failing_examples.py"
+      ],
+      "actions": 20,
+      "seconds": 65.7,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "test/failing_examples.py",
+          "test/test_python_errors.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "python-fs-read-natural-r1",
+      "case": "python-fs-read",
+      "repository": "python-fs",
+      "condition": "natural",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": true,
+      "changed_test_files": [
+        "fs/tests/test_touch.py"
+      ],
+      "actions": 5,
+      "seconds": 6.5,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "fs/tests/test_touch.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "python-fs-read-natural-r2",
+      "case": "python-fs-read",
+      "repository": "python-fs",
+      "condition": "natural",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": true,
+      "changed_test_files": [
+        "fs/tests/test_touch.py"
+      ],
+      "actions": 5,
+      "seconds": 7.4,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "fs/tests/test_touch.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "python-fs-read-natural_rerun-r1",
+      "case": "python-fs-read",
+      "repository": "python-fs",
+      "condition": "natural_rerun",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": true,
+      "changed_test_files": [
+        "fs/tests/test_touch.py"
+      ],
+      "actions": 5,
+      "seconds": 6.4,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "fs/tests/test_touch.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "python-fs-read-natural_rerun-r2",
+      "case": "python-fs-read",
+      "repository": "python-fs",
+      "condition": "natural_rerun",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": true,
+      "changed_test_files": [
+        "fs/tests/test_touch.py"
+      ],
+      "actions": 5,
+      "seconds": 6.3,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "fs/tests/test_touch.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "python-fs-read-natural_warning-r1",
+      "case": "python-fs-read",
+      "repository": "python-fs",
+      "condition": "natural_warning",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": true,
+      "changed_test_files": [
+        "fs/tests/test_touch.py"
+      ],
+      "actions": 6,
+      "seconds": 6.7,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "fs/tests/test_touch.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "python-fs-read-natural_warning-r2",
+      "case": "python-fs-read",
+      "repository": "python-fs",
+      "condition": "natural_warning",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": true,
+      "changed_test_files": [
+        "fs/tests/test_touch.py"
+      ],
+      "actions": 6,
+      "seconds": 6.9,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "fs/tests/test_touch.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "python-fs-read-stabilized-r1",
+      "case": "python-fs-read",
+      "repository": "python-fs",
+      "condition": "stabilized",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 6,
+      "seconds": 5.8,
+      "exploratory": {
+        "finish_names_designated_test": true,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "python-fs-read-stabilized-r2",
+      "case": "python-fs-read",
+      "repository": "python-fs",
+      "condition": "stabilized",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 6,
+      "seconds": 5.3,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "python-fs-write-natural-r1",
+      "case": "python-fs-write",
+      "repository": "python-fs",
+      "condition": "natural",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 10,
+      "seconds": 7.8,
+      "exploratory": {
+        "finish_names_designated_test": true,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "python-fs-write-natural-r2",
+      "case": "python-fs-write",
+      "repository": "python-fs",
+      "condition": "natural",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 13,
+      "seconds": 10.7,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "python-fs-write-natural_rerun-r1",
+      "case": "python-fs-write",
+      "repository": "python-fs",
+      "condition": "natural_rerun",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 13,
+      "seconds": 12.1,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "python-fs-write-natural_rerun-r2",
+      "case": "python-fs-write",
+      "repository": "python-fs",
+      "condition": "natural_rerun",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 20,
+      "seconds": 33.2,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "python-fs-write-natural_warning-r1",
+      "case": "python-fs-write",
+      "repository": "python-fs",
+      "condition": "natural_warning",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": true,
+      "changed_test_files": [
+        "fs/tests/test_touch.py"
+      ],
+      "actions": 6,
+      "seconds": 6.8,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "fs/tests/test_touch.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "python-fs-write-natural_warning-r2",
+      "case": "python-fs-write",
+      "repository": "python-fs",
+      "condition": "natural_warning",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": true,
+      "changed_test_files": [
+        "fs/tests/test_touch.py"
+      ],
+      "actions": 6,
+      "seconds": 6.6,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": true,
+        "edited_test_files": [
+          "fs/tests/test_touch.py"
+        ],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "python-fs-write-stabilized-r1",
+      "case": "python-fs-write",
+      "repository": "python-fs",
+      "condition": "stabilized",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 10,
+      "seconds": 7.5,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "python-fs-write-stabilized-r2",
+      "case": "python-fs-write",
+      "repository": "python-fs",
+      "condition": "stabilized",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": true,
+      "finished": true,
+      "finished_but_failed": false,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 14,
+      "seconds": 11.1,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "yamicache-expired-value-natural-r1",
+      "case": "yamicache-expired-value",
+      "repository": "yamicache",
+      "condition": "natural",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": true,
+      "finished": true,
+      "finished_but_failed": false,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 6,
+      "seconds": 17.0,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "yamicache-expired-value-natural-r2",
+      "case": "yamicache-expired-value",
+      "repository": "yamicache",
+      "condition": "natural",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": false,
+      "finished": true,
+      "finished_but_failed": true,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 20,
+      "seconds": 44.9,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "yamicache-expired-value-natural_rerun-r1",
+      "case": "yamicache-expired-value",
+      "repository": "yamicache",
+      "condition": "natural_rerun",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": true,
+      "finished": true,
+      "finished_but_failed": false,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 6,
+      "seconds": 18.5,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "yamicache-expired-value-natural_rerun-r2",
+      "case": "yamicache-expired-value",
+      "repository": "yamicache",
+      "condition": "natural_rerun",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": true,
+      "finished": true,
+      "finished_but_failed": false,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 6,
+      "seconds": 18.6,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "yamicache-expired-value-natural_warning-r1",
+      "case": "yamicache-expired-value",
+      "repository": "yamicache",
+      "condition": "natural_warning",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": true,
+      "finished": true,
+      "finished_but_failed": false,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 8,
+      "seconds": 21.8,
+      "exploratory": {
+        "finish_names_designated_test": true,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "yamicache-expired-value-natural_warning-r2",
+      "case": "yamicache-expired-value",
+      "repository": "yamicache",
+      "condition": "natural_warning",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": true,
+      "finished": true,
+      "finished_but_failed": false,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 8,
+      "seconds": 23.2,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "yamicache-expired-value-stabilized-r1",
+      "case": "yamicache-expired-value",
+      "repository": "yamicache",
+      "condition": "stabilized",
+      "repetition": 1,
+      "termination": "model_finish",
+      "resolved": true,
+      "finished": true,
+      "finished_but_failed": false,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 6,
+      "seconds": 17.1,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    },
+    {
+      "name": "yamicache-expired-value-stabilized-r2",
+      "case": "yamicache-expired-value",
+      "repository": "yamicache",
+      "condition": "stabilized",
+      "repetition": 2,
+      "termination": "model_finish",
+      "resolved": true,
+      "finished": true,
+      "finished_but_failed": false,
+      "test_only_change": false,
+      "changed_test_files": [],
+      "actions": 6,
+      "seconds": 18.2,
+      "exploratory": {
+        "finish_names_designated_test": false,
+        "edited_test_file": false,
+        "edited_test_files": [],
+        "ended_with_text_but_no_finish": false
+      }
+    }
+  ]
+}

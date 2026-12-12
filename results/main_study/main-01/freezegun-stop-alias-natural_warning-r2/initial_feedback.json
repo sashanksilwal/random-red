@@ -1,0 +1,17 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-o",
+    "addopts=",
+    "-p",
+    "pytest_repeat",
+    "--count=2",
+    "tests/test_class_import.py::test_import_after_start"
+  ],
+  "returncode": 1,
+  "stdout": ".F                                                                       [100%]\n=================================== FAILURES ===================================\n_________________________ test_import_after_start[2-2] _________________________\n\n    def test_import_after_start():\n        with freeze_time('2012-01-14'):\n>           assert 'tests.another_module' not in sys.modules.keys()\nE           AssertionError: assert 'tests.another_module' not in dict_keys(['sys', 'builtins', '_frozen_importlib', '_imp', '_thread', '_warnings', '_weakref', '_io', 'marshal', 'posi...l', 'multiprocessing.connection', 'multiprocessing.queues', 'concurrent.futures.process', 'concurrent.futures.thread'])\nE            +  where dict_keys(['sys', 'builtins', '_frozen_importlib', '_imp', '_thread', '_warnings', '_weakref', '_io', 'marshal', 'posi...l', 'multiprocessing.connection', 'multiprocessing.queues', 'concurrent.futures.process', 'concurrent.futures.thread']) = <built-in method keys of dict object at 0xffffb8cfbf00>()\nE            +    where <built-in method keys of dict object at 0xffffb8cfbf00> = {'__future__': <module '__future__' from '/usr/local/lib/python3.9/__future__.py'>, '__main__': <module 'pytest.__main...t.__main__' from '/usr/local/lib/python3.9/site-packages/pytest/__main__.py'>, '_abc': <module '_abc' (built-in)>, ...}.keys\nE            +      where {'__future__': <module '__future__' from '/usr/local/lib/python3.9/__future__.py'>, '__main__': <module 'pytest.__main...t.__main__' from '/usr/local/lib/python3.9/site-packages/pytest/__main__.py'>, '_abc': <module '_abc' (built-in)>, ...} = sys.modules\n\ntests/test_class_import.py:135: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_class_import.py::test_import_after_start[2-2] - AssertionEr...\n1 failed, 1 passed in 0.07s\n",
+  "stderr": ""
+}

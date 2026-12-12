@@ -1,0 +1,1 @@
+{"block": {"case": "parso-lambda-comprehension", "repetition": 2, "conditions": ["stabilized", "natural", "natural_rerun", "natural_warning"]}, "kind": "pause", "type": "BatchStop", "reason": "pause: the plan limit is nearly or fully used; resume after it resets", "resets_at": 1796338200, "time": "2026-12-03T14:23:39-0500"}

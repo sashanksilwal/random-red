@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.146" timestamp="2026-12-11T05:00:59.791955" hostname="2f0c6926f723"><testcase classname="rr_regression_test" name="test_frozen_timestamp_round_trip_under_non_utc_host_timezone" time="0.043"><failure message="AssertionError: assert FakeDatetime(2020, 2, 3, 6, 5, 6) == FakeDatetime(2020, 2, 3, 4, 5, 6)&#10; +  where FakeDatetime(2020, 2, 3, 6, 5, 6) = &lt;built-in method fromtimestamp of FakeDatetimeMeta object at 0xaaaae7b75d10&gt;(1580702706.0)&#10; +    where &lt;built-in method fromtimestamp of FakeDatetimeMeta object at 0xaaaae7b75d10&gt; = &lt;class 'freezegun.api.FakeDatetime'&gt;.fromtimestamp&#10; +      where &lt;class 'freezegun.api.FakeDatetime'&gt; = datetime.datetime">def test_frozen_timestamp_round_trip_under_non_utc_host_timezone():
+        try:
+            with patch.dict(os.environ, {'TZ': 'UTC-2'}):
+                time.tzset()
+                with freeze_time('2020-02-03 04:05:06'):
+                    seconds = time.time()
+                    now = datetime.datetime.now()
+&gt;                   assert datetime.datetime.fromtimestamp(seconds) == now
+E                   AssertionError: assert FakeDatetime(2020, 2, 3, 6, 5, 6) == FakeDatetime(2020, 2, 3, 4, 5, 6)
+E                    +  where FakeDatetime(2020, 2, 3, 6, 5, 6) = &lt;built-in method fromtimestamp of FakeDatetimeMeta object at 0xaaaae7b75d10&gt;(1580702706.0)
+E                    +    where &lt;built-in method fromtimestamp of FakeDatetimeMeta object at 0xaaaae7b75d10&gt; = &lt;class 'freezegun.api.FakeDatetime'&gt;.fromtimestamp
+E                    +      where &lt;class 'freezegun.api.FakeDatetime'&gt; = datetime.datetime
+
+rr_regression_test.py:16: AssertionError</failure></testcase></testsuite></testsuites>

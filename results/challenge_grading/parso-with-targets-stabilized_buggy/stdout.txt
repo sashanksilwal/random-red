@@ -1,0 +1,49 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________ test_resolve_context_expressions_from_nested_with_targets ___________
+
+    def test_resolve_context_expressions_from_nested_with_targets():
+        grammar = load_grammar(version='3.9')
+        statement = grammar.parse('with A as X.Y, B as (Z), C as Q[0], D as (a, (b, c)): pass\n').children[0]
+        targets = statement.get_defined_names(include_setitem=True)
+>       assert [statement.get_test_node_from_name(name).value for name in targets] == ['A', 'B', 'C', 'D', 'D', 'D']
+
+rr_regression_test.py:9: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+rr_regression_test.py:9: in <listcomp>
+    assert [statement.get_test_node_from_name(name).value for name in targets] == ['A', 'B', 'C', 'D', 'D', 'D']
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <WithStmt: with A as X.Y, B as (Z), C as Q[0], D as (a, (b, c)): pass@1,0>
+name = <Name: Y@1,12>
+
+    def get_test_node_from_name(self, name):
+        node = name.parent
+        if node.type != 'with_item':
+>           raise ValueError('The name is not actually part of a with statement.')
+E           ValueError: The name is not actually part of a with statement.
+
+parso/python/tree.py:780: ValueError
+------------------- generated xml file: /evidence/issue.xml --------------------
+=========================== short test summary info ============================
+FAILED rr_regression_test.py::test_resolve_context_expressions_from_nested_with_targets
+1 failed in 0.11s
+........................................................................ [  5%]
+........................................................................ [ 11%]
+........................................................................ [ 17%]
+........................................................................ [ 23%]
+........................................................................ [ 29%]
+........................................................................ [ 35%]
+........................................................................ [ 41%]
+........................................................................ [ 47%]
+........................................................................ [ 53%]
+........................................................................ [ 59%]
+........................................................................ [ 65%]
+........................................................................ [ 71%]
+........................................................................ [ 77%]
+........................................................................ [ 83%]
+........................................................................ [ 89%]
+........................................................................ [ 94%]
+.............................................................            [100%]
+------------------- generated xml file: /evidence/tests.xml --------------------
+1213 passed in 4.72s

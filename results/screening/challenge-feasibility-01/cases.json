@@ -1,0 +1,122 @@
+[
+  {
+    "repository_key": "parso",
+    "repository_url": "https://github.com/davidhalter/parso",
+    "flake_node": "test/test_cache.py::test_permission_error",
+    "category": "NIO",
+    "stabilization_patch": "screening/patches/parso-keyword-only-stabilize.patch",
+    "stabilization_source": "https://github.com/davidhalter/parso/pull/195",
+    "production_paths": [
+      "parso"
+    ],
+    "id": "parso-incremental-indent",
+    "revision": "7822f8be849ac8282691b4c4fbfbd93bfc335e56",
+    "reference_commit": "d81e393c0c18eee41358c8e4b26cbd68627e16bc",
+    "reference_source": "https://github.com/davidhalter/parso/commit/d81e393c0c18eee41358c8e4b26cbd68627e16bc",
+    "reference_patch": "screening/challenge_patches/parso-incremental-indent-reference.patch",
+    "regression": "screening/challenge_regressions/parso-incremental-indent.py",
+    "task_description": "Restore incremental parsing after an edit inserts a backslash line and invalid indentation near function definitions. The updated tree should preserve source and match a fresh error-recovery parse, including after undo.",
+    "difficulty_rationale": "Incremental parser state, malformed intermediate source, and equivalence with full parsing.",
+    "status": "PENDING_SCREENING"
+  },
+  {
+    "repository_key": "parso",
+    "repository_url": "https://github.com/davidhalter/parso",
+    "flake_node": "test/test_cache.py::test_permission_error",
+    "category": "NIO",
+    "stabilization_patch": "screening/patches/parso-keyword-only-stabilize.patch",
+    "stabilization_source": "https://github.com/davidhalter/parso/pull/195",
+    "production_paths": [
+      "parso"
+    ],
+    "id": "parso-walrus-containers",
+    "revision": "d39aadc4ccaedbba040a32df11df99c439328003",
+    "reference_commit": "b287476366a0434ded45fc63d224f108b81eac0d",
+    "reference_source": "https://github.com/davidhalter/parso/commit/b287476366a0434ded45fc63d224f108b81eac0d",
+    "reference_patch": "screening/challenge_patches/parso-walrus-containers-reference.patch",
+    "regression": "screening/challenge_regressions/parso-walrus-containers.py",
+    "task_description": "Support unparenthesized assignment expressions in set displays, set comprehensions and ordinary subscript indices for Python 3.9 and 3.10. Preserve syntax errors in bare slice bounds and bare dictionary keys, and keep parenthesized expressions working.",
+    "difficulty_rationale": "Versioned grammar changes with adjacent forms that must still fail.",
+    "status": "PENDING_SCREENING"
+  },
+  {
+    "repository_key": "parso",
+    "repository_url": "https://github.com/davidhalter/parso",
+    "flake_node": "test/test_cache.py::test_permission_error",
+    "category": "NIO",
+    "stabilization_patch": "screening/patches/parso-keyword-only-stabilize.patch",
+    "stabilization_source": "https://github.com/davidhalter/parso/pull/195",
+    "production_paths": [
+      "parso"
+    ],
+    "id": "parso-unfinished-fstring",
+    "revision": "b86ea25435c308fb88ff933b82a43c04f3b7edb2",
+    "reference_commit": "3d95b65b21e22858b6871ccd1401a5e453219847",
+    "reference_source": "https://github.com/davidhalter/parso/commit/3d95b65b21e22858b6871ccd1401a5e453219847",
+    "reference_patch": "screening/challenge_patches/parso-unfinished-fstring-reference.patch",
+    "regression": "screening/challenge_regressions/parso-unfinished-fstring.py",
+    "task_description": "Preserve all source characters, including indentation, when parsing and serializing an unfinished triple-quoted f-string. Handle EOF with or without a final newline and keep completed multiline f-string round trips working.",
+    "difficulty_rationale": "Tokenizer EOF state, multiline input, and source-preserving error recovery.",
+    "status": "PENDING_SCREENING"
+  },
+  {
+    "repository_key": "freezegun",
+    "repository_url": "https://github.com/spulec/freezegun",
+    "flake_node": "tests/test_class_import.py::test_import_after_start",
+    "category": "NIO",
+    "stabilization_patch": "screening/expanded_patches/freezegun-stop-alias-stabilize-v2.patch",
+    "stabilization_source": "https://github.com/spulec/freezegun/pull/407",
+    "production_paths": [
+      "freezegun"
+    ],
+    "id": "freezegun-event-loop-clock",
+    "revision": "96c2741b3c41133cb06a45d82b10a9c3c18cdb55",
+    "reference_commit": "89d36e2c1ad8de3ef114856c6c5bb9b14a8c00f7",
+    "reference_source": "https://github.com/spulec/freezegun/commit/89d36e2c1ad8de3ef114856c6c5bb9b14a8c00f7",
+    "reference_patch": "screening/challenge_patches/freezegun-event-loop-clock-reference.patch",
+    "regression": "screening/challenge_regressions/freezegun-event-loop-clock.py",
+    "task_description": "Keep asyncio scheduling and positive-delay sleeps working while application wall time remains frozen. Preserve normal event-loop clock behavior after exiting the freeze.",
+    "difficulty_rationale": "Two clock domains, event-loop scheduling, and reversible global patching.",
+    "status": "PENDING_SCREENING"
+  },
+  {
+    "repository_key": "freezegun",
+    "repository_url": "https://github.com/spulec/freezegun",
+    "flake_node": "tests/test_class_import.py::test_import_after_start",
+    "category": "NIO",
+    "stabilization_patch": "screening/expanded_patches/freezegun-stop-alias-stabilize-v2.patch",
+    "stabilization_source": "https://github.com/spulec/freezegun/pull/407",
+    "production_paths": [
+      "freezegun"
+    ],
+    "id": "freezegun-local-timestamps",
+    "revision": "2e95d89fb7b4eed9b5242df1a1d9e74c01721b76",
+    "reference_commit": "6ea9b5d92e5f077c75ed6ebc9f7c10ac1484a5a3",
+    "reference_source": "https://github.com/spulec/freezegun/commit/6ea9b5d92e5f077c75ed6ebc9f7c10ac1484a5a3",
+    "reference_patch": "screening/challenge_patches/freezegun-local-timestamps-reference.patch",
+    "regression": "screening/challenge_regressions/freezegun-local-timestamps.py",
+    "task_description": "Keep naive frozen datetime and Unix timestamp conversions consistent when the host timezone is non-UTC. The frozen wall time should round-trip through fromtimestamp and timestamp. Preserve explicit timezone conversions.",
+    "difficulty_rationale": "Host timezone, frozen wall time and Unix timestamp conversions must agree.",
+    "status": "PENDING_SCREENING"
+  },
+  {
+    "repository_key": "ljson",
+    "repository_url": "https://github.com/daknuett/ljson",
+    "flake_node": "test/test_ljson_mem.py::test_unique_check",
+    "category": "NIO",
+    "stabilization_patch": "screening/patches/ljson-empty-stabilize-v2.patch",
+    "stabilization_source": "https://github.com/daknuett/ljson/pull/4",
+    "production_paths": [
+      "ljson"
+    ],
+    "id": "ljson-disk-trailing-blank",
+    "revision": "622ea4f63ef63ca1500a9cd3132878d3e1ca0551",
+    "reference_commit": "3c04e5c81e1057bb0315ff44fcb984faa5151c15",
+    "reference_source": "https://github.com/daknuett/ljson/commit/3c04e5c81e1057bb0315ff44fcb984faa5151c15",
+    "reference_patch": "screening/challenge_patches/ljson-disk-trailing-blank-reference.patch",
+    "regression": "screening/challenge_regressions/ljson-disk-trailing-blank.py",
+    "task_description": "Make both base and slapdash disk-backed table iterators stop normally when the file ends with whitespace-only lines after the last row. Preserve source stream position and allow a second traversal.",
+    "difficulty_rationale": "Two implementations, whitespace-to-EOF transition and iterator position restoration.",
+    "status": "PENDING_SCREENING"
+  }
+]

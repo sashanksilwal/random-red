@@ -1,0 +1,17 @@
+--- a/parso/python/errors.py
++++ b/parso/python/errors.py
+@@ -1294,3 +1294,14 @@
+                 self.add_issue(namedexpr_test, message=message)
+ 
+         self._check_assignment(first, is_namedexpr=True)
++
++
++@ErrorFinder.register_rule(type='comp_if')
++class _CompIfLambdaRule(SyntaxRule):
++    message = "invalid syntax"
++
++    def is_issue(self, node):
++        # [x for x in y if lambda: 1] is only valid before Python 3.9.
++        if self._normalizer.version < (3, 9):
++            return False
++        return node.children[1].type in ('lambdef', 'lambdef_nocond')

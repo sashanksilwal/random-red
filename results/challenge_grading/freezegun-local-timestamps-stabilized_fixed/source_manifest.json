@@ -1,0 +1,29 @@
+{
+  "repository_key": "freezegun",
+  "repository_url": "https://github.com/spulec/freezegun",
+  "flake_node": "tests/test_class_import.py::test_import_after_start",
+  "category": "NIO",
+  "stabilization_patch": "screening/challenge/patches/freezegun-local-timestamps-stabilize.patch",
+  "stabilization_source": "https://github.com/spulec/freezegun/pull/407",
+  "production_paths": [
+    "freezegun"
+  ],
+  "id": "freezegun-local-timestamps",
+  "revision": "2e95d89fb7b4eed9b5242df1a1d9e74c01721b76",
+  "reference_commit": "6ea9b5d92e5f077c75ed6ebc9f7c10ac1484a5a3",
+  "reference_source": "https://github.com/spulec/freezegun/commit/6ea9b5d92e5f077c75ed6ebc9f7c10ac1484a5a3",
+  "reference_patch": "screening/challenge/patches/freezegun-local-timestamps-reference.patch",
+  "regression": "screening/challenge/regressions/freezegun-local-timestamps.py",
+  "task_description": "Keep naive frozen datetime and Unix timestamp conversions consistent when the host timezone is non-UTC. The frozen wall time should round-trip through fromtimestamp and timestamp. Preserve explicit timezone conversions.",
+  "difficulty_rationale": "Host timezone, frozen wall time and Unix timestamp conversions must agree.",
+  "status": "PENDING_SCREENING",
+  "stabilization_adaptation": "Apply the existing cleanup to this historical test in a finally block, preserving all assertions.",
+  "applied_patches": [
+    "screening/challenge/patches/freezegun-local-timestamps-stabilize.patch"
+  ],
+  "source_archive_sha256": "b5c1cf053f46f2fe55cd5be7f86462eb7a24ec9129706b106ef41488ccfd9500",
+  "patch_sha256": {
+    "screening/challenge/patches/freezegun-local-timestamps-stabilize.patch": "79add5f0890466bbc054250d51eb41a322a95500b2cacd51f1a0766c6ded8c27"
+  },
+  "regression_sha256": "0b4fe88635a0aa8ad4285867dc3fe947b8df0a154858b3ae67e620465cd7748f"
+}

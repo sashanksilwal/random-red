@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.110" timestamp="2026-12-11T05:00:59.867172" hostname="91ad1657032b"><testcase classname="rr_regression_test" name="test_event_loop_clock_advances_while_application_clock_is_frozen" time="0.047"><failure message="assert 86400.0 &gt; 86400.0&#10; +  where 86400.0 = &lt;bound method BaseEventLoop.time of &lt;_UnixSelectorEventLoop running=False closed=False debug=False&gt;&gt;()&#10; +    where &lt;bound method BaseEventLoop.time of &lt;_UnixSelectorEventLoop running=False closed=False debug=False&gt;&gt; = &lt;_UnixSelectorEventLoop running=False closed=False debug=False&gt;.time">def test_event_loop_clock_advances_while_application_clock_is_frozen():
+        loop = asyncio.new_event_loop()
+        try:
+            baseline = loop.time()
+            original_method = type(loop).time
+            with freeze_time('1970-01-02'):
+                assert time.time() == 86400
+                assert loop.time() &gt;= baseline
+                start = loop.time()
+                time.sleep(0.005)
+&gt;               assert loop.time() &gt; start
+E               assert 86400.0 &gt; 86400.0
+E                +  where 86400.0 = &lt;bound method BaseEventLoop.time of &lt;_UnixSelectorEventLoop running=False closed=False debug=False&gt;&gt;()
+E                +    where &lt;bound method BaseEventLoop.time of &lt;_UnixSelectorEventLoop running=False closed=False debug=False&gt;&gt; = &lt;_UnixSelectorEventLoop running=False closed=False debug=False&gt;.time
+
+rr_regression_test.py:17: AssertionError</failure></testcase></testsuite></testsuites>

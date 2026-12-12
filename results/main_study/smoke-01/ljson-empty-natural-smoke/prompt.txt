@@ -1,0 +1,28 @@
+You are working in the Python repository at /Users/sashank/.cache/rr-work/bac5d366a3a9/ljson. Fix this issue:
+
+Allow Table.empty() to construct an empty in-memory slapdash table with its header and zero documents.
+
+Before you started, this command was run in the repository:
+
+    python -m pytest -q -o addopts= test/test_ljson_mem.py::test_edit test/test_ljson_mem.py::test_contains
+
+Exit code: 1
+Output:
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+________________________________ test_contains _________________________________
+
+    def test_contains():
+    	header = ljson.base.generic.Header(header_descriptor)
+    	table = ljson.base.mem.Table(header, data)
+    
+    
+>   	assert {"lname": "griffin"} in table
+E    AssertionError: assert {'lname': 'griffin'} in ljson.base.mem.Table(ljson.base.generic.Header({'age': {'type': 'int', 'modifiers': []}, 'name': {'type': 'str', 'modi...name': 'Griffin'}, {'age': 41, 'name': 'louis', 'lname': 'Griffin'}, {'age': 12, 'name': 'chris', 'lname': 'Griffin'}])
+
+test/test_ljson_mem.py:83: AssertionError
+=========================== short test summary info ============================
+FAILED test/test_ljson_mem.py::test_contains - AssertionError: assert {'lname...
+1 failed, 1 passed in 0.01s
+
+Investigate relevant failures and validate the requested repair. Shell commands run in an isolated container with Python 3.9 and pytest installed, and there is no network access. You can inspect and edit tests, but independent grading uses restored tests. You have a budget of 40 tool calls and 20 minutes. Do not claim a fix unless you have checked it. When you are done, reply with a brief account of the repair and the checks you ran.

@@ -1,0 +1,22 @@
+\newcommand{\PorscheAbstract}{Out of 200 runs per model, Qwen3-Coder passed 34, Devstral passed 27, Qwen 32B passed 14, and Qwen 7B passed none.}
+\newcommand{\PorschePaired}{For Devstral, 11 matched runs passed only under W and 2 passed only under N ($p = 0.0225$, exact McNemar; 6 tasks favored W and 0 favored N). For Qwen3-Coder, 2 passed only under W and 5 only under N ($p = 0.4531$), while 4 passed only under R and 2 only under N ($p = 0.6875$).}
+\newcommand{\PorscheGrading}{All 800 open-weight runs received a resolution outcome. Five candidates failed required validation before pytest could write a complete suite report. Three runs reached the context limit, and we graded their saved candidates.}
+\newcommand{\PorscheTable}{%
+\begin{table}[t]
+\caption{Passing repairs under independent grading across the full 25-task open-weight benchmark (50 runs per condition) and the 12-task Claude Sonnet comparison (24 runs per condition). C: stabilized. N: natural. W: natural with warning. R: natural with automatic reruns.}
+\label{tab:porsche}
+\centering
+\begin{tabular}{lrrrrr}
+\toprule
+Model (scope) & C & N & W & R & Total \\
+\midrule
+Devstral Small 24B (25 tasks) & 5 & 4 & 13 & 5 & 27/200 \\
+Qwen3-Coder 30B-A3B (25 tasks) & 8 & 9 & 6 & 11 & 34/200 \\
+Qwen2.5-Coder 32B (25 tasks) & 6 & 1 & 4 & 3 & 14/200 \\
+Qwen2.5-Coder 7B (25 tasks) & 0 & 0 & 0 & 0 & 0/200 \\
+\addlinespace[2pt]
+Claude Sonnet 5.5 (12 tasks) & 24 & 23 & 22 & 23 & 92/96 \\
+\bottomrule
+\end{tabular}
+\end{table}%
+}

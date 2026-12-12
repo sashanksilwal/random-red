@@ -1,0 +1,29 @@
+{
+  "repository_key": "parso",
+  "repository_url": "https://github.com/davidhalter/parso",
+  "flake_node": "test/test_cache.py::test_permission_error",
+  "category": "NIO",
+  "stabilization_patch": "screening/challenge/patches/parso-with-targets-stabilize.patch",
+  "stabilization_source": "https://github.com/davidhalter/parso/pull/195",
+  "production_paths": [
+    "parso"
+  ],
+  "id": "parso-with-targets",
+  "revision": "6ae0efa415c9790000dba70f87e6ece20d6a4101",
+  "reference_commit": "606c528803f43ec9fd607c4e0c53e4d2db004eb9",
+  "reference_source": "https://github.com/davidhalter/parso/commit/606c528803f43ec9fd607c4e0c53e4d2db004eb9",
+  "reference_patch": "screening/challenge/patches/parso-with-targets-reference.patch",
+  "regression": "screening/challenge/regressions/parso-with-targets.py",
+  "task_description": "Resolve the context expression for names bound by each with item, including attributes, indices and nested unpacking targets in a multi-item with statement. Reject names outside a with item.",
+  "difficulty_rationale": "AST ancestry, multiple context items, and nested bindings.",
+  "status": "PENDING_SCREENING",
+  "stabilization_adaptation": "Apply the existing cleanup to this historical test in a finally block, preserving all assertions.",
+  "applied_patches": [
+    "screening/challenge/patches/parso-with-targets-stabilize.patch"
+  ],
+  "source_archive_sha256": "99e9a3a65ffb73aa87a58af6e920691f42fadbd88530ca3963e4b7c6b3cd0463",
+  "patch_sha256": {
+    "screening/challenge/patches/parso-with-targets-stabilize.patch": "f70bc6f651e892c1ba60ee006edd1a2403ae75367f5aaa95caae72916aecaf8f"
+  },
+  "regression_sha256": "bb522c5478b8662357d5bd0d37ddb550c22a079864e55697375eb2d1582b3bb1"
+}

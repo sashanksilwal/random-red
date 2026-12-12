@@ -8,6 +8,7 @@
 \acmPrice{}
 \acmYear{2026}
 \emergencystretch=1em
+\input{porsche_results.tex}
 \begin{document}
 \title[How LLM Coding Agents Respond to Flaky Tests]{Random Red: How LLM Coding Agents Respond to Flaky Tests}
 \author{Sashank Silwal}
@@ -267,7 +268,7 @@ A grading audit found that python-fs keeps tests inside its production package, 
 
 
 
-\section{Expected Findings and Remaining Work}
+\section{Midpoint Expectations and Work Plan}
 \paragraph{Expected findings.}
 We expect flaky feedback to increase repeated validation and edits unrelated to the issue. The effect on resolution is still open: an agent may notice the flakiness and handle it successfully. Failures that depend on earlier test state may respond differently to reruns than independent injected failures. A warning may help diagnosis, but it may also make an agent ignore a real bug. We will check genuine deterministic failures and hidden-test failures as well as resolution when evaluating the policies.
 
@@ -285,6 +286,11 @@ An agent's test choices affect how often it sees flaky feedback. We will report 
 
 \paragraph{Reproduction materials.}
 Code, task revisions, patches, commands, traces, and grading results are available at \url{https://github.com/sashanksilwal/random-red}, together with detailed experiment settings and reproduction instructions.
+
+\section{Post-Midpoint Update}
+On December 11, we ran four open-weight coding models on 25 validated tasks, including five added after the midpoint. Each model ran two repetitions under stabilized tests, natural tests, natural tests with a warning, and natural tests with automatic reruns. The final report describes the runner and the independent grading. \PorscheAbstract{} The proposed comparison with injected failures remains open.
+
+\PorscheTable
 
 \begin{thebibliography}{20}
 \bibitem{jimenez2024swebench} Carlos E. Jimenez, John Yang, Alexander Wettig, Shunyu Yao, Kexin Pei, Ofir Press, and Karthik Narasimhan. 2024. SWE-bench: Can Language Models Resolve Real-World GitHub Issues? In \emph{ICLR}. \url{https://arxiv.org/abs/2310.06770}.

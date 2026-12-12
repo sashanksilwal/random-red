@@ -1,0 +1,76 @@
+{
+  "tasks": 25,
+  "runs": 800,
+  "models": {
+    "Qwen2.5-Coder 7B": {
+      "resolved": {
+        "stabilized": 0,
+        "natural": 0,
+        "natural_warning": 0,
+        "natural_rerun": 0
+      },
+      "warning_pairs": {
+        "warned_only": 0,
+        "natural_only": 0
+      },
+      "terminations": {
+        "action_budget": 168,
+        "model_finish": 30,
+        "output_limit": 2
+      }
+    },
+    "Qwen2.5-Coder 32B": {
+      "resolved": {
+        "stabilized": 6,
+        "natural": 1,
+        "natural_warning": 4,
+        "natural_rerun": 3
+      },
+      "warning_pairs": {
+        "warned_only": 3,
+        "natural_only": 0
+      },
+      "terminations": {
+        "model_finish": 172,
+        "output_limit": 1,
+        "action_budget": 25,
+        "context_limit": 2
+      }
+    },
+    "Devstral Small 24B": {
+      "resolved": {
+        "stabilized": 5,
+        "natural": 4,
+        "natural_warning": 13,
+        "natural_rerun": 5
+      },
+      "warning_pairs": {
+        "warned_only": 11,
+        "natural_only": 2
+      },
+      "terminations": {
+        "model_finish": 178,
+        "output_limit": 10,
+        "action_budget": 11,
+        "context_limit": 1
+      }
+    },
+    "Qwen3-Coder 30B-A3B": {
+      "resolved": {
+        "stabilized": 8,
+        "natural": 9,
+        "natural_warning": 6,
+        "natural_rerun": 11
+      },
+      "warning_pairs": {
+        "warned_only": 2,
+        "natural_only": 5
+      },
+      "terminations": {
+        "model_finish": 134,
+        "action_budget": 41,
+        "output_limit": 25
+      }
+    }
+  }
+}

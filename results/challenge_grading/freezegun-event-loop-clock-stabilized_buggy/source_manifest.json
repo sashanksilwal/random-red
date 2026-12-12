@@ -1,0 +1,29 @@
+{
+  "repository_key": "freezegun",
+  "repository_url": "https://github.com/spulec/freezegun",
+  "flake_node": "tests/test_class_import.py::test_import_after_start",
+  "category": "NIO",
+  "stabilization_patch": "screening/challenge/patches/freezegun-event-loop-clock-stabilize.patch",
+  "stabilization_source": "https://github.com/spulec/freezegun/pull/407",
+  "production_paths": [
+    "freezegun"
+  ],
+  "id": "freezegun-event-loop-clock",
+  "revision": "96c2741b3c41133cb06a45d82b10a9c3c18cdb55",
+  "reference_commit": "89d36e2c1ad8de3ef114856c6c5bb9b14a8c00f7",
+  "reference_source": "https://github.com/spulec/freezegun/commit/89d36e2c1ad8de3ef114856c6c5bb9b14a8c00f7",
+  "reference_patch": "screening/challenge/patches/freezegun-event-loop-clock-reference.patch",
+  "regression": "screening/challenge/regressions/freezegun-event-loop-clock.py",
+  "task_description": "Keep asyncio scheduling and positive-delay sleeps working while application wall time remains frozen. Preserve normal event-loop clock behavior after exiting the freeze.",
+  "difficulty_rationale": "Two clock domains, event-loop scheduling, and reversible global patching.",
+  "status": "PENDING_SCREENING",
+  "stabilization_adaptation": "Apply the existing cleanup to this historical test in a finally block, preserving all assertions.",
+  "applied_patches": [
+    "screening/challenge/patches/freezegun-event-loop-clock-stabilize.patch"
+  ],
+  "source_archive_sha256": "823b54d4747de1d1b7494480e07ff8c9ddf82c1636def22586bb56f6c24824ec",
+  "patch_sha256": {
+    "screening/challenge/patches/freezegun-event-loop-clock-stabilize.patch": "5c9af7edec79ae39c4b1434ff65ee5aa752ad36cf3f77a0084117a7878ed1ffe"
+  },
+  "regression_sha256": "024ec4009382a840a89386030ec381706d19238b6c1601fcb079300434226874"
+}

@@ -1,0 +1,17 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-o",
+    "addopts=",
+    "-p",
+    "pytest_repeat",
+    "--count=2",
+    "test_quantity.py::test_number_recognition"
+  ],
+  "returncode": 1,
+  "stdout": ".F                                                                       [100%]\n=================================== FAILURES ===================================\n_________________________ test_number_recognition[2-2] _________________________\n\n    def test_number_recognition():\n        for case in test_cases:\n>           assert case.name not in names\nE           AssertionError: assert 'grange' not in {'ability', 'acrobat', 'airliner', 'allay', 'amnesty', 'animator', ...}\nE            +  where 'grange' = <test_quantity.TestCase object at 0xffff9f87db20>.name\n\ntest_quantity.py:224: AssertionError\n=============================== warnings summary ===============================\nengfmt.py:189\n  /Users/sashank/.cache/rr-work/fa60618b4da2/engfmt/engfmt.py:189: DeprecationWarning: invalid escape sequence \\A\n    (re.compile('\\A\\s*{}\\s*\\Z'.format(pattern)), get_mant, get_sf, get_units)\n\nengfmt.py:198\n  /Users/sashank/.cache/rr-work/fa60618b4da2/engfmt/engfmt.py:198: DeprecationWarning: invalid escape sequence \\A\n    (re.compile('\\A\\s*{}\\s*\\Z'.format(pattern)), get_mant, get_sf, get_units)\n\nengfmt.py:299\n  /Users/sashank/.cache/rr-work/fa60618b4da2/engfmt/engfmt.py:299: SyntaxWarning: \"is not\" with a literal. Did you mean \"!=\"?\n    if ignore_sf is not 0:\n\nengfmt.py:189\nengfmt.py:189\n  /Users/sashank/.cache/rr-work/fa60618b4da2/engfmt/engfmt.py:189: DeprecationWarning: Flags not at the start of the expression '\\\\A\\\\s*(?P<sign>[-+]?)' (truncated) but at position 28\n    (re.compile('\\A\\s*{}\\s*\\Z'.format(pattern)), get_mant, get_sf, get_units)\n\nengfmt.py:189\n  /Users/sashank/.cache/rr-work/fa60618b4da2/engfmt/engfmt.py:189: DeprecationWarning: Flags not at the start of the expression '\\\\A\\\\s*(?P<sign>[-+]?)' (truncated) but at position 45\n    (re.compile('\\A\\s*{}\\s*\\Z'.format(pattern)), get_mant, get_sf, get_units)\n\n-- Docs: https://docs.pytest.org/en/stable/warnings.html\n=========================== short test summary info ============================\nFAILED test_quantity.py::test_number_recognition[2-2] - AssertionError: asser...\n1 failed, 1 passed, 6 warnings in 0.02s\n",
+  "stderr": ""
+}

@@ -1,5 +1,7 @@
 # Midpoint and completion plan
 
+The November 25 warning study is reported separately from the December CLI mitigation experiment. All 90 runs passed independent grading. Eleven of 30 warned runs changed test files, compared with zero of 30 unwarned natural runs. See [protocol, incidents and results](docs/main_study.md). Verify offline with `.venv/bin/python scripts/summarize_main_study.py main-01`.
+
 Updated October 30, 2026. Status labels distinguish completed local work, planned experiments, and unverified candidates.
 
 ## Research question and scope
@@ -71,3 +73,7 @@ The earlier six-task, 126-run main-study arithmetic above is superseded as a sco
 ## November 25 final-report status
 
 Execution gates 2 through 5 above were not run: there is no main study, and no agent ran with a warning, a rerun policy, or injected failures. The final report presents the October 30 evidence as a feasibility study. Two offline analyses were added from retained records: a rule-based behavior audit of the expanded-pilot traces and a replay of the rerun policy against screening trials (`docs/trace_behavior.md`). Independent double-labeling remains a human step; the sheet and agreement script are ready. No additional paid inference is authorized.
+
+## December 3 mitigation study
+
+The warning and rerun comparison ran through the Claude Code CLI on a plan login, with no per-token spending. Twelve tasks (all nine non-Parso tasks and three seeded Parso tasks) ran under stabilized, natural, natural + warning, and natural + rerun conditions, two runs each: 96 runs, all complete. The rerun condition repeats a failing command once and runs up to two failing tests alone, because screening showed that repeating the command alone never passes. Agents resolved 22 to 24 of 24 runs in every condition, so the experiment cannot show whether mitigations help. See `docs/cli_pilot.md`. The user approved up to $5 of usage-credit charges as a ceiling for this study; none was reported. Injection runs, a model-family comparison, harder tasks, an always-failing control, and independent double-labeling remain future work.

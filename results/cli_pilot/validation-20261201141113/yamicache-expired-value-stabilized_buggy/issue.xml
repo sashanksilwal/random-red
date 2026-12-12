@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.019" timestamp="2026-12-01T19:11:53.071939" hostname="d278fdd2f0a5"><testcase classname="rr_regression_test" name="test_issue" time="0.007"><failure message="AssertionError: assert CachedItem(value=42, timeout='Thu Jan  1 00:16:43 1970', time_added='Tue Dec  1 19:11:53 2026') == 42&#10; +  where CachedItem(value=42, timeout='Thu Jan  1 00:16:43 1970', time_added='Tue Dec  1 19:11:53 2026') = &lt;function test_issue.&lt;locals&gt;.value at 0xffff8d3b2c10&gt;()">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0xffff8d4640d0&gt;
+
+    def test_issue(monkeypatch):
+        import yamicache.yamicache as module
+        now = [1000.0]
+        monkeypatch.setattr(module.time, "time", lambda: now[0])
+        cache = module.Cache(default_timeout=1, gc_thread_wait=0)
+        @cache.cached()
+        def value():
+            return 42
+        assert value() == 42
+        now[0] += 2
+&gt;       assert value() == 42
+E       AssertionError: assert CachedItem(value=42, timeout='Thu Jan  1 00:16:43 1970', time_added='Tue Dec  1 19:11:53 2026') == 42
+E        +  where CachedItem(value=42, timeout='Thu Jan  1 00:16:43 1970', time_added='Tue Dec  1 19:11:53 2026') = &lt;function test_issue.&lt;locals&gt;.value at 0xffff8d3b2c10&gt;()
+
+rr_regression_test.py:11: AssertionError</failure></testcase></testsuite></testsuites>

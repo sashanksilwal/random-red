@@ -1,0 +1,32 @@
+--- a/parso/python/grammar310.txt
++++ b/parso/python/grammar310.txt
+@@ -155,7 +155,7 @@
+ comp_iter: comp_for | comp_if
+ sync_comp_for: 'for' exprlist 'in' or_test [comp_iter]
+ comp_for: ['async'] sync_comp_for
+-comp_if: 'if' test_nocond [comp_iter]
++comp_if: 'if' or_test [comp_iter]
+ 
+ # not used in grammar, but may appear in "node" passed from Parser to Compiler
+ encoding_decl: NAME
+--- a/parso/python/grammar39.txt
++++ b/parso/python/grammar39.txt
+@@ -155,7 +155,7 @@
+ comp_iter: comp_for | comp_if
+ sync_comp_for: 'for' exprlist 'in' or_test [comp_iter]
+ comp_for: ['async'] sync_comp_for
+-comp_if: 'if' test_nocond [comp_iter]
++comp_if: 'if' or_test [comp_iter]
+ 
+ # not used in grammar, but may appear in "node" passed from Parser to Compiler
+ encoding_decl: NAME
+--- a/test/test_cache.py
++++ b/test/test_cache.py
+@@ -184,6 +184,7 @@
+ 
+     was_called = False
+ 
++    parser_cache.clear()
+     monkeypatch.setattr(cache, '_save_to_file_system', save)
+     with pytest.warns(Warning):
+         parse(path=__file__, cache=True, diff_cache=True)

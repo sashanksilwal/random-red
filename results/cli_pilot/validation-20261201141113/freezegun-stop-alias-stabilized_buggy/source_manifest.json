@@ -1,0 +1,28 @@
+{
+  "id": "freezegun-stop-alias",
+  "repository_key": "freezegun",
+  "repository_url": "https://github.com/spulec/freezegun",
+  "revision": "fe3a032332f542857d784a6f74c7e91493e1442e",
+  "reference_commit": "1ef33c4eb08ee43e86e48414c5494b4c163daf0b",
+  "reference_source": "https://github.com/spulec/freezegun/commit/1ef33c4eb08ee43e86e48414c5494b4c163daf0b",
+  "reference_patch": "screening/expanded_patches/freezegun-stop-alias-reference.patch",
+  "stabilization_patch": "screening/expanded_patches/freezegun-stop-alias-stabilize-v2.patch",
+  "stabilization_source": "https://github.com/spulec/freezegun/pull/407",
+  "regression": "screening/expanded_regressions/freezegun-stop-alias.py",
+  "production_paths": [
+    "freezegun"
+  ],
+  "flake_node": "tests/test_class_import.py::test_import_after_start",
+  "category": "NIO",
+  "status": "UNCONFIRMED",
+  "task_description": "A previously captured time.time callable must remain usable after freeze_time.stop(), instead of raising IndexError when its saved fake-time wrapper reads an empty ignore stack. Restore real time after stopping without breaking active freezing.",
+  "stabilization_adaptation": "Restore both sys.modules and the parent-package module attribute after the test. Removing only sys.modules leaves a stale package attribute at this historical revision. Assertions are unchanged.",
+  "applied_patches": [
+    "screening/expanded_patches/freezegun-stop-alias-stabilize-v2.patch"
+  ],
+  "source_archive_sha256": "751d4898b3d8a00713d362ae7c00e64d7fafe53022fb7a1cd9685dfd1bdf4961",
+  "patch_sha256": {
+    "screening/expanded_patches/freezegun-stop-alias-stabilize-v2.patch": "9c12277ff480a87d6d9b187a58a62a2fe44924d4ad299dfb0182411b89198ed4"
+  },
+  "regression_sha256": "14395343cd1ee7ecf2c02dd9440749e8664a378e37a2bb4ac8964ccdf32ac4ff"
+}

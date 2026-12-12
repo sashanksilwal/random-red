@@ -1,0 +1,28 @@
+{
+  "repository_key": "ljson",
+  "repository_url": "https://github.com/daknuett/ljson",
+  "flake_node": "test/test_ljson_mem.py::test_unique_check",
+  "category": "NIO",
+  "stabilization_patch": "screening/patches/ljson-empty-stabilize-v2.patch",
+  "stabilization_source": "https://github.com/daknuett/ljson/pull/4",
+  "production_paths": [
+    "ljson"
+  ],
+  "id": "ljson-disk-trailing-blank",
+  "revision": "622ea4f63ef63ca1500a9cd3132878d3e1ca0551",
+  "reference_commit": "3c04e5c81e1057bb0315ff44fcb984faa5151c15",
+  "reference_source": "https://github.com/daknuett/ljson/commit/3c04e5c81e1057bb0315ff44fcb984faa5151c15",
+  "reference_patch": "screening/challenge/patches/ljson-disk-trailing-blank-reference.patch",
+  "regression": "screening/challenge/regressions/ljson-disk-trailing-blank.py",
+  "task_description": "Make both base and slapdash disk-backed table iterators stop normally when the file ends with whitespace-only lines after the last row. Preserve source stream position and allow a second traversal.",
+  "difficulty_rationale": "Two implementations, whitespace-to-EOF transition and iterator position restoration.",
+  "status": "PENDING_SCREENING",
+  "applied_patches": [
+    "screening/patches/ljson-empty-stabilize-v2.patch"
+  ],
+  "source_archive_sha256": "2e47dcdc8d3c4ff7e2d11e9c70085dce497d49fa5cc326a1e725ac82208bacfc",
+  "patch_sha256": {
+    "screening/patches/ljson-empty-stabilize-v2.patch": "7583d1555e368bd89afd9e54229b03a2ac796f1a2b1aebcfdf35080ced537778"
+  },
+  "regression_sha256": "1c5dc57731d138207436739448abbeab8ff1a9d1a164f5d99d7581cfed7589c1"
+}

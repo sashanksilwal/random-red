@@ -45,3 +45,7 @@ The user then explicitly requested ACM styling. The final order figure overrides
 At the user's request, the PDF now replaces both figures with native ACM tables. The workflow table lists the implemented stages and the retained empty-table example. The order table lists each of the two exact test orders for all three case versions, with original and stabilized pass counts. Its six rows are generated directly from the verified JSON and command definitions. No orders are merged in this table. Existing figure scripts and assets are retained for later use.
 
 The user subsequently clarified that the first workflow figure should remain. The current report restores `workflow.pdf` as Figure 1 and keeps the test-order results as a native ACM table. The expanded pilot results also use a table. The long inline engfmt code expression was rewritten to avoid crossing the column boundary; this is a manuscript layout correction, independent of the restored figure.
+
+## December 3 layout fix
+
+In the workflow figure, the "Coding agent" label crossed the dashed runner border. The dashed grader-to-evaluation arrow also ran through the "Random Red pilot runner" label. `scripts/plot_workflow.py` now makes the runner boundary 0.1 inch taller, places its label just below the border, and starts that arrow farther right. Content, colors, fonts and the 7.05-inch canvas are unchanged. The figure was regenerated with the pinned matplotlib 3.10.8 and checked in the PNG and the compiled report.

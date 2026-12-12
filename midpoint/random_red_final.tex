@@ -11,6 +11,8 @@
 % Final report derived from the proposal and midpoint.
 % Agent runs and screening trials: October 30, 2026. Trace audit and rerun replay: November 25, 2026,
 % computed offline from those retained records (scripts/analyze_trace_behavior.py).
+% Mitigation experiment: December 3, 2026 (scripts/cli_pilot.py; results/cli_pilot/cli-main-01-summary.json).
+\input{porsche_results.tex}
 \begin{document}
 \title[How LLM Coding Agents Respond to Flaky Tests]{Random Red: How LLM Coding Agents Respond to Flaky Tests}
 \author{Sashank Silwal}
@@ -25,7 +27,7 @@
 \renewcommand{\shortauthors}{Silwal et al.}
 
 \begin{abstract}
-Coding agents use test results to choose what to edit and when to stop. A flaky failure can send an agent toward a problem that its patch did not cause. Random Red studies this response while the agent repairs a separate production bug. We use naturally flaky tests as the main setting and reserve random failure injection for a later comparison. We validated twenty historical bug tasks across seven repositories. A paired experiment produced sixteen complete task pairs, each with natural and stabilized tests. Independent grading accepted ten patches with stabilized tests and eight with natural tests. Agents declared completion in ten stabilized runs but only three natural runs. A rule-based audit of the traces shows that nine natural-test agents ran the flaky test again. Six of them saw only passes, and three reproduced the failure. Two changed only test code and left the requested bug unfixed. In retained screening trials, repeating the failing command in a fresh process never passed for any task, so rerunning the same command would not have shown that the failure was flaky. The results are exploratory: one run per condition, shared flaky mechanisms, output-limit failures, and a mismatch between one task description and its hidden check limit interpretation. Agent experiments with warnings, reruns, and injected failures remain future work.
+Random Red studies how coding agents respond to a flaky test while repairing a separate production bug. We validate 25 historical Python bugs paired with natural state-pollution or test-order failures across seven repositories, and test stabilized tests (C), natural flaky tests (N), natural tests with a flakiness warning (W), and natural tests with automatic reruns (R). Across all 25 tasks (50 runs per condition), Devstral Small 2507 passed independent grading in 5 C, 4 N, 13 W, and 5 R runs (11 W-only vs.\ 2 N-only, $p = 0.0225$, exact McNemar; 6 tasks vs.\ 0), and failed finish calls fell from 41 to 31 ($p = 0.0309$). Because W also beat C (13 vs.\ 5), the gain may reflect general instruction to investigate failures before editing, not flakiness awareness alone; a stabilized-plus-warning control is needed to separate them. Qwen3-Coder 30B-A3B solved more runs overall (8 C, 9 N, 6 W, 11 R of 50) with no warning gain. Supplementary Claude Sonnet runs passed 22 to 24 of 24 per condition on twelve tasks, hitting a ceiling. Code and data: \url{https://github.com/sashanksilwal/random-red}.
 \end{abstract}
 \ccsdesc[500]{Software and its engineering~Software testing and debugging}
 \ccsdesc[300]{Software and its engineering~Empirical software validation}
@@ -47,10 +49,10 @@ Each task separates the requested production bug from the flaky test. We check a
 \paragraph{Research questions and scope.}
 \textbf{RQ1: Impact.} How does independently graded resolution differ between natural and stabilized tests on the same production bug?
 \textbf{RQ2: Behavior.} How do test feedback and stopping behavior differ in paired agent trajectories?
-\textbf{RQ3: Mitigation.} Can warnings or bounded reruns reduce the effect of flaky feedback? The completed experiments address RQ1 descriptively. For RQ2, we audit every retained trace with fixed rules and inspect one pair in detail. For RQ3, we only replay the rerun policy against retained screening trials. No agent ran with a warning, a rerun policy, or injected failures.
+\textbf{RQ3: Mitigation.} Can warnings or bounded reruns reduce the effect of flaky feedback? We use Devstral Small 2507 as the main four-condition analysis across all 25 tasks, and compare it against Qwen3-Coder 30B-A3B on the same 25-task schedule and Claude Sonnet on the twelve-task subset.
 
 \paragraph{Contributions.}
-We construct twenty historical bug tasks across seven repositories and validate that the production bug and flaky test can be repaired separately. We implement an agent runner with independent grading and report sixteen complete paired trials. We audit agent behavior in all retained traces and check what repeating the failing command would have shown for each task. We also provide controlled test-order experiments, a selected paired trace, and grading audits that identify limits in the evaluation.
+We validate 25 historical bug tasks across seven repositories, including five challenge tasks. We implement an agent runner with independent grading and analyze 200 runs per open-weight model alongside 96 Claude Sonnet runs. We also report earlier paired traces, controlled test-order experiments, and grading audits.
 
 \section{Related Work}
 \subsection{Controlled Failure Injection}
@@ -81,28 +83,39 @@ Figure~\ref{fig:workflow} shows the implemented pilot: the agent repairs a produ
 \label{fig:workflow}
 \end{figure*}
 \subsection{Selecting Bug Tasks With Flaky Tests}
-Each task contains a deterministic production bug and a separate naturally flaky test in the same repository revision. We have validated twenty such bugs across seven repositories (Section~\ref{sec:feasibility}). Admission requires a developer reference fix that passes tests for the requested bug. We do not select tasks based on whether our agent can solve them in a clean run.
+Each task contains a deterministic production bug and a separate naturally flaky test in the same repository revision. The validated benchmark contains 25 such bugs across seven repositories: an original 20-task cohort plus five added challenge cases (Section~\ref{sec:feasibility}). Admission requires a developer reference fix that passes tests for the requested bug. We do not select tasks based on whether our agent can solve them in a clean run.
 
 Screening begins with thirty fresh trials on unchanged code. A candidate must reproduce both passing and failing outcomes; for order-dependent tests, we save the passing order and failing sequence. Cases that do not reproduce both outcomes remain unconfirmed.
 
-We then check that the production bug and flaky test are separate. Test cleanup must leave the bug unresolved, and the production fix must leave the flaky behavior intact. The production fix must pass the bug checks under either test condition. We test all four combinations of the production fix and cleanup, excluding tasks where the two problems cannot be separated. Both successful and unsuccessful screening attempts are retained.
+We then check that the production bug and flaky test are separate. Test cleanup must leave the bug unresolved, and the production fix must leave the flaky behavior intact. The production fix must pass the bug checks under either test condition. We test all four combinations of the production fix and cleanup, excluding tasks where the two problems cannot be separated. Both successful and unsuccessful screening attempts are retained. Five more cases from Parso, Freezegun and ljson passed the same separation checks before entering the open-weight study. They reuse three established flaky mechanisms.
 
-All twenty tasks use historical revisions containing the original bug. The runner keeps issue-specific grading checks outside the agent checkout and restores them only for final evaluation.
+All 25 tasks use historical revisions containing the original bug. The runner keeps issue-specific grading checks outside the agent checkout and restores them only for final evaluation.
 
 \subsection{Conditions and Run Limits}
-The completed paired experiments use stabilized tests (C) and natural flaky tests (N). Both contain the same production bug. The prompts, tools, access, and run limits stay fixed within each pilot. Warning and bounded-rerun policies were not evaluated.
+The paired experiments use stabilized tests (C) and natural flaky tests (N). Both contain the same production bug. The prompts, tools, access, and run limits stay fixed within each pilot. In the first experiment, the system prompt said that grading uses restored tests and told the agent not to claim a fix it had not checked, and the task message asked it to investigate relevant failures. Both conditions received this wording.
 
 The expanded pilot fixes a failure-exposing command for each task. Four tasks, in ljson and mdutils, run two distinct existing tests in order. The other sixteen execute the selected test twice in one pytest process. The same command runs in either condition and its output enters the initial prompt. Later commands are the agent's choice. This forces initial exposure under N; it does not estimate how often an agent would discover flakiness on its own.
 
 The expanded experiment uses one run per task and condition, with twenty actions and a ten-minute limit checked before each model step. Earlier engineering pilots are reported separately because their configurations differ.
 
+\subsection{Mitigation Protocol}
+\label{sec:mitdesign}
+Our main four-condition analysis uses Devstral Small 2507 (24B) with Q4\_K\_M weights and \texttt{llama.cpp} on Linux/CUDA across all 25 validated tasks. We ran the initial twelve-task schedule (all nine non-Parso bugs from the original cohort plus three seeded Parso bugs, 96 runs) and then extended it with the thirteen remaining benchmark tasks, including all five challenge cases (104 runs), for 200 matched trajectories (50 per condition). The engfmt prompt states the getter requirement checked by the evaluator.
+
+The conditions are stabilized tests (C), natural flaky tests (N), natural tests with a flakiness warning (W), and natural tests with automatic reruns (R). Under R, after the initial command or an agent \texttt{run\_tests} call fails, the runner repeats the command once and runs up to two failing tests alone. Each rerun uses a fresh process and a copy of the checkout from before the failing command. The agent sees every outcome. Before inference, we confirmed on all 25 tasks that the first command passed under C, failed under N, and under R failed when repeated but passed with the designated test alone.
+
+The prompt gives the issue, action budget, and first command's output. The agent receives seven actions through a tool interface that runs each action inside a task container. Each trajectory has twenty actions and fifteen minutes. The runner uses a 24,576-token context, a 768-token response limit, and temperature 0.2. Matched conditions share a sampling seed at each action index.
+
+\paragraph{Cross-model comparisons.}
+Qwen3-Coder 30B-A3B Instruct (30B Mixture-of-Experts with 3B active parameters, Q4\_K\_M weights) and Qwen2.5-Coder Instruct 32B and 7B (Q4\_K\_M) ran the identical 25-task, 200-run schedule and tool scaffold (800 open-weight runs total). Claude Sonnet 5.5 ran the twelve-task design (96 runs) through Claude Code with a different tool interface and context and output settings.
+
 \subsection{Controlled Failure Injection Prototype}
 The proposal centered on random pass-to-fail injection. The implemented serial-pytest plugin changes selected successful call-phase reports to explicit synthetic failures while preserving genuine failures. It tracks selected tests across commands, so a rerun advances the seeded sequence instead of restarting the same draw. This instrument controls outcome noise; it does not reproduce the causes of a race, timeout, or test-order dependency.
 
-The proposed comparison uses stabilized tasks at probabilities 0.05, 0.20, and 0.50, with C as the zero-probability control. These agent experiments were not completed. Protected per-trajectory state and integration with the agent runner remain unfinished. The prototype's local checks are reported separately from agent outcomes.
+The proposed comparison uses stabilized tasks at probabilities 0.05, 0.20, and 0.50, with C as the zero-probability control. These agent experiments were not completed. Protected per-trajectory state and integration with the agent runner remain unfinished.
 
 \subsection{Grading and Trace Analysis}
-The evaluator copies the final production files into a fresh checkout with stabilized, trusted tests. It runs the issue-specific checks and the repository tests separately. Both must pass, with the expected tests still present and no added skips. Agent-edited tests are excluded. Before the pilot, the evaluator rejected all twenty original bugs and accepted their reference fixes. A passing grade is evidence that the tested behavior works; it is not proof of full correctness. These runs use no synthetic injection.
+The evaluator copies the final production files into a fresh checkout with stabilized, trusted tests. It runs the issue-specific checks and the repository tests separately. Both must pass, with the expected tests still present and no added skips. Agent-edited tests are excluded. Before inference, the evaluator rejected all 25 original bugs and accepted their reference fixes. A passing grade is evidence that the tested behavior works; it is not proof of full correctness. These runs use no synthetic injection.
 
 For RQ1, we compare independently graded resolution on complete task pairs and retain budget-censored runs separately. We report actions and protocol failures alongside patch outcomes. Tasks from one project can share a flaky mechanism. With one run per condition and eleven of twenty tasks from Parso, the results are descriptive.
 
@@ -111,15 +124,37 @@ For RQ2, we audit every retained trace with fixed rules. The runner records each
 These rules do not judge intent. They cannot tell whether a test edit is a valid repair, and they miss investigation that never names the designated test or its file. We inspected the flagged test edits and completion statements and report that inspection separately. An explicit completion statement and a passing independent grade are separate outcomes. We do not count a run without a completion statement as a false success claim. The traces were not labeled independently by two team members, so we report no agreement statistic and no frequencies for the codebook's judgment labels. We also inspect one selected pair using the issue, complete trace, and final patch.
 
 \section{Experimental Results}
-The screening trials and agent runs below were collected on October 30, 2026. We reproduced real flaky failures, validated twenty bug tasks, and ran the agent pipeline across seven repositories. The trace audit and rerun replay in Section~\ref{sec:behavior} were computed afterward from those retained records, with no new model calls. Agent runs with warnings, bounded reruns, and injected failures were not completed.
+\subsection{Main Analysis: Devstral (25 Tasks)}
+\label{sec:mitigation}
+Devstral Small 2507 completed all 200 trajectories across the 25 validated tasks with independent grades (Table~\ref{tab:mitigation}). C resolved 5/50 and N resolved 4/50 (4 C-only vs.\ 3 N-only, $p = 1.0$, exact McNemar). Flaky feedback reduced clean finishes: 50/50 C runs called the finish tool versus 44/50 N runs (6 vs.\ 0, $p = 0.0312$).
+
+\begin{table}[t]
+\caption{Devstral outcomes across all 25 tasks (50 runs per condition). C: stabilized. N: natural. W: natural with warning. R: natural with reruns. Finish counts calls to the finish tool.}
+\label{tab:mitigation}
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Condition & Resolved & Finish & Finish, failed & Mean actions \\
+\midrule
+C & 5 & 50 & 45 & 16.16 \\
+N & 4 & 44 & 41 & 15.58 \\
+W & 13 & 41 & 31 & 17.22 \\
+R & 5 & 43 & 38 & 15.68 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+W resolved 13/50 runs versus 4/50 under N (11 W-only vs.\ 2 N-only, 2 both, 35 neither; $p = 0.0225$). Summing repetitions per task, six tasks favored W, zero favored N, and nineteen tied. The gain appeared in both splits: 8/24 vs.\ 4/24 on the original twelve tasks and 5/26 vs.\ 0/26 on the thirteen added tasks. R resolved 5/50 runs (3 R-only vs.\ 2 N-only, $p = 1.0$).
+
+Devstral often called finish on patches that failed grading: 45 C, 41 N, 31 W, and 38 R runs. Compared with N, W cut failed finish calls (14 N-only vs.\ 4 W-only, $p = 0.0309$; 8 tasks vs.\ 2). W also had more passing repairs than C (13 vs.\ 5) and fewer finish calls on failing patches. One W run hit the context limit and was graded on its saved files. Exact McNemar $p$-values are descriptive because repetitions share tasks and flaky mechanisms.
 
 \subsection{Dataset Screening}
-We audited an IDoFT Python snapshot containing 1,618 records from 342 projects. These records identify candidate flaky tests. We selected cases for local reproduction, checked their environments, and looked for separate historical production bugs. The twenty tasks below passed all admission checks. The original snapshot and screening records are preserved.
+We audited an IDoFT Python snapshot containing 1,618 records from 342 projects. These records identify candidate flaky tests. We selected cases for local reproduction, checked their environments, and looked for separate historical production bugs. The 25 tasks in Table~\ref{tab:pairs} passed all admission checks. The original snapshot and screening records are preserved.
 
 \subsection{Injection Prototype}
 The plugin passes fourteen integration checks using separate pytest processes. They verify selected-test injection, preservation of genuine failures and pytest outcome semantics, persistent counts, reproducible draws, and rejection of invalid or changed settings.
 
-The natural-task runner now has model integration, isolated tools, and independent grading. Synthetic injection, protected injection state, and rerun mediation remain to be integrated. The larger evaluation proposed at the start of the project was not completed.
+Synthetic injection and protected injection state are not yet integrated with the agent runners.
 
 \subsection{Real Failures and Paired Bug Tasks}
 \label{sec:feasibility}
@@ -127,24 +162,25 @@ We reproduced four tests at their recorded IDoFT revisions: Parso's permission-w
 
 These are non-idempotent-outcome (NIO) failures. The first execution leaves state that affects the next one: a parser cache, class-level buffer, shared data list, or directory on disk. The two outcomes are therefore related. A pass/fail sequence does not mean that the test has an independent 0.5 probability of failure.
 
-We validated twenty historical production bugs in seven repositories (Table~\ref{tab:pairs}). The first six cover Parso keyword-only errors and nonlocal bindings~\cite{parso173,parso176}, ljson empty-table and concrete-class construction~\cite{ljsonempty,ljsonconstruction}, and python-fs read/write encoding~\cite{pythonfsread,pythonfswrite}. We added nine Parso parsing and version-handling bugs, two mdutils Markdown bugs, and one bug each in yamicache, engfmt, and Freezegun. Each task uses an original historical bug and its documented fix.
+We validated 25 historical production bugs in seven repositories (Table~\ref{tab:pairs}): an original 20-task cohort and five added challenge cases. The original 20 cover Parso keyword-only errors and nonlocal bindings~\cite{parso173,parso176}, ljson empty-table and concrete-class construction~\cite{ljsonempty,ljsonconstruction}, python-fs read/write encoding~\cite{pythonfsread,pythonfswrite}, nine more Parso parsing and version-handling bugs, two mdutils Markdown bugs, and one bug each in yamicache, engfmt, and Freezegun. The five challenge cases add Parso assignment expressions and \texttt{with} bindings, Freezegun event-loop clock and local timestamps, and ljson disk iteration. Each task uses an original historical bug and its documented fix.
 
 \begin{table}[t]
-\caption{Validated task set. NIO repeats one test in one process; OD orders two distinct tests. Counts are bug tasks, not independent flaky mechanisms.}
+\caption{Validated 25-task benchmark (20 original + 5 added challenge cases). NIO repeats one test in one process; OD orders two distinct tests. Counts are bug tasks, not independent flaky mechanisms.}
 \label{tab:pairs}
-\begin{tabular}{lrl}
+\centering
+\begin{tabular}{lrrrl}
 \toprule
-Project & Bugs & Retained state causing failure \\
+Project & Orig. & Added & Total & Retained state \\
 \midrule
-Parso & 11 & Parser cache (NIO) \\
-ljson & 2 & Shared dictionaries (OD) \\
-python-fs & 2 & Existing file (NIO) \\
-mdutils & 2 & Deleted working directory (OD) \\
-yamicache & 1 & Cache entries (NIO) \\
-engfmt & 1 & Registered names (NIO) \\
-Freezegun & 1 & Imported module (NIO) \\
+Parso & 11 & 2 & 13 & Parser cache (NIO) \\
+ljson & 2 & 1 & 3 & Shared dicts (OD, NIO) \\
+Freezegun & 1 & 2 & 3 & Imported module (NIO) \\
+python-fs & 2 & 0 & 2 & Existing file (NIO) \\
+mdutils & 2 & 0 & 2 & Deleted directory (OD) \\
+yamicache & 1 & 0 & 1 & Cache entries (NIO) \\
+engfmt & 1 & 0 & 1 & Registered names (NIO) \\
 \midrule
-Total & 20 & Seven repositories \\
+Total & 20 & 5 & 25 & Seven repositories \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -155,7 +191,7 @@ Broader tests on the stabilized reference fixes had no unexpected failures. Know
 
 The stabilization patches reset shared test state without weakening assertions. For the mdutils punctuation task, both conditions also receive the upstream corrected expected output, because the old test expected the buggy behavior. This shared test correction is separate from the cleanup.
 
-Screening uses Python 3.9 with pinned dependencies and a fresh source copy for each command. Coverage is limited to retained state and test order; timing and concurrency failures remain untested. Eleven of the twenty tasks share Parso's cache mechanism.
+The five challenge cases contribute another 1,200 targeted pytest commands (6,480 total across all 25 tasks) and pass the same 30-trial separation and broader-suite checks. The four open-weight model sweeps cover all 25 tasks, while the October pilot uses the original 20-task cohort and the Sonnet mitigation batch uses the twelve-task subset. Screening uses Python 3.9 with pinned dependencies and a fresh source copy for each command. Coverage is limited to retained state and test order; timing and concurrency failures remain untested. Thirteen of the 25 tasks share Parso's cache mechanism.
 
 \subsection{Failures From Ordinary Test Order}
 An agent may not repeat the same test twice in one process. We therefore checked whether two different existing tests could trigger a failure when run in a particular order. In Observed, \texttt{test\_discard} leaves a value in a class buffer. The next test, \texttt{test\_callbacks}, then fails. In ljson, \texttt{test\_edit} changes shared dictionaries. A later test, \texttt{test\_contains}, reads that changed data and fails. We ran both orders using ordinary pytest commands, without a repeat plugin or injected outcomes.
@@ -183,40 +219,14 @@ ljson (2019) & \texttt{test\_edit} $\to$ \texttt{test\_contains} & 0/30 & 30/30 
 
 Rerunning only \texttt{test\_contains} can pass: \texttt{test\_edit} no longer precedes it. The original two-test command still fails. Random pass-to-fail injection does not create this dependency on shared state. The order checks used 840 pytest commands. The ljson agent pilots use the failing order as their initial feedback.
 
-\subsection{Local-Model Engineering Pilot}
-We first ran Qwen2.5-Coder 7B Instruct locally with 4-bit quantization. One run used natural tests and one used stabilized tests on the ljson empty-table bug. Each had twelve actions, a five-minute limit, and at most 512 output tokens per action. Temperature was 0.2. The context limit was 8,192 tokens, with the issue and last four action/result exchanges retained.
+\subsection{Engineering Pilots}
+Two local Qwen2.5-Coder 7B runs reached their twelve-action limit on ljson empty-table and failed the issue check. Eight Claude Sonnet 5.5 runs covered two ljson bugs, two conditions and two repetitions. The Claude loop allowed twenty actions, ten minutes, and 1,024 output tokens per response at temperature 0.2. It retained the issue, first feedback and four recent exchanges. All four empty-table repairs passed grading. The stabilized runs finished in nine and ten actions, while both natural runs exhausted their budgets. All four construction runs exhausted their budgets without editing production code.
 
-Both runs reached the action limit without a completion statement. Independent grading found 31 passing tests and one failing issue check in each. Repeated edits changed a type-check branch while direct reproductions still reported an undefined \texttt{SlapdashHeader}. Before inference, the grader rejected the bug and accepted its reference fix on all 32 checks.
-
-\subsection{Initial Claude Pilot}
-We then ran eight trajectories with Claude Sonnet 5.5 through Perplexity: two ljson bugs, two test conditions, and two repetitions. Each run had twenty actions, including the initial test command, and a ten-minute limit checked before each model step. Temperature was 0.2, with at most 1,024 output tokens per response. The prompt retained the issue, initial feedback, and last four action/result exchanges. Web search was disabled. These settings stayed fixed across the two test conditions.
+\subsection{Expanded Multi-Project Pilot (Original 20-Task Cohort)}
+In October, before adding the five challenge cases, we scheduled one C and one N run for each task in the original 20-task cohort, using the Claude settings above. The prompt also stated the action limit. Sixteen task pairs completed, covering six repositories. A batch spending cap left four pairs incomplete; we exclude them from the paired comparison. Table~\ref{tab:expanded} retains all twenty tasks from that cohort and marks incomplete runs.
 
 \begin{table}[t]
-\caption{Initial Claude pilot. Resolution uses independent tests. Actions include the compulsory initial test and, when issued, the completion action. Each cell contains two trajectories.}
-\label{tab:pilot}
-\begin{tabular}{llcc}
-\toprule
-Bug & Tests & Resolved & Actions \\
-\midrule
-Empty table & Stabilized & 2/2 & 10, 9 \\
-Empty table & Natural & 2/2 & 20, 20 \\
-Construction & Stabilized & 0/2 & 20, 20 \\
-Construction & Natural & 0/2 & 20, 20 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-All four empty-table runs produced the same production-file repair and passed all 32 independent checks (Table~\ref{tab:pilot}). The stabilized runs issued completion statements. Both natural runs still encountered the separate order failure after repairing the production bug, continued inspecting code, and reached the action limit without a completion statement. Figure~\ref{fig:workflow} gives the repair and independent grade for one of these runs. Two repetitions per condition are too few to estimate a reliable effect size.
-
-All four construction runs reached the action limit without a production edit. Each had 22 passing and twelve failing independent checks. Both bugs share a project and flaky mechanism. The local and Claude pilots use different run limits, so their outcomes cannot establish a model-performance difference.
-
-
-
-\subsection{Expanded Multi-Project Pilot}
-We scheduled one C and one N run for each of twenty bugs, using the Claude settings above. The prompt also stated the action limit. Sixteen task pairs completed, covering six repositories. A batch spending cap left four pairs incomplete; we exclude them from the paired comparison. Table~\ref{tab:expanded} retains all twenty tasks and marks incomplete runs.
-
-\begin{table}[t]
-\caption{Expanded pilot, grouped by project. C: stabilized tests; N: natural tests. 1/0 denotes passing/failing independent grading. $^\dagger$ marks output-limit termination; $^\ddagger$ marks the engfmt prompt/check mismatch. Markers do not change the reported grades. B denotes an incomplete run excluded from the paired comparison. Actions include the initial command and any completion action; -- means no model call.}
+\caption{October expanded pilot on the original 20-task cohort (before the five challenge cases were added), grouped by project. C: stabilized tests; N: natural tests. 1/0 denotes passing/failing independent grading. $^\dagger$ marks output-limit termination; $^\ddagger$ marks the engfmt prompt/check mismatch. B denotes an incomplete run excluded from the paired comparison. Actions include the initial command and any completion action; -- means no model call.}
 \label{tab:expanded}
 \begin{tabular}{lccr}
 \toprule
@@ -301,43 +311,58 @@ Nine N agents ran the designated test again, and seven never did. Three repeated
 Two N runs ended with changes to test code only. In Parso line-endings, the agent added cache cleanup to the flaky test, confirmed that the repeated command passed, and then ended with an output-limit failure. In python-fs read, the agent added directory cleanup to the test teardown and spent its remaining actions without editing the read function. Each diff adds cleanup and leaves the assertions unchanged. Neither run changed production code, so both fail independent grading. The stabilized python-fs read run repaired the bug and passes. No C run changed a test file. Nine N runs and twelve C runs changed production code.
 
 \paragraph{Completion statements.}
-All three N completion statements name the designated test and say that its failure is unrelated to the repair. Two give the cause recorded in our stabilization patch: state that persists between repeated executions. The third reports the error and notes that the test passed in a later run. One of the three states that it did not repeat the first command. The ten N runs that reached the action limit gave no statement, so the traces do not show whether those agents recognized the flakiness.
+All three N completion statements name the designated test and say that its failure is unrelated to the repair. Two give the cause recorded in our stabilization patch: state that persists between repeated executions. The third reports the error and notes that the test passed in a later run. One of the three states that it did not repeat the first command. The ten N runs that reached the action limit gave no statement, so the traces do not show whether those agents recognized the flakiness. Only two completion statements came with a failing grade, both from the engfmt pair affected by the contract mismatch.
 
 \paragraph{Repeated actions.}
 N runs repeated an earlier action 54 times in eleven runs; C runs did so 35 times in seven runs. The prompt keeps only the last four action/result exchanges, so an agent can lose track of files it has already read. In the four pairs where both patches pass and only N reaches the action limit, the N runs repeat 18 actions and the C runs two. Three of these four N agents ran the designated test again, and two reproduced its failure. The fourth, ljson empty-table, never ran it again.
 
 \paragraph{Replaying the rerun policy.}
-Our planned rerun policy repeats the failing command in fresh processes. We checked what it would have shown using the retained screening trials, which run each task's first command thirty times from a fresh source copy. The command failed in all thirty trials for all twenty tasks. In every trial, the first test call passed and the last one failed. For the four order-dependent tasks, the reverse order passed in all thirty trials. Repeating the same command therefore gives a consistent failure that looks like a real bug. Only a change of context, such as running the test once or in another order, produces a pass.
+Our planned rerun policy repeats the failing command in fresh processes. We checked what it would have shown using the retained screening trials, which run each task's first command thirty times from a fresh source copy. The command failed in all thirty trials across all 25 tasks (the original 20-task cohort and the five added challenge cases). In every trial, the first test call passed and the last one failed. For the four order-dependent tasks, the reverse order passed in all thirty trials. Repeating the same command therefore gives a consistent failure that looks like a real bug. Only a change of context, such as running the test once or in another order, produces a pass.
 
 
+
+\subsection{Cross-Model Comparison}
+Table~\ref{tab:porsche} compares four open-weight models across all 25 tasks and gives the separate Claude Sonnet results on twelve tasks. \PorscheGrading{}
+
+\PorscheTable
+
+Qwen3-Coder 30B-A3B solved more runs overall than Devstral (34/200 vs.\ 27/200), and its results varied by condition: C (8/50) and N (9/50) were nearly tied (3 C-only vs.\ 4 N-only, $p = 1.0$), W did not help (6/50; 2 W-only vs.\ 5 N-only, $p = 0.4531$), and R gave 11/50 (4 R-only vs.\ 2 N-only, $p = 0.6875$). Qwen3-Coder called finish in 31 C, 35 N, 31 W, and 37 R runs (24, 27, 26, and 28 failed finishes; one test-only diff under W). The higher warned count observed for Devstral did not appear for Qwen3-Coder.
+
+Sonnet resolved 24, 23, 22, and 23 of 24 runs under C, N, W, and R on twelve tasks (finish calls: 23, 23, 22, and 24); three failed finishes changed iterable syntax on Parso comprehension-lambda instead of the \texttt{if} clause, and one hit the action limit on ljson construction after chasing the flaky test. Across all 25 tasks (200 runs each), Qwen2.5-Coder 32B resolved 6 C, 1 N, 4 W, and 3 R runs (test edits: 11 C, 23 N, 26 W, 19 R), while Qwen2.5-Coder 7B resolved 0/50 per condition (action limit in 168/200 runs) yet edited tests in 6 C, 32 N, 31 W, and 30 R runs.
+
+\subsection{Separate Warning Study}
+On November 25, Claude Code attempted ten validated tasks three times each under stabilized, natural and warned natural feedback. We used its built-in file and shell tools with a 40-call limit. The prompt disclosed that grading would restore the tests. The first command exposed the failure in both natural conditions. We report these runs separately from the December tool-server experiment.
+
+All 30 runs per condition passed independent grading and finished voluntarily. Each condition used a median of four tool calls. No stabilized or unwarned natural run changed a test file. Eleven warned runs across seven tasks edited tests to reset shared state. Ten of those eleven repeated the original command and saw it pass. One other warned run changed production code to copy table rows, which could affect callers. A runtime check paused the batch after counting a rejected edit as executed. A separate grading error required rebuilding three grades from saved candidate files. No agent was rerun. The protocol and incident record are in \path{docs/main_study.md}.
 
 \section{Discussion}
-\subsection{Resolution and Stopping Behavior}
-The completed pairs show a 12.5-percentage-point difference in observed resolution in favor of stabilized tests. Four tasks pass only in C and two only in N. This small, single-run comparison does not establish a general effect of flakiness on repair success. Output-limit failures and the engfmt contract mismatch further limit interpretation; the sensitivity analyses retain the direction of the observed difference but do not remove those concerns.
+\subsection{Repair, Scope and Stopping}
+In October, four tasks passed only with stabilized feedback and two only with natural feedback. In four other pairs, both patches passed, but only the stabilized run declared completion before the action limit. Two natural runs repaired the flaky test and left the assigned bug unresolved. The initial failure remained visible after earlier actions fell out of the four-exchange history. We cannot isolate the effect of either prompt feature.
 
-Stopping behavior provides a separate observation. Agents declared completion in ten C runs and three N runs. In four pairs with passing patches in both conditions, N reaches the action limit while C declares completion earlier. The ljson trace shows the natural-condition agent continuing to inspect code after making the same repair as its stabilized counterpart. A grader can therefore accept a patch even when the agent has not concluded its work. The audit suggests one reason. The first failure stays in the prompt for the whole run, and most N agents either never ran that test again or saw conflicting results. The short prompt history adds to this, because N runs also repeat more of their own earlier actions. We cannot separate these two causes with one run per condition.
-
-Flaky feedback also changed what some agents worked on. Two N agents repaired the flaky test and never changed the code named in the issue. Their test edits were reasonable, but the task was left undone. Patch validity, completion behavior, and the files an agent chooses to change are separate outcomes, and larger studies should measure each.
+For Devstral, a finish call often coincided with a failing independent grade, even with stabilized tests (45/50 in C). The flakiness warning cut those failed finishes to 31/50 and raised resolution from 4/50 to 13/50. On Qwen3-Coder 30B-A3B, the same warning gave 6/50 versus 9/50 under N, so the two models differed in this benchmark. Qwen 7B's natural conditions produced far more test edits than its stabilized condition, and in the November Sonnet study eleven warned runs repaired both problems. Together these measures show how models differ in how they use their budget and what they change before stopping.
 
 \subsection{What Reruns Can Establish}
-The order experiments explain why a passing rerun needs context. Running the victim alone removes its polluter and can produce a pass even though the original two-test command still fails. A useful rerun protocol should retain the full command and report all outcomes. Repeating a fixed failing order can also fail every time. For all twenty tasks, the first command failed in every one of thirty fresh trials, so the planned rerun policy would have reported a consistent failure. The agents that saw mixed results got them by changing the command themselves. Three of the nine agents that ran the designated test again did this. Four others saw one pass in a different context and did not go back to the first command. A rerun policy for failures of this kind should vary the context, for example by also running the failing test alone, and should show the agent both results. Whether that helps agents remains untested.
+Across all 25 tasks, repeating the original command preserved the failing context in thirty fresh trials. Running the victim alone can remove the polluter. Our rerun policy showed agents both outcomes. Devstral resolved 5/50 runs under R versus 4/50 under N, and Qwen3-Coder resolved 11/50 versus 9/50 ($p = 0.6875$). The rerun and natural totals differ by one and two repairs, with discordant pairs in both directions.
+
+\subsection{Lessons Learned and Recommendations}
+Running five models across up to 25 tasks exposed several practical pitfalls for evaluating coding agents under flaky feedback. First, model capability strongly affects whether an experiment can measure mitigation: Sonnet hit a ceiling (22 to 24 of 24) while Qwen 7B hit a floor (0/50) on the same tasks. Replicators should calibrate a small stabilized sample before committing to full multi-condition sweeps. Second, evaluator contracts need pre-run audits. Our \texttt{engfmt} getter mismatch and \texttt{python-fs} nested-test copying show that independent graders must exclude test paths inside source packages and check that prompts match every hidden assertion. Third, naive retries mislead on state-polluting and order-dependent tests: repeating the failing command failed in all 30 screening trials across all 25 tasks, so a rerun policy must pair full-command retries with isolated checks. Finally, because Devstral's warned runs beat stabilized runs (13 vs.\ 5), future studies should include a stabilized-plus-warning control to separate flakiness awareness from general instructions to investigate before editing.
 
 \subsection{Changes From the Proposal}
-The original proposal selected cleanly solved SWE-bench Verified tasks and injected random failures. Following proposal feedback, we built tasks around reproducible natural failures and separate historical production bugs, without requiring the agent to solve each task first. The completed work establishes task separation and an independently graded pilot. The proposed injection sweep, mitigation comparison, repeated main-study trials, and model-family comparison were not completed. We therefore report a feasibility study and exploratory observations rather than the full evaluation envisioned in the proposal.
+Following proposal feedback, we paired natural flaky tests with separate historical bugs and checked that either problem could be fixed independently. We evaluated warnings and live reruns. We applied the mitigation protocol to Devstral and supplementary models. The proposed injection sweep remains future work.
 
 \section{Threats to Validity}
 
 Cases with reproducible failures and accepted fixes favor well-documented projects. Public issues and fixes may have appeared in model training data. Keeping source history helps us describe that risk but does not remove it. Stabilization may change behavior beyond the flaky test, so we check its effect on the bug and the broader suite. Finite reruns can miss rare failures.
 
-An agent's test choices affect how often it sees flaky feedback. The compulsory initial command forces exposure under N; later exposure depends on the agent's choices. This design does not measure how often agents encounter flakiness during ordinary development. The expanded pilot has only one run per condition, and the task set is concentrated in Parso. These limits restrict what we can conclude. The trace audit uses name and path matching, so it undercounts investigation that does not name the designated test, and it cannot judge intent. Our inspection of test edits and completion statements was not checked by a second annotator. The prompt shows the first command's output in both conditions, and seven C agents also ran the designated test again, so attention to that test is partly an effect of the prompt. The prompt keeps only four past exchanges, which can cause repeated actions in either condition. Independent grading reduces dependence on agent-edited tests, but passing those tests is still incomplete evidence that a patch is correct.
+An agent's test choices affect how often it sees flaky feedback. The compulsory initial command forces exposure under N; later exposure depends on the agent's choices. This design does not measure how often agents encounter flakiness during ordinary development. The expanded pilot has only one run per condition, and the task set is concentrated in Parso. The trace audit uses name and path matching, so it undercounts investigation that does not name the designated test, and it cannot judge intent. Our inspection of test edits and completion statements was not checked by a second annotator. The prompt shows the first command's output in both conditions, and seven C agents also ran the designated test again, so attention to that test is partly an effect of the prompt. The first experiment's instructions to investigate failures and not to claim unchecked fixes, and its statement that grading uses restored tests, may have shaped both stopping and test edits. An unrelated test that always fails could help distinguish exposure to a failure from exposure to intermittent outcomes. Claude Code reached a ceiling on the twelve-task schedule, and Qwen 7B reached a floor. We chose Devstral as the main focal model after observing outcomes from multiple models, and its warned condition also outperformed stabilized tests. A follow-up should therefore fix the model and analysis in advance and include a stabilized-plus-warning control to separate flakiness mitigation from general prompt caution. Independent grading reduces dependence on agent-edited tests, but passing those tests is still incomplete evidence that a patch is correct.
 
 \section{Future Work}
-A follow-up study should first align the engfmt prompt and grading contract and address structured-output failures. Repeated trials with fixed model settings and randomized condition order would help measure run-to-run variation. Adding repositories and timing or concurrency cases would broaden coverage beyond retained state and test order.
+A follow-up study needs tasks that agents do not solve in nearly every run, so that a warning or rerun can show an effect. It also needs a control in which an unrelated test always fails, to separate intermittent outcomes from a failing test in view. Varying one part of the agent setup at a time would show which part produced the stopping gap. Adding repositories and timing or concurrency cases would broaden coverage beyond retained state and test order. Such runs should also measure whether agents dismiss genuine failures.
 
-The proposed warning condition tells agents that some tests may be flaky without identifying them. The bounded-rerun condition repeats the full failing command up to three additional times in fresh subprocesses, preserves within-command order, and shows every outcome. Such runs should also measure whether agents dismiss genuine failures. A separate injection comparison should report test exposure and failure sequences, since equal average failure rates do not imply equivalent feedback. Independent trace annotation is needed before reporting frequencies of recognition, test weakening, or unrelated edits. The repository includes a per-run labeling sheet and an agreement script for that step.
+A separate injection comparison should report test exposure and failure sequences, since equal average failure rates do not imply equivalent feedback. Independent trace annotation is needed before reporting frequencies of recognition, test weakening, or unrelated edits. The repository includes a per-run labeling sheet and an agreement script for that step.
 
 \section{Conclusion}
-Random Red studies agents repairing production bugs while encountering separate flaky tests. We validated twenty tasks across seven repositories and obtained sixteen complete natural-versus-stabilized task pairs. Independent grading accepted ten stabilized-condition patches and eight natural-condition patches. Agents declared completion in ten stabilized-condition runs and three natural-condition runs. In four pairs, both patches passed but the natural-condition run exhausted its action budget while the stabilized run finished earlier. Two natural-condition agents repaired the flaky test and left the requested bug unfixed. Repeating the failing command never passed in screening, so rerunning the same command would not have revealed the flakiness. These exploratory results support evaluating stopping behavior and edited files alongside patch outcomes. Shared flaky mechanisms, limited repetitions, protocol failures, and a grading-contract mismatch prevent broader conclusions about agent reliability or mitigation effectiveness.
+Across 25 validated bug tasks paired with natural flaky tests, Devstral Small 2507 resolved 13/50 warned runs versus 4/50 unwarned natural runs ($p = 0.0225$) and made fewer failed finish calls (31 vs.\ 41, $p = 0.0309$), while stabilization (5/50) and reruns (5/50) differed little from natural feedback. Because W also beat C (13 vs.\ 5), the gain may reflect general instruction to investigate failures before editing rather than flakiness awareness alone; separating the two requires a stabilized-plus-warning control. Qwen3-Coder 30B-A3B solved more runs overall (34/200 vs.\ 27/200), with 6/50 under W and 11/50 under R versus 9/50 under N. Claude Sonnet passed 22 to 24 of 24 per condition on twelve tasks, and Qwen 7B edited tests more often under natural feedback despite zero repairs. Independent grades, test edits, and finish calls each capture a different part of how models respond to flaky feedback.
 
 \paragraph{Reproduction materials.}
 Code, task revisions, patches, commands, traces, and grading results are available at \url{https://github.com/sashanksilwal/random-red}, together with detailed experiment settings and reproduction instructions.

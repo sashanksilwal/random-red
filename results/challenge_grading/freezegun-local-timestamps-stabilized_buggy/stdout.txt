@@ -1,0 +1,32 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________ test_frozen_timestamp_round_trip_under_non_utc_host_timezone _________
+
+    def test_frozen_timestamp_round_trip_under_non_utc_host_timezone():
+        try:
+            with patch.dict(os.environ, {'TZ': 'UTC-2'}):
+                time.tzset()
+                with freeze_time('2020-02-03 04:05:06'):
+                    seconds = time.time()
+                    now = datetime.datetime.now()
+>                   assert datetime.datetime.fromtimestamp(seconds) == now
+E                   AssertionError: assert FakeDatetime(2020, 2, 3, 6, 5, 6) == FakeDatetime(2020, 2, 3, 4, 5, 6)
+E                    +  where FakeDatetime(2020, 2, 3, 6, 5, 6) = <built-in method fromtimestamp of FakeDatetimeMeta object at 0xaaaae7b75d10>(1580702706.0)
+E                    +    where <built-in method fromtimestamp of FakeDatetimeMeta object at 0xaaaae7b75d10> = <class 'freezegun.api.FakeDatetime'>.fromtimestamp
+E                    +      where <class 'freezegun.api.FakeDatetime'> = datetime.datetime
+
+rr_regression_test.py:16: AssertionError
+------------------- generated xml file: /evidence/issue.xml --------------------
+=========================== short test summary info ============================
+FAILED rr_regression_test.py::test_frozen_timestamp_round_trip_under_non_utc_host_timezone
+1 failed in 0.15s
+..............................s.....s.....s.s......s.................... [ 66%]
+....ss....................s..........                                    [100%]
+=============================== warnings summary ===============================
+tests/test_asyncio.py::test_time_freeze_coroutine
+  /work/tests/test_asyncio.py:19: DeprecationWarning: "@coroutine" decorator is deprecated since Python 3.8, use "async def" instead
+    def frozen_coroutine():
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+------------------- generated xml file: /evidence/tests.xml --------------------
+101 passed, 8 skipped, 1 warning in 0.70s

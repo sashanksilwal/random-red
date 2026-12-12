@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.019" timestamp="2026-12-03T19:05:03.067421" hostname="0595cc6e58c3"><testcase classname="rr_regression_test" name="test_write_honors_requested_encoding" time="0.005"><failure message="AssertionError: assert b'hello' == b'\xff\xfeh\x...x00l\x00o\x00'&#10;  At index 0 diff: b'h' != b'\xff'&#10;  Full diff:&#10;  - b'\xff\xfeh\x00e\x00l\x00l\x00o\x00'&#10;  + b'hello'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_write_honors_requested_en0')
+
+    def test_write_honors_requested_encoding(tmp_path):
+        for encoding, content in [("utf-8", "caf\u00e9"), ("utf-16", "hello"), ("latin-1", "caf\u00e9")]:
+            path = tmp_path / "content.txt"
+            fs.write(str(path), content, encoding=encoding)
+&gt;           assert path.read_bytes() == content.encode(encoding)
+E           AssertionError: assert b'hello' == b'\xff\xfeh\x...x00l\x00o\x00'
+E             At index 0 diff: b'h' != b'\xff'
+E             Full diff:
+E             - b'\xff\xfeh\x00e\x00l\x00l\x00o\x00'
+E             + b'hello'
+
+rr_regression_test.py:7: AssertionError</failure></testcase></testsuite></testsuites>

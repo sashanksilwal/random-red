@@ -8,10 +8,9 @@ ROOT=Path(__file__).resolve().parents[1]
 VARIANTS=['natural_buggy','stabilized_buggy','natural_fixed','stabilized_fixed']
 
 
-def main():
-    cases=json.loads((ROOT/'screening/expanded_candidates.json').read_text())
-    assert len(cases)==len({c['id'] for c in cases})==20
-    selection=json.loads((ROOT/'screening/expanded_evidence_selection.json').read_text())
+def verify(cases, selection):
+    """Return verified screening statistics for the supplied immutable evidence selection."""
+    assert len(cases)==len({c['id'] for c in cases})
     output=[];commands=0
     for case in cases:
         source_hashes=set()
@@ -67,6 +66,14 @@ def main():
     result={'all_checks_passed':True,'cases_validated':len(output),'repositories':len({c['repository'] for c in output}),
             'pytest_commands':commands,'scope':'Controlled reproduction and patch separation, not agent performance',
             'cases':output,'warning':'Trials repeat fixed contextual sequences; tasks within a project share mechanisms.'}
+    return result
+
+
+def main():
+    cases=json.loads((ROOT/'screening/expanded_candidates.json').read_text())
+    assert len(cases)==20
+    selection=json.loads((ROOT/'screening/expanded_evidence_selection.json').read_text())
+    result=verify(cases,selection)
     (ROOT/'results/expanded_screening_summary.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps({k:v for k,v in result.items() if k!='cases'},indent=2))
 

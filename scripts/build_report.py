@@ -13,6 +13,9 @@ SOURCES = {name: ROOT / f"midpoint/random_red_{name}.tex" for name in ("midpoint
 OUTPUT = ROOT / "output/pdf"
 
 
+LIMITS = {"midpoint": 8, "final": 10}
+
+
 def main():
     name = sys.argv[1] if len(sys.argv) > 1 else "midpoint"
     if name not in SOURCES or len(sys.argv) > 2:
@@ -25,14 +28,15 @@ def main():
     pdf = OUTPUT / (SOURCE.stem + ".pdf")
     if not pdf.is_file() or pdf.stat().st_size == 0:
         raise SystemExit("Compiler returned without a nonempty PDF")
+    limit = LIMITS[name]
     if shutil.which("pdfinfo"):
         info = subprocess.check_output(["pdfinfo", str(pdf)], text=True)
         pages = int(re.search(r"^Pages:\s+(\d+)", info, re.MULTILINE).group(1))
-        if pages > 8:
-            raise SystemExit(f"Report exceeds assignment limit: {pages} pages")
-        print(f"Built {pdf} ({pages} pages; within eight-page limit)")
+        if pages > limit:
+            raise SystemExit(f"Report exceeds assignment limit: {pages} pages (limit {limit})")
+        print(f"Built {pdf} ({pages} pages; within {limit}-page limit)")
     else:
-        print(f"Built {pdf}; pdfinfo unavailable, check the eight-page limit manually")
+        print(f"Built {pdf}; pdfinfo unavailable, check the {limit}-page limit manually")
 
 
 if __name__ == "__main__":

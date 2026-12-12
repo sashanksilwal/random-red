@@ -1,0 +1,124 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_ test_disk_iterator_stops_after_trailing_blank_lines[Table-Table-header0-rows0] _
+
+writer = <class 'ljson.base.mem.Table'>
+reader = <class 'ljson.base.disk.Table'>
+header = ljson.base.generic.Header({'age': {'type': 'int', 'modifiers': []}, 'name': {'type': 'str', 'modifiers': []}, 'lname': {'type': 'str', 'modifiers': []}, '__type__': 'header'})
+rows = [{'age': 42, 'lname': 'griffin', 'name': 'peter'}, {'age': 41, 'lname': 'griffin', 'name': 'louis'}, {'age': 12, 'lname': 'griffin', 'name': 'chris'}]
+
+    @pytest.mark.parametrize('writer, reader, header, rows', [
+        (mem.Table, disk.Table, generic.Header(header_descriptor), data),
+        (slapdash_mem.Table, slapdash_disk.Table, slapdash_generic.SlapdashHeader({}), data_slapdash),
+    ])
+    def test_disk_iterator_stops_after_trailing_blank_lines(writer, reader, header, rows):
+        file = StringIO()
+        writer(header, rows).save(file)
+        file.write('\n  \t\n')
+        file.seek(0)
+        table = reader.from_file(file)
+        position = file.tell()
+>       assert list(table) == rows
+
+rr_regression_test.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+ljson/base/disk.py:72: in __next__
+    return json.loads(row)
+/usr/local/lib/python3.9/json/__init__.py:346: in loads
+    return _default_decoder.decode(s)
+/usr/local/lib/python3.9/json/decoder.py:337: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.decoder.JSONDecoder object at 0xffff8b06d9d0>, s = '', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+>           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+/usr/local/lib/python3.9/json/decoder.py:355: JSONDecodeError
+_ test_disk_iterator_stops_after_trailing_blank_lines[Table-Table-header1-rows1] _
+
+writer = <class 'ljson.slapdash.mem.Table'>
+reader = <class 'ljson.slapdash.disk.Table'>
+header = ljson.slapdash.generic.SlapdashHeader({'length': 4, 'field_count': {'test1': 3, 'test2': 3, 'test3': 1, 'test4': 2}, '...faultdict(<class 'int'>, {'str': 1}), 'test4': defaultdict(<class 'int'>, {'int': 2})}, '__type__': 'slapdash-header'})
+rows = [{'test1': 'foo', 'test2': 'bar', 'test3': 'baz'}, {'test4': 4}, {'test1': 'foo', 'test2': 'fool', 'test4': 231}, {'test1': True, 'test2': 'baz'}]
+
+    @pytest.mark.parametrize('writer, reader, header, rows', [
+        (mem.Table, disk.Table, generic.Header(header_descriptor), data),
+        (slapdash_mem.Table, slapdash_disk.Table, slapdash_generic.SlapdashHeader({}), data_slapdash),
+    ])
+    def test_disk_iterator_stops_after_trailing_blank_lines(writer, reader, header, rows):
+        file = StringIO()
+        writer(header, rows).save(file)
+        file.write('\n  \t\n')
+        file.seek(0)
+        table = reader.from_file(file)
+        position = file.tell()
+>       assert list(table) == rows
+
+rr_regression_test.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+ljson/slapdash/disk.py:159: in __next__
+    return json.loads(row)
+/usr/local/lib/python3.9/json/__init__.py:346: in loads
+    return _default_decoder.decode(s)
+/usr/local/lib/python3.9/json/decoder.py:337: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.decoder.JSONDecoder object at 0xffff8b06d9d0>, s = '', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+>           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+/usr/local/lib/python3.9/json/decoder.py:355: JSONDecodeError
+------------------- generated xml file: /evidence/issue.xml --------------------
+=========================== short test summary info ============================
+FAILED rr_regression_test.py::test_disk_iterator_stops_after_trailing_blank_lines[Table-Table-header0-rows0]
+FAILED rr_regression_test.py::test_disk_iterator_stops_after_trailing_blank_lines[Table-Table-header1-rows1]
+2 failed in 0.06s
+...............................                                          [100%]
+=============================== warnings summary ===============================
+test/test_ljson_disk.py:265
+  /work/test/test_ljson_disk.py:265: PytestUnknownMarkWarning: Unknown pytest.mark.slow - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/mark.html
+    @pytest.mark.slow
+
+test/test_ljson_disk.py:268
+  /work/test/test_ljson_disk.py:268: PytestUnknownMarkWarning: Unknown pytest.mark.slow - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/mark.html
+    @pytest.mark.slow
+
+test/test_ljson_disk.py:272
+  /work/test/test_ljson_disk.py:272: PytestUnknownMarkWarning: Unknown pytest.mark.slow - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/mark.html
+    @pytest.mark.slow
+
+test/test_ljson_disk.py:275
+  /work/test/test_ljson_disk.py:275: PytestUnknownMarkWarning: Unknown pytest.mark.slow - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/mark.html
+    @pytest.mark.slow
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+------------------- generated xml file: /evidence/tests.xml --------------------
+31 passed, 4 warnings in 0.15s

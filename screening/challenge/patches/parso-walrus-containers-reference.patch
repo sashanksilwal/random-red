@@ -1,0 +1,37 @@
+diff --git a/parso/python/grammar310.txt b/parso/python/grammar310.txt
+index 11697ea..fce8753 100644
+--- a/parso/python/grammar310.txt
++++ b/parso/python/grammar310.txt
+@@ -124,14 +124,14 @@ atom: ('(' [yield_expr|testlist_comp] ')' |
+ testlist_comp: (namedexpr_test|star_expr) ( comp_for | (',' (namedexpr_test|star_expr))* [','] )
+ trailer: '(' [arglist] ')' | '[' subscriptlist ']' | '.' NAME
+ subscriptlist: subscript (',' subscript)* [',']
+-subscript: test | [test] ':' [test] [sliceop]
++subscript: test [':=' test] | [test] ':' [test] [sliceop]
+ sliceop: ':' [test]
+ exprlist: (expr|star_expr) (',' (expr|star_expr))* [',']
+ testlist: test (',' test)* [',']
+ dictorsetmaker: ( ((test ':' test | '**' expr)
+                    (comp_for | (',' (test ':' test | '**' expr))* [','])) |
+-                  ((test | star_expr)
+-                   (comp_for | (',' (test | star_expr))* [','])) )
++                  ((test [':=' test] | star_expr)
++                   (comp_for | (',' (test [':=' test] | star_expr))* [','])) )
+ 
+ classdef: 'class' NAME ['(' [arglist] ')'] ':' suite
+ 
+diff --git a/parso/python/grammar39.txt b/parso/python/grammar39.txt
+index 11697ea..f17eba5 100644
+--- a/parso/python/grammar39.txt
++++ b/parso/python/grammar39.txt
+@@ -130,8 +130,8 @@ exprlist: (expr|star_expr) (',' (expr|star_expr))* [',']
+ testlist: test (',' test)* [',']
+ dictorsetmaker: ( ((test ':' test | '**' expr)
+                    (comp_for | (',' (test ':' test | '**' expr))* [','])) |
+-                  ((test | star_expr)
+-                   (comp_for | (',' (test | star_expr))* [','])) )
++                  ((test [':=' test] | star_expr)
++                   (comp_for | (',' (test [':=' test] | star_expr))* [','])) )
+ 
+ classdef: 'class' NAME ['(' [arglist] ')'] ':' suite
+ 

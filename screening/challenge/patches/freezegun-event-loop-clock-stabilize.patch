@@ -1,0 +1,94 @@
+--- a/tests/test_class_import.py
++++ b/tests/test_class_import.py
+@@ -131,23 +131,46 @@
+ 
+ 
+ def test_import_after_start():
+-    with freeze_time('2012-01-14'):
+-        assert 'tests.another_module' not in sys.modules.keys()
+-        from tests import another_module
++    try:
++        with freeze_time('2012-01-14'):
++            assert 'tests.another_module' not in sys.modules.keys()
++            from tests import another_module
++
++            # Reals
++            assert another_module.get_datetime() is datetime.datetime
++            assert another_module.get_datetime() is FakeDatetime
++            assert another_module.get_date() is datetime.date
++            assert another_module.get_date() is FakeDate
++            assert another_module.get_time() is time.time
++            assert another_module.get_time() is fake_time
++            assert another_module.get_localtime() is time.localtime
++            assert another_module.get_localtime() is fake_localtime
++            assert another_module.get_gmtime() is time.gmtime
++            assert another_module.get_gmtime() is fake_gmtime
++            assert another_module.get_strftime() is time.strftime
++            assert another_module.get_strftime() is fake_strftime
++
++            # Fakes
++            assert another_module.get_fake_datetime() is FakeDatetime
++            assert another_module.get_fake_date() is FakeDate
++            assert another_module.get_fake_time() is fake_time
++            assert another_module.get_fake_localtime() is fake_localtime
++            assert another_module.get_fake_gmtime() is fake_gmtime
++            assert another_module.get_fake_strftime() is fake_strftime
+ 
+         # Reals
+         assert another_module.get_datetime() is datetime.datetime
+-        assert another_module.get_datetime() is FakeDatetime
++        assert not another_module.get_datetime() is FakeDatetime
+         assert another_module.get_date() is datetime.date
+-        assert another_module.get_date() is FakeDate
++        assert not another_module.get_date() is FakeDate
+         assert another_module.get_time() is time.time
+-        assert another_module.get_time() is fake_time
++        assert not another_module.get_time() is fake_time
+         assert another_module.get_localtime() is time.localtime
+-        assert another_module.get_localtime() is fake_localtime
++        assert not another_module.get_localtime() is fake_localtime
+         assert another_module.get_gmtime() is time.gmtime
+-        assert another_module.get_gmtime() is fake_gmtime
++        assert not another_module.get_gmtime() is fake_gmtime
+         assert another_module.get_strftime() is time.strftime
+-        assert another_module.get_strftime() is fake_strftime
++        assert not another_module.get_strftime() is fake_strftime
+ 
+         # Fakes
+         assert another_module.get_fake_datetime() is FakeDatetime
+@@ -156,29 +179,12 @@
+         assert another_module.get_fake_localtime() is fake_localtime
+         assert another_module.get_fake_gmtime() is fake_gmtime
+         assert another_module.get_fake_strftime() is fake_strftime
+-
+-    # Reals
+-    assert another_module.get_datetime() is datetime.datetime
+-    assert not another_module.get_datetime() is FakeDatetime
+-    assert another_module.get_date() is datetime.date
+-    assert not another_module.get_date() is FakeDate
+-    assert another_module.get_time() is time.time
+-    assert not another_module.get_time() is fake_time
+-    assert another_module.get_localtime() is time.localtime
+-    assert not another_module.get_localtime() is fake_localtime
+-    assert another_module.get_gmtime() is time.gmtime
+-    assert not another_module.get_gmtime() is fake_gmtime
+-    assert another_module.get_strftime() is time.strftime
+-    assert not another_module.get_strftime() is fake_strftime
+-
+-    # Fakes
+-    assert another_module.get_fake_datetime() is FakeDatetime
+-    assert another_module.get_fake_date() is FakeDate
+-    assert another_module.get_fake_time() is fake_time
+-    assert another_module.get_fake_localtime() is fake_localtime
+-    assert another_module.get_fake_gmtime() is fake_gmtime
+-    assert another_module.get_fake_strftime() is fake_strftime
+-    del sys.modules['tests.another_module']
++        del sys.modules['tests.another_module']
++    finally:
++        sys.modules.pop('tests.another_module', None)
++        package = sys.modules.get('tests')
++        if package is not None and hasattr(package, 'another_module'):
++            delattr(package, 'another_module')
+ 
+ def test_none_as_initial():
+     with freeze_time() as ft:
